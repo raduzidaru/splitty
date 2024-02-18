@@ -35,7 +35,7 @@ Attendees:      6
 
 # Feedback and Question round
 - What went well and/or wrong this meeting and how could we improve the next one? (2 min)
-- If anyone has any important questions for other team members, they can be asked now.
+- If anyone has any important questions for other team members, they can be asked now. (0-2 min)
 
 # Closing
 - Thank everyone for being here and providing input. The meeting is now over. (1 min)
