@@ -4,12 +4,12 @@ This is the week 2 agenda for group 3.
 
 ---
 
-Date:           20-02-2024\
-Time:           15:45\
-Location:       DW PC1 Cubicle 1\
-Main focus:     Dividing tasks\
-Chair:          Aryan Akbari Chianeh\
-Note taker:     Pelle van der Knaap\
+Date:           20-02-2024
+Time:           15:45
+Location:       DW PC1 Cubicle 1
+Main focus:     Dividing tasks
+Chair:          Aryan Akbari Chianeh
+Minute Man:     Pelle van der Knaap
 Attendees:      6
 
 
@@ -39,3 +39,51 @@ Attendees:      6
 
 # Closing
 - Thank everyone for being here and providing input. The meeting is now over. (1 min)
+
+-- 
+
+# The Minutes :)
+## TA
+- Make sure you commit/merge/approve/comment enough every week :)
+- Go to the lectures
+
+## Main Agenda
+- Make sure to read the assessment etc!!!!
+- CoC: use Latex and link all files together (to avoid merge conflicts)
+- Gather info about all tools and share them with the group
+- W2: all develop a basic piece of the BE
+    - Make issues that we can start with for each type (expense, event etc)
+    - Create six classes to work on all
+    - 
+- Don't exceed your minimum or something
+- Checkstyle:
+  - max 80 lines per method
+  - max 100 chars
+  - max 7 parameters per function
+  - tab-width: 4 spaces
+  - always a space between operands/characters
+  - Same line brackets
+  - Javadoc for non getters/setters
+  - Sorted imports alphabetically
+  - Always have an equals method if you have a hashcode function (and vica versa)
+  - The final class attribute checkstyle
+  - Forbid the star import
+  - Limit cyclomatic complexity
+  - No nested inline conditionals
+- Tasks for this week (all basic):
+  - Event (Edi)
+  - Participant (Radu)
+  - Admin (Pelle)
+  - Expense (Aryan)
+  - BE set-up (twice (Tudor & Tim))
+  - Write tests (Pelle)
+  - Checkstyle rules (Pelle or somebody else)
+  - CoC: finish your part by Sunday
+- We need to DEMO!!!!!!
+
+- Feedback round:
+  - Tip: prepare better by making a task list before the meeting (chairman)
+  - 
+
+Chairman of next week: Tim :))
+Minuteman: Aryan
