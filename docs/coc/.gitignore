@@ -1,0 +1,11 @@
+**/*.log
+**/*.aux
+**/*.bbl
+**/*.blg
+**/*.out
+**/*.synctex.gz
+**/*.swp
+**/*.fls
+**/*.fdb_latexmk
+/report.pdf
+
