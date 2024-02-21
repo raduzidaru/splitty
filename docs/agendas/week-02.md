@@ -66,10 +66,10 @@ Attendees:      6
   - Javadoc for non getters/setters
   - Sorted imports alphabetically
   - Always have an equals method if you have a hashcode function (and vica versa)
-  - The final class attribute checkstyle
-  - Forbid the star import
-  - Limit cyclomatic complexity
-  - No nested inline conditionals
+  - The final class attribute checkstyle -- ADDED
+  - Forbid the star import -- ADDED
+  - Limit cyclomatic complexity -- ADDED
+  - No nested inline conditionals -- ADDED
 - Tasks for this week (all basic):
   - Event (Edi)
   - Participant (Radu)
