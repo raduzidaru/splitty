@@ -21,12 +21,12 @@
         <module name="MethodLength">
             <property name="severity" value="warning"/>
             <property name="tokens" value="METHOD_DEF, CTOR_DEF, COMPACT_CTOR_DEF"/>
-            <property name="max" value="50"/>
+            <property name="max" value="70"/>
         </module>
         <module name="MethodLength">
             <property name="severity" value="error"/>
             <property name="tokens" value="METHOD_DEF, CTOR_DEF, COMPACT_CTOR_DEF"/>
-            <property name="max" value="75"/>
+            <property name="max" value="80"/>
         </module>
         <module name="VisibilityModifier">
             <property name="severity" value="warning"/>
@@ -38,7 +38,7 @@
         <module name="ParameterNumber">
             <property name="severity" value="warning"/>
             <property name="tokens" value="METHOD_DEF, CTOR_DEF"/>
-            <property name="max" value="8"/>
+            <property name="max" value="7"/>
         </module>
         <module name="CyclomaticComplexity">
             <property name="severity" value="warning"/>
@@ -101,19 +101,28 @@
             <property name="allowEmptyConstructors" value="true"/>
             <property name="allowEmptyMethods" value="true"/>
         </module>
+        <!-- same line curly -->
+        <module name="RightCurly">
+            <property name="option" value="same"/>
+            <property name="tokens" value="LITERAL_TRY, LITERAL_CATCH, LITERAL_FINALLY, LITERAL_IF, LITERAL_ELSE, LITERAL_FOR, LITERAL_WHILE, LITERAL_DO, STATIC_INIT, METHOD_DEF, CTOR_DEF"/>
+        </module>
+        <!--  Alphabetically imports-->
+        <module name="CustomImportOrder">
+            <property name="sortImportsInGroupAlphabetically" value="true"/>
+            <property name="separateLineBetweenGroups" value="true"/>
+            <property name="customImportOrderRules" value="STATIC###SAME_PACKAGE(3)###THIRD_PARTY_PACKAGE###SPECIAL_IMPORTS"/>
+        </module>
+
+        <!-- equals & hashcode -->
+        <module name="EqualsHashCode"/>
     </module>
 
-    <!-- TODO: decide in your team with other checkers to add! -->
-    <module name="LineLength">
-        <property name="severity" value="warning"/>
-        <property name="fileExtensions" value="java"/>
-        <property name="max" value="100"/>
-        <property name="ignorePattern" value="^package.*|^import.*|a href|href|http://|https://|ftp://"/>
-    </module>
+    <property name="tabWidth" value="4"/>
+
     <module name="LineLength">
         <property name="severity" value="error"/>
         <property name="fileExtensions" value="java"/>
-        <property name="max" value="120"/>
+        <property name="max" value="100"/>
         <property name="ignorePattern" value="^package.*|^import.*|a href|href|http://|https://|ftp://"/>
     </module>
 </module>

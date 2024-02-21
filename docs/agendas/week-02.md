@@ -57,15 +57,15 @@ Attendees:      6
     - 
 - Don't exceed your minimum or something
 - Checkstyle:
-  - max 80 lines per method
-  - max 100 chars
-  - max 7 parameters per function
-  - tab-width: 4 spaces
-  - always a space between operands/characters
-  - Same line brackets
-  - Javadoc for non getters/setters
-  - Sorted imports alphabetically
-  - Always have an equals method if you have a hashcode function (and vica versa)
+  - max 80 lines per method - ADDED
+  - max 100 chars - ADDED
+  - max 7 parameters per function - ADDED
+  - tab-width: 4 spaces - ADDED
+  - always a space between operands/characters - ADDED
+  - Same line brackets - ADDED
+  - Javadoc for non getters/setters - Not possible?
+  - Sorted imports alphabetically - ADDED
+  - Always have an equals method if you have a hashcode function (and vica versa) - ADDED
   - The final class attribute checkstyle -- ADDED
   - Forbid the star import -- ADDED
   - Limit cyclomatic complexity -- ADDED
