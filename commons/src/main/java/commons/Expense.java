@@ -1,5 +1,6 @@
 package commons;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -9,11 +10,11 @@ public class Expense {
     private Object payingParticipant; //TODO CHANGE OBJECT CLASS TO PARTICIPANT WHEN AVAILABLE!
     private List<Object> receivingParticipants; //TODO CHANGE OBJECT CLASS TO PARTICIPANT WHEN AVAILABLE!
 
-    public Expense(String title, double amount, Object payingParticipant, List<Object> receivingParticipants) {
+    public Expense(String title, double amount, Object payingParticipant) {
         this.title = title;
         this.amount = amount;
         this.payingParticipant = payingParticipant;
-        this.receivingParticipants = receivingParticipants;
+        this.receivingParticipants = new ArrayList<>();
     }
 
     public String getTitle() {
