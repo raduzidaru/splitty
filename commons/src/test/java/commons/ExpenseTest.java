@@ -1,11 +1,10 @@
 package commons;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ExpenseTest {
@@ -40,35 +39,35 @@ class ExpenseTest {
     }
 
     @Test
-    void getPayingParticipant() {
-        assertEquals(p1, expense.getPayingParticipant());
+    void getPayer() {
+        assertEquals(p1, expense.getPayer());
     }
 
     @Test
-    void setPayingParticipant() {
+    void setPayer() {
         Object p2 = new Object();
-        expense.setPayingParticipant(p2);
-        assertEquals(p2, expense.getPayingParticipant());
+        expense.setPayer(p2);
+        assertEquals(p2, expense.getPayer());
     }
 
     @Test
-    void getReceivingParticipants() {
-        List<Object> receivingParticipants = new ArrayList<>();
-        assertEquals(receivingParticipants, expense.getReceivingParticipants());
+    void getOwingParticipants() {
+        List<Object> owingParticipants = new ArrayList<>();
+        assertEquals(owingParticipants, expense.getOwingParticipants());
     }
 
     @Test
-    void setReceivingParticipants() {
-        List<Object> receivingParticipants = new ArrayList<>();
+    void setOwingParticipants() {
+        List<Object> owingParticipants = new ArrayList<>();
 
         Object p2 = new Object();
         Object p3 = new Object();
 
-        receivingParticipants.add(p2);
-        receivingParticipants.add(p3);
+        owingParticipants.add(p2);
+        owingParticipants.add(p3);
 
-        expense.setReceivingParticipants(receivingParticipants);
-        assertEquals(receivingParticipants, expense.getReceivingParticipants());
+        expense.setOwingParticipants(owingParticipants);
+        assertEquals(owingParticipants, expense.getOwingParticipants());
 
     }
 
@@ -82,5 +81,27 @@ class ExpenseTest {
     void testHashCode() {
         Expense expense2 = new Expense("activity", 100.00, p1);
         assertEquals(expense.hashCode(), expense2.hashCode());
+    }
+
+
+    @Test
+    void testToString() { //TODO fix this when participant class has been added
+        List<Object> owingParticipants = new ArrayList<>();
+
+        Object p2 = new Object();
+        Object p3 = new Object();
+
+        owingParticipants.add(p2);
+        owingParticipants.add(p3);
+
+        expense.setOwingParticipants(owingParticipants);
+
+        String expectedString = "Expense{" +
+                "title: activity" +
+                ", amount: 100.0" +
+                ", payer: " + p1 +
+                ", owingParticipants: " + owingParticipants +
+                '}';
+        assertEquals(expectedString, expense.toString());
     }
 }

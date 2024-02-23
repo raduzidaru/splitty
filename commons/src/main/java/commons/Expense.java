@@ -7,14 +7,20 @@ import java.util.Objects;
 public class Expense {
     private String title;
     private double amount;
-    private Object payingParticipant; //TODO CHANGE OBJECT CLASS TO PARTICIPANT WHEN AVAILABLE!
-    private List<Object> receivingParticipants; //TODO CHANGE OBJECT CLASS TO PARTICIPANT WHEN AVAILABLE!
+    private Object payer; //TODO CHANGE OBJECT CLASS TO PARTICIPANT WHEN AVAILABLE!
+    private List<Object> owingParticipants; //TODO CHANGE OBJECT CLASS TO PARTICIPANT WHEN AVAILABLE!
 
-    public Expense(String title, double amount, Object payingParticipant) {
+    /**
+     * Constructor for an expense activity/item
+     * @param title     Title of the expense
+     * @param amount    Amount of the expense
+     * @param payer     The participant that paid for the expense
+     */
+    public Expense(String title, double amount, Object payer) {
         this.title = title;
         this.amount = amount;
-        this.payingParticipant = payingParticipant;
-        this.receivingParticipants = new ArrayList<>();
+        this.payer = payer;
+        this.owingParticipants = new ArrayList<>();
     }
 
     public String getTitle() {
@@ -33,32 +39,53 @@ public class Expense {
         this.amount = amount;
     }
 
-    public Object getPayingParticipant() {
-        return payingParticipant;
+    public Object getPayer() {
+        return payer;
     }
 
-    public void setPayingParticipant(Object payingParticipant) {
-        this.payingParticipant = payingParticipant;
+    public void setPayer(Object payer) {
+        this.payer = payer;
     }
 
-    public List<Object> getReceivingParticipants() {
-        return receivingParticipants;
+    public List<Object> getOwingParticipants() {
+        return owingParticipants;
     }
 
-    public void setReceivingParticipants(List<Object> receivingParticipants) {
-        this.receivingParticipants = receivingParticipants;
+    public void setOwingParticipants(List<Object> owingParticipants) {
+        this.owingParticipants = owingParticipants;
     }
 
+    /**
+     * Equals method for expense activity/item
+     *
+     * @param o expense being compared to this expense
+     * @return  true if equal, else return false
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Expense expense = (Expense) o;
-        return Double.compare(amount, expense.amount) == 0 && Objects.equals(title, expense.title) && Objects.equals(payingParticipant, expense.payingParticipant) && Objects.equals(receivingParticipants, expense.receivingParticipants);
+        return Double.compare(amount, expense.amount) == 0 && Objects.equals(title, expense.title) && Objects.equals(payer, expense.payer) && Objects.equals(owingParticipants, expense.owingParticipants);
+    }
+
+    /**
+     * Hashcode for expense activity/item
+     *
+     * @return Hashcode for this expense activity/item
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(title, amount, payer, owingParticipants);
     }
 
     @Override
-    public int hashCode() {
-        return Objects.hash(title, amount, payingParticipant, receivingParticipants);
+    public String toString() { //TODO change this after Participant class has been added
+        return "Expense{" +
+                "title: " + title  +
+                ", amount: " + amount +
+                ", payer: " + payer +
+                ", owingParticipants: " + owingParticipants +
+                '}';
     }
 }
