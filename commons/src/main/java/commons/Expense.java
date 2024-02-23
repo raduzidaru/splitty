@@ -66,7 +66,9 @@ public class Expense {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Expense expense = (Expense) o;
-        return Double.compare(amount, expense.amount) == 0 && Objects.equals(title, expense.title) && Objects.equals(payer, expense.payer) && Objects.equals(owingParticipants, expense.owingParticipants);
+        return Double.compare(amount, expense.amount) == 0 && Objects.equals(title, expense.title) &&
+                Objects.equals(payer, expense.payer) &&
+                Objects.equals(owingParticipants, expense.owingParticipants);
     }
 
     /**
