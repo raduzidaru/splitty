@@ -69,4 +69,9 @@ public class Event {
     public Object getAdmin() {
         return admin;
     }
+    public boolean joinEvent(Object participant, String entryCode){
+        if(!entryCode.equals(inviteCode)) return false;
+        participants.add(participant);
+        return true;
+    }
 }
