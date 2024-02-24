@@ -18,14 +18,14 @@ public class Event {
         participants = new ArrayList<>();
         participants.add(admin);
         expenses = new ArrayList<>();
-        inviteCode = randomCodeGenerator();
+        Random random = new SecureRandom();
+        inviteCode = randomCodeGenerator(random);
     }
 
-    private String randomCodeGenerator() {
+    private String randomCodeGenerator(Random random) {
         char[] chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".toCharArray();
         StringBuilder result = new StringBuilder();
-        Random random = new SecureRandom();
-        for(int i = 0; i < chars.length; i++){
+        for(int i = 0; i < 6; i++){
             result.append(chars[random.nextInt(chars.length)]);
         }
         return result.toString();
@@ -70,7 +70,7 @@ public class Event {
     public Object getAdmin() {
         return admin;
     }
-    public boolean joinEvent(Object participant, String entryCode){
+    public boolean join(Object participant, String entryCode){
         if(!entryCode.equals(inviteCode)) return false;
         participants.add(participant);
         return true;
