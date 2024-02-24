@@ -104,4 +104,19 @@ class ExpenseTest {
                 '}';
         assertEquals(expectedString, expense.toString());
     }
+
+    @Test
+    void equalSplit() {
+        List<Object> owingParticipants = new ArrayList<>();
+
+        Object p2 = new Object();
+        Object p3 = new Object();
+
+        owingParticipants.add(p2);
+        owingParticipants.add(p3);
+
+        expense.setOwingParticipants(owingParticipants);
+
+        assertEquals(50.00, expense.equalSplit());
+    }
 }

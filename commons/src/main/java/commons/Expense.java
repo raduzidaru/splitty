@@ -56,6 +56,16 @@ public class Expense {
     }
 
     /**
+     * Split the expense amount equally between each participant
+     *
+     * @return the split amount as a double
+     */
+    public double equalSplit() {
+        int participantsSize = owingParticipants.size();
+        return (amount / participantsSize);
+    }
+
+    /**
      * Equals method for expense activity/item
      *
      * @param o expense being compared to this expense
