@@ -89,9 +89,9 @@ class EventTest {
         participants.add("John Smith");
         String correctCode = event.getInviteCode();
         String wrongCode = "ABCDEFG";
-        assertEquals(false, event.join("Mark",wrongCode));
+        assertFalse(event.join("Mark", wrongCode));
         assertEquals(participants, event.getParticipants());
-        assertEquals(true, event.join("Mary",correctCode));
+        assertTrue(event.join("Mary", correctCode));
         participants.add("Mary");
         assertEquals(participants, event.getParticipants());
 
