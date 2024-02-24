@@ -2,6 +2,7 @@ package commons;
 
 import java.security.SecureRandom;
 import java.util.ArrayList;
+import java.util.Objects;
 import java.util.Random;
 
 public class Event {
@@ -73,5 +74,18 @@ public class Event {
         if(!entryCode.equals(inviteCode)) return false;
         participants.add(participant);
         return true;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Event event = (Event) o;
+        return Objects.equals(title, event.title) && Objects.equals(inviteCode, event.inviteCode) && Objects.equals(expenses, event.expenses) && Objects.equals(participants, event.participants) && Objects.equals(admin, event.admin);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(title, inviteCode, expenses, participants, admin);
     }
 }
