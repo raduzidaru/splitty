@@ -18,18 +18,18 @@ public class Event {
         participants = new ArrayList<>();
         participants.add(admin);
         expenses = new ArrayList<>();
-        inviteCode = randomCodeGenerator();
+        inviteCode = randomCodeGenerator(8);
     }
 
     /**
-     * Generates a 6-digit random code each time
-     * @return the 6-digit code
+     * Generates a length-digit random code each time
+     * @return the length-digit code
      */
-    private String randomCodeGenerator() {
-        char[] chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".toCharArray();
+    private String randomCodeGenerator(int length) {
+        char[] chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789".toCharArray();
         StringBuilder result = new StringBuilder();
         Random random = new SecureRandom();
-        for(int i = 0; i < 6; i++){
+        for(int i = 0; i < length; i++){
             result.append(chars[random.nextInt(chars.length)]);
         }
         return result.toString();
