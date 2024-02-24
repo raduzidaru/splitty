@@ -7,10 +7,10 @@ import java.util.Random;
 
 public class Event {
     private String title;
-    private String inviteCode;
+    private final String inviteCode;
     private ArrayList<Object> expenses;
     private ArrayList<Object> participants;
-    private Object admin;
+    private final Object admin;
 
     public Event(String title, Object admin) {
         this.title = title;
@@ -18,13 +18,17 @@ public class Event {
         participants = new ArrayList<>();
         participants.add(admin);
         expenses = new ArrayList<>();
-        Random random = new SecureRandom();
-        inviteCode = randomCodeGenerator(random);
+        inviteCode = randomCodeGenerator();
     }
 
-    private String randomCodeGenerator(Random random) {
+    /**
+     * Generates a 6-digit random code each time
+     * @return the 6-digit code
+     */
+    private String randomCodeGenerator() {
         char[] chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".toCharArray();
         StringBuilder result = new StringBuilder();
+        Random random = new SecureRandom();
         for(int i = 0; i < 6; i++){
             result.append(chars[random.nextInt(chars.length)]);
         }
@@ -70,6 +74,13 @@ public class Event {
     public Object getAdmin() {
         return admin;
     }
+
+    /**
+     * Attempt to join a certain event using an invite code
+     * @param participant the participant trying to connect
+     * @param entryCode the code they are attempting to enter with
+     * @return true if joined successfully, false otherwise
+     */
     public boolean join(Object participant, String entryCode){
         if(!entryCode.equals(inviteCode)) return false;
         participants.add(participant);

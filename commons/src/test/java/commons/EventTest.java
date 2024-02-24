@@ -2,9 +2,7 @@ package commons;
 
 import org.junit.jupiter.api.Test;
 
-import java.security.SecureRandom;
 import java.util.ArrayList;
-import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -93,7 +91,6 @@ class EventTest {
         String wrongCode = "ABCDEFG";
         assertEquals(false, event.join("Mark",wrongCode));
         assertEquals(participants, event.getParticipants());
-
         assertEquals(true, event.join("Mary",correctCode));
         participants.add("Mary");
         assertEquals(participants, event.getParticipants());
