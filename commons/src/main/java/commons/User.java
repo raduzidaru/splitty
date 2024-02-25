@@ -19,17 +19,12 @@ public class User {
 
     private String name;
 
-    // This should be integrated with the event class
-    @OneToMany(cascade = CascadeType.PERSIST)
-    private List<Event> events;
-
     // This should be integrated with the participant class
     @OneToMany(cascade = CascadeType.PERSIST)
     private List<Participant> participants;
 
     public User(String name) {
         this.name = name;
-        this.events = new ArrayList<>();
         this.participants = new ArrayList<>();
     }
 
@@ -46,11 +41,7 @@ public class User {
     }
 
     public List<Event> getEvents() {
-        return events;
-    }
-
-    public void setEvents(List<Event> events) {
-        this.events = events;
+        return getParticipants().stream().map(Participant::getEvent).toList();
     }
 
     public List<Participant> getParticipants() {
@@ -74,10 +65,6 @@ public class User {
     @Override
     public String toString() {
         String result = "";
-        if (events != null) {
-            result = "events: " + events.toString() + "\n";
-        }
-
         if (participants != null) {
             result += "participants: " + participants.toString() + "\n";
         }
