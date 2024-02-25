@@ -44,7 +44,7 @@ class EventTest {
         Optional<Participant> participant = event.addParticipant(ANOTHER_USER);
 
         HashSet<Object> participants = new HashSet<>();
-        participants.add(new Participant(SOME_USER, event));
+        participants.add(new Participant(SOME_USER));
         participants.add(participant.get());
         assertEquals(participants, event.getParticipants());
     }
@@ -52,7 +52,7 @@ class EventTest {
     @Test
     void getParticipant() {
         Event event = new Event("Trip",SOME_USER);
-        Participant participant1 = new Participant(SOME_USER, event);
+        Participant participant1 = new Participant(SOME_USER);
         Participant participant2 = event.addParticipant(ANOTHER_USER).get();
         assertEquals(participant1, event.getParticipant(SOME_USER).get());
         assertEquals(participant2, event.getParticipant(ANOTHER_USER).get());
@@ -62,12 +62,15 @@ class EventTest {
     void removeParticipant() {
         Event event = new Event("Trip",SOME_USER);
         event.addParticipant(ANOTHER_USER);
-        event.removeParticipant(ANOTHER_USER);
+
+        assertTrue(event.removeParticipant(ANOTHER_USER));
 
         HashSet<Object> participants = new HashSet<>();
-        participants.add(new Participant(SOME_USER, event));
+        participants.add(new Participant(SOME_USER));
 
         assertEquals(participants, event.getParticipants());
+        
+        assertFalse(event.removeParticipant(ANOTHER_USER));
     }
 
     @Test
@@ -79,7 +82,7 @@ class EventTest {
     @Test
     void addExpenses() {
         Event event = new Event("Trip", SOME_USER);
-        Expense expense = new Expense("Fuel", 95.50d, new Participant(SOME_USER, event));
+        Expense expense = new Expense("Fuel", 95.50d, new Participant(SOME_USER));
         event.addExpense(expense);
 
         HashSet<Expense> expenses = new HashSet<>();
@@ -106,7 +109,7 @@ class EventTest {
         Event event = new Event("Trip",SOME_USER);
 
         HashSet<Object> participants = new HashSet<>();
-        participants.add(new Participant(SOME_USER, event));
+        participants.add(new Participant(SOME_USER));
 
         String correctCode = event.getInviteCode();
         String wrongCode = "ABCDEFG";

@@ -14,16 +14,12 @@ public class UserTest {
     public void checkConstructor() {
         User u = new User("Name");
         assertEquals("Name", u.getName());
-        assertNull(u.getEvents());
-        assertNull(u.getParticipants());
     }
 
     @Test
     public void checkEmptyConstructor() {
         User u = new User();
         assertNull(u.getName());
-        assertNull(u.getEvents());
-        assertNull(u.getParticipants());
     }
 
     @Test

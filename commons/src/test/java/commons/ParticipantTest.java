@@ -11,7 +11,7 @@ public class ParticipantTest {
     void constructorTest(){
         User user = new User("Radu");
         Event event = new Event("Test Event", user);
-        Participant p1 = new Participant(user, event);
+        Participant p1 = new Participant(user);
         assertNotNull(p1);
     }
 
@@ -19,7 +19,7 @@ public class ParticipantTest {
     void getUser() {
         User user = new User("Radu");
         Event event = new Event("Test Event", user);
-        Participant p1 = new Participant(user, event);
+        Participant p1 = new Participant(user);
         assertEquals(p1.getUser(), user);
     }
 
@@ -28,7 +28,7 @@ public class ParticipantTest {
     void getUsername() {
         User user = new User("Radu");
         Event event = new Event("Test Event", user);
-        Participant p1 = new Participant(user, event);
+        Participant p1 = new Participant(user);
         assertEquals(p1.getUsername(), "Radu");
     }
 
@@ -36,25 +36,8 @@ public class ParticipantTest {
     void setUsername() {
         User user = new User("Radu");
         Event event = new Event("Test Event", user);
-        Participant p1 = new Participant(user, event);
+        Participant p1 = new Participant(user);
         p1.setUsername("Dan");
         assertEquals(p1.getUsername(), "Dan");
-    }
-
-    @Test
-    void getEvent() {
-        User user = new User("Radu");
-        Event event = new Event("Test Event", user);
-        Participant p1 = new Participant(user, event);
-        assertEquals(p1.getEvent(), event);
-    }
-
-    @Test
-    void setEvent() {
-        User user = new User("Radu");
-        Event event = new Event("Test Event", user);
-        Participant p1 = new Participant(user, event);
-        p1.setEvent(new Event("Test 2", user));
-        assertEquals(p1.getEvent(), new Event("Test 2", user));
     }
 }
