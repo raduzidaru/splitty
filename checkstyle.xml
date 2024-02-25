@@ -6,6 +6,7 @@
 <module name = "Checker">
     <module name="TreeWalker">
         <module name="UnusedImports" />
+<!--        It doesn't seem possible to enforce javadoc comments for non-getters/setter methods :/ -->
 <!--        <module name="MissingJavadocMethod">-->
 <!--            <property name="severity" value="warning"/>-->
 <!--            <property name="scope" value="private"/>-->
