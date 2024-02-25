@@ -19,12 +19,13 @@ public class Event {
     @OneToMany(mappedBy = "event")
     private Set<Participant> participants;
 
-    public Event(String title, Participant creator) {
+    public Event(String title, User creator) {
         this.title = title;
-        participants = new HashSet<>();
-        participants.add(creator);
         expenses = new HashSet<>();
         inviteCode = randomCodeGenerator(8);
+
+        participants = new HashSet<>();
+        this.addParticipant(creator);
     }
 
     // no-arg constructor for database mapping
@@ -58,16 +59,25 @@ public class Event {
         return participants;
     }
 
-    public void addParticipant(Participant participant) {
-        if(!participants.contains(participant)){
-            this.participants.add(participant);
+    public Optional<Participant> getParticipant(User user) {
+        for (Participant participant : participants) {
+            if (participant.getUser().equals(user)) {
+                return Optional.of(participant);
+            }
         }
+        return Optional.empty();
     }
 
-    public void removeParticipant(Participant participant) {
-        if(participants.contains(participant)){
-            this.participants.remove(participant);
-        }
+    public Optional<Participant> addParticipant(User user) {
+        Participant participant = new Participant(user, this);
+        if (this.participants.contains(participant)) return Optional.empty();
+        this.participants.add(participant);
+        return Optional.of(participant);
+    }
+
+    public boolean removeParticipant(User user) {
+        Participant participant = new Participant(user, this);
+        return this.participants.remove(participant);
     }
 
     public String getInviteCode() {
@@ -86,12 +96,12 @@ public class Event {
      * Attempt to join a certain event using an invite code
      * @param participant the participant trying to connect
      * @param entryCode the code they are attempting to enter with
-     * @return true if joined successfully, false otherwise
+     * @return The participant if the code was valid and the user
+     * wasn't already participating
      */
-    public boolean join(Participant participant, String entryCode){
-        if(!entryCode.equals(inviteCode)) return false;
-        participants.add(participant);
-        return true;
+    public Optional<Participant> join(User user, String entryCode){
+        if (!entryCode.equals(inviteCode)) return Optional.empty();
+        return addParticipant(user);
     }
 
     @Override

@@ -5,6 +5,7 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.apache.commons.lang3.builder.ToStringStyle.MULTI_LINE_STYLE;
@@ -16,8 +17,7 @@ public class User {
     @GeneratedValue(strategy = GenerationType.AUTO)
     public long id;
 
-    @Column(unique = true)
-    private String email;
+    private String name;
 
     // This should be integrated with the event class
     @OneToMany(cascade = CascadeType.PERSIST)
@@ -27,26 +27,22 @@ public class User {
     @OneToMany(cascade = CascadeType.PERSIST)
     private List<Participant> participants;
 
-    public User(String email, List<Event> events, List<Participant> participants) {
-        this.email = email;
-        this.events = events;
-        this.participants = participants;
-    }
-
-    public User(String email) {
-        this.email = email;
+    public User(String name) {
+        this.name = name;
+        this.events = new ArrayList<>();
+        this.participants = new ArrayList<>();
     }
 
     public User() {
         // for object mappers
     }
 
-    public String getEmail() {
-        return email;
+    public String getName() {
+        return name;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setName(String name) {
+        this.name = name;
     }
 
     public List<Event> getEvents() {
@@ -87,7 +83,7 @@ public class User {
         }
 
         return new ToStringBuilder(this, MULTI_LINE_STYLE)
-                .append("email", email)
+                .append("name", name)
                 .append(result)
                 .toString();
     }
