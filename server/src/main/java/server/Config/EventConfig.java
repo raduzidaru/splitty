@@ -1,7 +1,6 @@
 package server.Config;
 
 import commons.Event;
-import commons.Participant;
 import commons.User;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
