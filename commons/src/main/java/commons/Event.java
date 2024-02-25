@@ -6,18 +6,10 @@ import java.security.SecureRandom;
 import java.util.*;
 
 @Entity
-@Table(name="Event")
+@Table(name = "event")
 public class Event {
     @Id
-    @SequenceGenerator(
-            name = "event_generator",
-            sequenceName = "ENTITY_SEQ",
-            allocationSize = 1
-    )
-    @GeneratedValue(
-            strategy = GenerationType.SEQUENCE,
-            generator = "event_generator"
-    )
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
 
     private String title;

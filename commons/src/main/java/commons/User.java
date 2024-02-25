@@ -10,9 +10,12 @@ import java.util.List;
 import static org.apache.commons.lang3.builder.ToStringStyle.MULTI_LINE_STYLE;
 
 @Entity
+@Table(name = "appuser")
 public class User {
-    // Should be unique!!
     @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    public long id;
+
     @Column(unique = true)
     private String email;
 

@@ -6,18 +6,10 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
-@Table(name = "Expense")
+@Table(name = "expense")
 public class Expense {
     @Id
-    @SequenceGenerator(
-            name = "event_generator",
-            sequenceName = "ENTITY_SEQ",
-            allocationSize = 1
-    )
-    @GeneratedValue(
-            strategy = GenerationType.SEQUENCE,
-            generator = "event_generator"
-    )
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
 
     @ManyToOne
