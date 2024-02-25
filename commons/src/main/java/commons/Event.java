@@ -1,24 +1,43 @@
 package commons;
 
+import jakarta.persistence.*;
+
 import java.security.SecureRandom;
-import java.util.ArrayList;
-import java.util.Objects;
-import java.util.Random;
+import java.util.*;
 
+@Entity
+@Table(name="Event")
 public class Event {
-    private String title;
-    private final String inviteCode;
-    private ArrayList<Object> expenses;
-    private ArrayList<Object> participants;
-    private final Object admin;
+    @Id
+    @SequenceGenerator(
+            name = "event_generator",
+            sequenceName = "ENTITY_SEQ",
+            allocationSize = 1
+    )
+    @GeneratedValue(
+            strategy = GenerationType.SEQUENCE,
+            generator = "event_generator"
+    )
+    private long id;
 
-    public Event(String title, Object admin) {
+    private String title;
+    private String inviteCode;
+    @OneToMany(mappedBy = "event")
+    private Set<Expense> expenses;
+    @OneToMany(mappedBy = "event")
+    private Set<Participant> participants;
+
+    public Event(String title, Participant creator) {
         this.title = title;
-        this.admin = admin;
-        participants = new ArrayList<>();
-        participants.add(admin);
-        expenses = new ArrayList<>();
+        participants = new HashSet<>();
+        participants.add(creator);
+        expenses = new HashSet<>();
         inviteCode = randomCodeGenerator(8);
+    }
+
+    // no-arg constructor for database mapping
+    public Event(){
+
     }
 
     /**
@@ -43,17 +62,17 @@ public class Event {
         this.title = title;
     }
 
-    public ArrayList<Object> getParticipants() {
+    public Set<Participant> getParticipants() {
         return participants;
     }
 
-    public void addParticipant(Object participant) {
+    public void addParticipant(Participant participant) {
         if(!participants.contains(participant)){
-        this.participants.add(participant);
+            this.participants.add(participant);
         }
     }
 
-    public void removeParticipant(Object participant) {
+    public void removeParticipant(Participant participant) {
         if(participants.contains(participant)){
             this.participants.remove(participant);
         }
@@ -63,16 +82,12 @@ public class Event {
         return inviteCode;
     }
 
-    public ArrayList<Object> getExpenses() {
+    public Set<Expense> getExpenses() {
         return expenses;
     }
 
-    public void addExpense(Object expense){
+    public void addExpense(Expense expense){
         this.expenses.add(expense);
-    }
-
-    public Object getAdmin() {
-        return admin;
     }
 
     /**
@@ -81,7 +96,7 @@ public class Event {
      * @param entryCode the code they are attempting to enter with
      * @return true if joined successfully, false otherwise
      */
-    public boolean join(Object participant, String entryCode){
+    public boolean join(Participant participant, String entryCode){
         if(!entryCode.equals(inviteCode)) return false;
         participants.add(participant);
         return true;
@@ -92,11 +107,11 @@ public class Event {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Event event = (Event) o;
-        return Objects.equals(title, event.title) && Objects.equals(inviteCode, event.inviteCode) && Objects.equals(expenses, event.expenses) && Objects.equals(participants, event.participants) && Objects.equals(admin, event.admin);
+        return Objects.equals(title, event.title) && Objects.equals(inviteCode, event.inviteCode) && Objects.equals(expenses, event.expenses) && Objects.equals(participants, event.participants);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(title, inviteCode, expenses, participants, admin);
+        return Objects.hash(title, inviteCode, expenses, participants);
     }
 }
