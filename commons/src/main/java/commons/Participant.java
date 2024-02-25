@@ -81,6 +81,10 @@ public class Participant {
         return this.event;
     }
 
+    public void setEvent(Event event){
+        this.event = event;
+    }
+
     @Override
     public String toString() {
         String result = "";
