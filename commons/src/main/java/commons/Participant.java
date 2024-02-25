@@ -7,12 +7,12 @@ import java.util.Objects;
 public class Participant {
 
     private String name;
-    private List<Event> events;
+    private Event event;
     private List<Expense> expenses;
 
-    public Participant(String name){
+    public Participant(String name, Event event){
         this.name = name;
-        events = new ArrayList<>();
+        this.event = event;
         expenses = new ArrayList<>();
     }
 
@@ -24,14 +24,6 @@ public class Participant {
         expenses.remove(expense);
     }
 
-    public void addEvent(Event event){
-        this.events.add(event);
-    }
-
-    public void removeEvent(Event event){
-        events.remove(event);
-    }
-
     public String getName(){
         return this.name;
     }
@@ -40,8 +32,12 @@ public class Participant {
         this.name = name;
     }
 
-    public List<Event> getEvents(){
-        return this.events;
+    public Event getEvent(){
+        return this.event;
+    }
+
+    public void setEvent(Event event){
+        this.event = event;
     }
 
     public List<Expense> getExpenses(){
@@ -49,15 +45,27 @@ public class Participant {
     }
 
     @Override
+    public String toString() {
+        String result = "";
+        result = result + "Participant named " + this.name
+                        + " assigned to event " + this.event.getTitle()
+                        + " with the following expenses:\n";
+        for(Expense expense : expenses){
+            result += expense.toString() + "\n";
+        }
+        return result;
+    }
+
+    @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Participant that = (Participant) o;
-        return Objects.equals(name, that.name) && Objects.equals(events, that.events) && Objects.equals(expenses, that.expenses);
+        return Objects.equals(name, that.name) && Objects.equals(event, that.event) && Objects.equals(expenses, that.expenses);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, events, expenses);
+        return Objects.hash(name, event, expenses);
     }
 }
