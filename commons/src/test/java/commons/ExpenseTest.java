@@ -1,11 +1,11 @@
 package commons;
 
-//import java.util.ArrayList;
-//import java.util.List;
-//
-//import org.junit.jupiter.api.BeforeEach;
-//import org.junit.jupiter.api.Test;
-//import static org.junit.jupiter.api.Assertions.*;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 class ExpenseTest {
     private Expense expense;
@@ -20,32 +20,32 @@ class ExpenseTest {
 //        this.expense = new Expense("activity", 100.00, p1);
 //    }
 
-//    @Test
-//    void getTitle() {
-//        assertEquals("activity", expense.getTitle());
-//    }
+    @Test
+    void getTitle() {
+        assertEquals("activity", expense.getTitle());
+    }
 
-//    @Test
-//    void setTitle() {
-//        expense.setTitle("activityEdit");
-//        assertEquals("activityEdit", expense.getTitle());
-//    }
+    @Test
+    void setTitle() {
+        expense.setTitle("activityEdit");
+        assertEquals("activityEdit", expense.getTitle());
+    }
 
-//    @Test
-//    void getAmount() {
-//        assertEquals(100.00, expense.getAmount());
-//    }
+    @Test
+    void getAmount() {
+        assertEquals(100.00, expense.getAmount());
+    }
 
-//    @Test
-//    void setAmount() {
-//        expense.setAmount(200.00);
-//        assertEquals(200.00, expense.getAmount());
-//    }
+    @Test
+    void setAmount() {
+        expense.setAmount(200.00);
+        assertEquals(200.00, expense.getAmount());
+    }
 
-//    @Test
-//    void getPayer() {
-//        assertEquals(p1, expense.getPayer());
-//    }
+    @Test
+    void getPayer() {
+        assertEquals(p1, expense.getPayer());
+    }
 
 //    @Test
 //    void setPayer() {
@@ -54,11 +54,11 @@ class ExpenseTest {
 //        assertEquals(p2, expense.getPayer());
 //    }
 
-//    @Test
-//    void getOwingParticipants() {
-//        List<Object> owingParticipants = new ArrayList<>();
-//        assertEquals(owingParticipants, expense.getOwingParticipants());
-//    }
+    @Test
+    void getOwingParticipants() {
+        List<Object> owingParticipants = new ArrayList<>();
+        assertEquals(owingParticipants, expense.getOwingParticipants());
+    }
 
 //    @Test
 //    void setOwingParticipants() {
