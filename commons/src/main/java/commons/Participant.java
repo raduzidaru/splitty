@@ -16,6 +16,7 @@ public class Participant {
     @ManyToOne
     private User user;
 
+    @SuppressWarnings("unused")
     public Participant() {}
 
     public Participant(User user){

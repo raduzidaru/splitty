@@ -31,6 +31,7 @@ public class Event {
     }
 
     // no-arg constructor for database mapping
+    @SuppressWarnings("unused")
     public Event(){
 
     }

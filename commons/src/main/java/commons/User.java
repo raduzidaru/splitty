@@ -20,6 +20,7 @@ public class User {
         this.name = name;
     }
 
+    @SuppressWarnings("unused")
     public User() {
         // for object mappers
     }
