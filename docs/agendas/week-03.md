@@ -26,6 +26,7 @@ Attendees:      6
 - If the TA has any announcements or new information about the project. (0-2 min)
 - If anyone has any questions for the TA, they can be asked now. (0-2 min)
   - Q: Do we have permissions to make MR Approvals required? (1 min)
+  - Q: Is our invite code generation good enough? (2 min)
 
 # Main Agenda Points
 - Have deadlines for individual tasks? (5 min)
