@@ -1,56 +1,93 @@
 package commons;
 
+import jakarta.persistence.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+@Entity
+@Table(name = "participant")
 public class Participant {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private long id;
 
-    private String name;
+    private String username;
+
+    @ManyToOne
+    private User user;
+
+    @ManyToOne
     private Event event;
-    private List<Expense> expenses;
 
-    public Participant(String name, Event event){
-        this.name = name;
+    @OneToMany
+    private List<Expense> paidExpenses;
+
+    @ManyToMany
+    private List<Expense> owedExpenses;
+
+    public Participant() {}
+
+    public Participant(User user, Event event){
+        this.username = user.getName();
+        this.user = user;
         this.event = event;
-        expenses = new ArrayList<>();
+        paidExpenses = new ArrayList<>();
+        owedExpenses = new ArrayList<>();
     }
 
-    public void addExpense(Expense expense){
-        this.expenses.add(expense);
+    public long getId() {
+        return id;
     }
 
-    public void removeExpense(Expense expense){
-        expenses.remove(expense);
+    public User getUser() {
+        return user;
     }
 
-    public String getName(){
-        return this.name;
+    public List<Expense> getOwedExpenses(){
+        return this.owedExpenses;
     }
 
-    public void setName(String name){
-        this.name = name;
+    public List<Expense> getPaidExpenses() {
+        return paidExpenses;
+    }
+
+    public void addOwedExpense(Expense expense){
+        this.owedExpenses.add(expense);
+    }
+
+    public void removeOwedExpense(Expense expense){
+        owedExpenses.remove(expense);
+    }
+
+    public void addPaidExpense(Expense expense){
+        this.paidExpenses.add(expense);
+    }
+
+    public void removePaidExpense(Expense expense){
+        paidExpenses.remove(expense);
+    }
+
+    public String getUsername(){
+        return this.username;
+    }
+
+    public void setUsername(String username){
+        this.username = username;
     }
 
     public Event getEvent(){
         return this.event;
     }
 
-    public void setEvent(Event event){
-        this.event = event;
-    }
-
-    public List<Expense> getExpenses(){
-        return this.expenses;
-    }
-
     @Override
     public String toString() {
         String result = "";
-        result = result + "Participant named " + this.name
+        result = result + "Participant named " + this.username
                         + " assigned to event " + this.event.getTitle()
                         + " with the following expenses:\n";
-        for(Expense expense : expenses){
+        for(Expense expense : owedExpenses){
             result += expense.toString() + "\n";
         }
         return result;
@@ -61,11 +98,11 @@ public class Participant {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Participant that = (Participant) o;
-        return Objects.equals(name, that.name) && Objects.equals(event, that.event) && Objects.equals(expenses, that.expenses);
+        return Objects.equals(username, that.username) && Objects.equals(event, that.event) && Objects.equals(owedExpenses, that.owedExpenses);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, event, expenses);
+        return Objects.hash(username, event, owedExpenses);
     }
 }
