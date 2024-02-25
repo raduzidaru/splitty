@@ -1,6 +1,8 @@
 package commons;
 
 import jakarta.persistence.*;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -12,16 +14,12 @@ public class Expense {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
 
-    @ManyToOne
-    @JoinColumn(name = "event_id", nullable = false)
-    private Event event;
-
     private String title;
     private double amount;
-    @ManyToOne
-    private Participant payer; //TODO CHANGE OBJECT CLASS TO PARTICIPANT WHEN AVAILABLE!
-    @ManyToMany
-    private Set<Participant> owingParticipants; //TODO CHANGE OBJECT CLASS TO PARTICIPANT WHEN AVAILABLE!
+    @ManyToOne(cascade = CascadeType.ALL)
+    private Participant payer;
+    @ManyToMany(cascade = CascadeType.ALL)
+    private Set<Participant> owingParticipants;
 
     /**
      * Constructor for an expense activity/item
@@ -84,37 +82,18 @@ public class Expense {
         return (amount / participantsSize);
     }
 
-    /**
-     * Equals method for expense activity/item
-     *
-     * @param o expense being compared to this expense
-     * @return  true if equal, else return false
-     */
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Expense expense = (Expense) o;
-        return Double.compare(amount, expense.amount) == 0 && title.equals(expense.title) &&
-                payer.equals(expense.payer) &&
-                owingParticipants.equals(expense.owingParticipants);
+    public boolean equals(Object obj) {
+        return EqualsBuilder.reflectionEquals(this, obj);
     }
 
-    /**
-     * Hashcode for expense activity/item
-     *
-     * @return Hashcode for this expense activity/item
-     */
     @Override
     public int hashCode() {
-        return title.hashCode() +
-                (int)(amount * 23.0) +
-                payer.hashCode() +
-                owingParticipants.hashCode();
+        return HashCodeBuilder.reflectionHashCode(this);
     }
 
     @Override
-    public String toString() { //TODO change this after Participant class has been added
+    public String toString() {
         return "Expense{" +
                 "title: " + title  +
                 ", amount: " + amount +

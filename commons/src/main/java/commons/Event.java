@@ -1,6 +1,8 @@
 package commons;
 
 import jakarta.persistence.*;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.security.SecureRandom;
 import java.util.*;
@@ -14,9 +16,9 @@ public class Event {
 
     private String title;
     private String inviteCode;
-    @OneToMany(mappedBy = "event")
+    @OneToMany(cascade = CascadeType.ALL)
     private Set<Expense> expenses;
-    @OneToMany(mappedBy = "event")
+    @OneToMany(cascade = CascadeType.ALL)
     private Set<Participant> participants;
 
     public Event(String title, User creator) {
@@ -70,15 +72,19 @@ public class Event {
     }
 
     public Optional<Participant> addParticipant(User user) {
-        Participant participant = new Participant(user, this);
+        Participant participant = new Participant(user);
         if (this.participants.contains(participant)) return Optional.empty();
         this.participants.add(participant);
         return Optional.of(participant);
     }
 
     public boolean removeParticipant(User user) {
-        Participant participant = new Participant(user, this);
-        return this.participants.remove(participant);
+        for (Participant participant : participants) {
+            if (participant.getUser().equals(user)) {
+               return this.participants.remove(participant);
+            }
+        }
+        return false;
     }
 
     public String getInviteCode() {
@@ -95,7 +101,7 @@ public class Event {
 
     /**
      * Attempt to join a certain event using an invite code
-     * @param participant the participant trying to connect
+     * @param user the participant trying to connect
      * @param entryCode the code they are attempting to enter with
      * @return The participant if the code was valid and the user
      * wasn't already participating
@@ -106,15 +112,12 @@ public class Event {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Event event = (Event) o;
-        return Objects.equals(title, event.title) && Objects.equals(inviteCode, event.inviteCode) && Objects.equals(expenses, event.expenses) && Objects.equals(participants, event.participants);
+    public boolean equals(Object obj) {
+        return EqualsBuilder.reflectionEquals(this, obj);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(title, inviteCode, expenses, participants);
+        return HashCodeBuilder.reflectionHashCode(this);
     }
 }
