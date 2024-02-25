@@ -2,6 +2,7 @@ package commons;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Participant {
 
@@ -47,4 +48,16 @@ public class Participant {
         return this.expenses;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Participant that = (Participant) o;
+        return Objects.equals(name, that.name) && Objects.equals(events, that.events) && Objects.equals(expenses, that.expenses);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, events, expenses);
+    }
 }
