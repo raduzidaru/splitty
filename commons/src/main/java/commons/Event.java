@@ -16,9 +16,9 @@ public class Event {
 
     private String title;
     private String inviteCode;
-    @OneToMany(mappedBy = "event")
+    @OneToMany(cascade = CascadeType.ALL)
     private Set<Expense> expenses;
-    @OneToMany(mappedBy = "event")
+    @OneToMany(cascade = CascadeType.ALL)
     private Set<Participant> participants;
 
     public Event(String title, User creator) {

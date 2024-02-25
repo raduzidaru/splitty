@@ -16,9 +16,9 @@ public class Expense {
 
     private String title;
     private double amount;
-    @ManyToOne
+    @ManyToOne(cascade = CascadeType.ALL)
     private Participant payer;
-    @ManyToMany
+    @ManyToMany(cascade = CascadeType.ALL)
     private Set<Participant> owingParticipants;
 
     /**

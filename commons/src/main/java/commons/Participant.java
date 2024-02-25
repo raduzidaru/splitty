@@ -13,7 +13,7 @@ public class Participant {
 
     private String username;
 
-    @ManyToOne
+    @ManyToOne(cascade = CascadeType.PERSIST)
     private User user;
 
     @SuppressWarnings("unused")

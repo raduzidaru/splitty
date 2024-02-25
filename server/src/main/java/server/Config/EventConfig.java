@@ -2,6 +2,7 @@ package server.Config;
 
 import commons.Event;
 import commons.Participant;
+import commons.User;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,17 +17,11 @@ public class EventConfig {
         return args -> {
             Event a = new Event(
                     "test1",
-                    new Participant(
-                            "Nameadsa",
-                            new Event()
-                    )
+                    new User("Nameadsa")
             );
             Event b = new Event(
                     "this event is cooler than test1",
-                    new Participant(
-                            "John",
-                            new Event()
-                    )
+                    new User("John")
             );
 
             repo.saveAll(List.of(a, b));
