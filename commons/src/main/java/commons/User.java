@@ -33,6 +33,7 @@ public class User {
         this.participants = new ArrayList<>();
     }
 
+    @SuppressWarnings("unused")
     public User() {
         // for object mappers
     }

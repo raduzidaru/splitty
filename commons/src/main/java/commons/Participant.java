@@ -27,6 +27,7 @@ public class Participant {
     @ManyToMany
     private List<Expense> owedExpenses;
 
+    @SuppressWarnings("unused")
     public Participant() {}
 
     public Participant(User user, Event event){

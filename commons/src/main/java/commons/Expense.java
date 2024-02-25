@@ -37,6 +37,7 @@ public class Expense {
     }
 
     // no-arg constructor for entity mapping
+    @SuppressWarnings("unused")
     public Expense() {
 
     }
