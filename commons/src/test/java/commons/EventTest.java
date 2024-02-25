@@ -2,7 +2,6 @@ package commons;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Optional;
 
@@ -12,9 +11,6 @@ class EventTest {
 
     private static final User SOME_USER = new User("User 1");
     private static final User ANOTHER_USER = new User("User 2");
-
-//    private static final Event SOME_EVENT = new Event("the best party of the year", SOME_USER);
-
 
 
     @Test
