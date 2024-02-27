@@ -6,8 +6,126 @@
 <module name = "Checker">
     <module name="TreeWalker">
         <module name="UnusedImports" />
+<!--        It doesn't seem possible to enforce javadoc comments for non-getters/setter methods :/ -->
+<!--        <module name="MissingJavadocMethod">-->
+<!--            <property name="severity" value="warning"/>-->
+<!--            <property name="scope" value="private"/>-->
+<!--            <property name="minLineCount" value="0"/>-->
+<!--            <property name="allowedAnnotations" value="Main"/>-->
+<!--            <property name="tokens" value="METHOD_DEF, CTOR_DEF, COMPACT_CTOR_DEF"/>-->
+<!--        </module>-->
+<!--        <module name="JavadocMethod">-->
+<!--            <property name="accessModifiers" value="public"/>-->
+<!--            <property name="allowMissingParamTags" value="false"/>-->
+<!--            <property name="allowMissingReturnTag" value="false"/>-->
+<!--        </module>-->
+        <module name="MethodLength">
+            <property name="severity" value="warning"/>
+            <property name="tokens" value="METHOD_DEF, CTOR_DEF, COMPACT_CTOR_DEF"/>
+            <property name="max" value="70"/>
+        </module>
+        <module name="MethodLength">
+            <property name="severity" value="error"/>
+            <property name="tokens" value="METHOD_DEF, CTOR_DEF, COMPACT_CTOR_DEF"/>
+            <property name="max" value="80"/>
+        </module>
+<!--        Not possible since Entity attributes should be public-->
+<!--        <module name="VisibilityModifier">-->
+<!--            <property name="severity" value="warning"/>-->
+<!--            <property name="protectedAllowed" value="true"/>-->
+<!--        </module>-->
+        <module name="OuterTypeFilename">
+            <property name="severity" value="warning"/>
+        </module>
+        <module name="ParameterNumber">
+            <property name="severity" value="warning"/>
+            <property name="tokens" value="METHOD_DEF, CTOR_DEF"/>
+            <property name="max" value="7"/>
+        </module>
+        <module name="CyclomaticComplexity">
+            <property name="severity" value="warning"/>
+            <property name="switchBlockAsSingleDecisionPoint" value="true"/>
+            <property name="max" value="6"/>
+            <property name="tokens" value="LITERAL_WHILE, LITERAL_DO, LITERAL_FOR, LITERAL_IF, LITERAL_SWITCH, LITERAL_CASE, QUESTION"/>
+        </module>
+        <module name="CyclomaticComplexity">
+            <property name="severity" value="error"/>
+            <property name="switchBlockAsSingleDecisionPoint" value="true"/>
+            <property name="max" value="10"/>
+            <property name="tokens" value="LITERAL_WHILE, LITERAL_DO, LITERAL_FOR, LITERAL_IF, LITERAL_SWITCH, LITERAL_CASE, QUESTION"/>
+        </module>
+        <module name="Indentation">
+            <property name="severity" value="warning"/>
+        </module>
+        <module name="UnusedImports">
+            <property name="severity" value="warning"/>
+        </module>
+        <module name="MemberName">
+            <property name="severity" value="warning"/>
+        </module>
+        <module name="MethodName">
+            <property name="severity" value="warning"/>
+        </module>
+        <module name="ParameterName">
+            <property name="severity" value="warning"/>
+        </module>
+        <module name="LocalVariableName">
+            <property name="severity" value="warning"/>
+        </module>
+        <module name="StaticVariableName">
+            <property name="severity" value="warning"/>
+        </module>
+        <module name="LambdaParameterName">
+            <property name="severity" value="warning"/>
+        </module>
+        <module name="TypeName">
+            <property name="severity" value="warning"/>
+        </module>
+        <module name="ClassTypeParameterName">
+            <property name="format" value="(^[A-Z][0-9]?)$|([A-Z][a-zA-Z0-9]*$)"/>
+            <message key="name.invalidPattern" value="Class type name ''{0}'' must match pattern ''{1}''."/>
+        </module>
+        <!--    Final attribute rule -->
+<!--        Affects all variables, not just class parameters-->
+<!--        <module name="FinalParameters">-->
+<!--            <property name="tokens" value="CTOR_DEF"/>-->
+<!--        </module>-->
+        <!-- star import -->
+        <module name="AvoidStarImport"/>
+        <!-- nested conditionals -->
+        <module name="NestedIfDepth">
+            <property name="severity" value="warning"/>
+            <property name="max" value="1"/>
+        </module>
+        <!-- space around operands -->
+        <module name="WhitespaceAround">
+            <property name="tokens" value="ASSIGN, BAND, BAND_ASSIGN, BOR, BOR_ASSIGN, BSR, BSR_ASSIGN, BXOR, BXOR_ASSIGN, COLON, DIV, DIV_ASSIGN, EQUAL, GE, GT, LAND, LE, LITERAL_CATCH, LITERAL_DO, LITERAL_ELSE, LITERAL_FINALLY, LITERAL_FOR, LITERAL_IF, LITERAL_RETURN, LITERAL_SYNCHRONIZED, LITERAL_TRY, LITERAL_WHILE, LOR, LT, MINUS, MINUS_ASSIGN, MOD, MOD_ASSIGN, NOT_EQUAL, PLUS, PLUS_ASSIGN, QUESTION, SL, SL_ASSIGN, SR, SR_ASSIGN, STAR, STAR_ASSIGN, TYPE_EXTENSION_AND"/>
+            <property name="allowEmptyConstructors" value="true"/>
+            <property name="allowEmptyMethods" value="true"/>
+        </module>
+        <!-- same line curly -->
+        <module name="RightCurly">
+            <property name="option" value="same"/>
+            <property name="tokens" value="LITERAL_TRY, LITERAL_CATCH, LITERAL_FINALLY, LITERAL_IF, LITERAL_ELSE, LITERAL_FOR, LITERAL_WHILE, LITERAL_DO, STATIC_INIT, METHOD_DEF, CTOR_DEF"/>
+        </module>
+        <!--  Alphabetically imports-->
+        <module name="CustomImportOrder">
+            <property name="sortImportsInGroupAlphabetically" value="true"/>
+            <property name="separateLineBetweenGroups" value="true"/>
+            <property name="customImportOrderRules"
+                      value="STATIC###STANDARD_JAVA_PACKAGE###THIRD_PARTY_PACKAGE###SAME_PACKAGE(1)"/>
+        </module>
+
+        <!-- equals & hashcode -->
+        <module name="EqualsHashCode"/>
     </module>
 
-    <!-- TODO: decide in your team with other checkers to add! -->
+    <property name="tabWidth" value="4"/>
 
+    <module name="LineLength">
+        <property name="severity" value="error"/>
+        <property name="fileExtensions" value="java"/>
+        <property name="max" value="100"/>
+        <property name="ignorePattern" value="^package.*|^import.*|a href|href|http://|https://|ftp://"/>
+    </module>
 </module>
