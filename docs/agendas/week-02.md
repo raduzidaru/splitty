@@ -83,7 +83,6 @@ Attendees:      6
 
 - Feedback round:
   - Tip: prepare better by making a task list before the meeting (chairman)
-  - 
 
 Chairman of next week: Tim :))
 Minuteman: Aryan
