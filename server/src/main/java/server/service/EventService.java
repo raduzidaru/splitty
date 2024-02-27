@@ -1,12 +1,13 @@
 package server.service;
 
+import java.util.List;
+
 import commons.Event;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import server.database.EventRepository;
 
-import java.util.List;
+import server.database.EventRepository;
 
 @Service
 public class EventService {
@@ -26,7 +27,7 @@ public class EventService {
     }
 
     public ResponseEntity<Event> getByCode(String code){
-        if(!repo.existsByInviteCode(code)){
+        if (!repo.existsByInviteCode(code)){
             return ResponseEntity.badRequest().build();
         }
 

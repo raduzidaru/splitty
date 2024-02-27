@@ -1,11 +1,20 @@
 package commons;
 
-import jakarta.persistence.*;
+import java.security.SecureRandom;
+import java.util.HashSet;
+import java.util.Optional;
+import java.util.Random;
+import java.util.Set;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-
-import java.security.SecureRandom;
-import java.util.*;
 
 @Entity
 @Table(name = "event")
@@ -41,10 +50,11 @@ public class Event {
      * @return the length-digit code
      */
     private String randomCodeGenerator(int length) {
-        char[] chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789".toCharArray();
+        char[] chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+                .toCharArray();
         StringBuilder result = new StringBuilder();
         Random random = new SecureRandom();
-        for(int i = 0; i < length; i++){
+        for (int i = 0; i < length; i++){
             result.append(chars[random.nextInt(chars.length)]);
         }
         return result.toString();
@@ -81,7 +91,7 @@ public class Event {
     public boolean removeParticipant(User user) {
         for (Participant participant : participants) {
             if (participant.getUser().equals(user)) {
-               return this.participants.remove(participant);
+                return this.participants.remove(participant);
             }
         }
         return false;

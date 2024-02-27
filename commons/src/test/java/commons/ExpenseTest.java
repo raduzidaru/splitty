@@ -1,11 +1,12 @@
 package commons;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import java.util.HashSet;
 import java.util.Set;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
 class ExpenseTest {
     private Expense expense;
@@ -114,9 +115,9 @@ class ExpenseTest {
     void equalSplit() {
         Set<Participant> owingParticipants = new HashSet<>();
 
-        User THIRD_USER = new User("User 3");
+        User thirdUser = new User("User 3");
         Participant p2 = new Participant(ANOTHER_USER);
-        Participant p3 = new Participant(THIRD_USER);
+        Participant p3 = new Participant(thirdUser);
 
         owingParticipants.add(p2);
         owingParticipants.add(p3);

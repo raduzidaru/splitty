@@ -29,10 +29,11 @@
             <property name="tokens" value="METHOD_DEF, CTOR_DEF, COMPACT_CTOR_DEF"/>
             <property name="max" value="80"/>
         </module>
-        <module name="VisibilityModifier">
-            <property name="severity" value="warning"/>
-            <property name="protectedAllowed" value="true"/>
-        </module>
+<!--        Not possible since Entity attributes should be public-->
+<!--        <module name="VisibilityModifier">-->
+<!--            <property name="severity" value="warning"/>-->
+<!--            <property name="protectedAllowed" value="true"/>-->
+<!--        </module>-->
         <module name="OuterTypeFilename">
             <property name="severity" value="warning"/>
         </module>
@@ -85,10 +86,10 @@
             <message key="name.invalidPattern" value="Class type name ''{0}'' must match pattern ''{1}''."/>
         </module>
         <!--    Final attribute rule -->
-        <module name="FinalLocalVariable">
-            <property name="tokens" value="VARIABLE_DEF"/>
-            <property name="validateEnhancedForLoopVariable" value="true"/>
-        </module>
+<!--        Affects all variables, not just class parameters-->
+<!--        <module name="FinalParameters">-->
+<!--            <property name="tokens" value="CTOR_DEF"/>-->
+<!--        </module>-->
         <!-- star import -->
         <module name="AvoidStarImport"/>
         <!-- nested conditionals -->
@@ -111,7 +112,8 @@
         <module name="CustomImportOrder">
             <property name="sortImportsInGroupAlphabetically" value="true"/>
             <property name="separateLineBetweenGroups" value="true"/>
-            <property name="customImportOrderRules" value="STATIC###SAME_PACKAGE(3)###THIRD_PARTY_PACKAGE###SPECIAL_IMPORTS"/>
+            <property name="customImportOrderRules"
+                      value="STATIC###STANDARD_JAVA_PACKAGE###THIRD_PARTY_PACKAGE###SAME_PACKAGE(1)"/>
         </module>
 
         <!-- equals & hashcode -->
