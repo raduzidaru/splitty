@@ -19,7 +19,7 @@ class EventTest {
     @Test
     void constructorTest(){
         Event event = new Event("Trip", SOME_USER);
-        Optional<Participant> participant = event.addParticipant(ANOTHER_USER);
+        Optional<User> participant = event.addParticipant(ANOTHER_USER);
         event.addExpense(new Expense("Fuel", 99.30d, participant.get()));
         assertNotNull(event);
     }
@@ -40,21 +40,11 @@ class EventTest {
     @Test
     void addParticipants() {
         Event event = new Event("Trip",SOME_USER);
-        Optional<Participant> participant = event.addParticipant(ANOTHER_USER);
-
-        HashSet<Object> participants = new HashSet<>();
-        participants.add(new Participant(SOME_USER));
-        participants.add(participant.get());
-        assertEquals(participants, event.getParticipants());
-    }
-
-    @Test
-    void getParticipant() {
-        Event event = new Event("Trip",SOME_USER);
-        Participant participant1 = new Participant(SOME_USER);
-        Participant participant2 = event.addParticipant(ANOTHER_USER).get();
-        assertEquals(participant1, event.getParticipant(SOME_USER).get());
-        assertEquals(participant2, event.getParticipant(ANOTHER_USER).get());
+        event.addParticipant(ANOTHER_USER);
+        HashSet<User> participants = new HashSet<>();
+        participants.add(SOME_USER);
+        participants.add(ANOTHER_USER);
+        assertEquals(participants, event.getUsers());
     }
 
     @Test
@@ -65,9 +55,9 @@ class EventTest {
         assertTrue(event.removeParticipant(ANOTHER_USER));
 
         HashSet<Object> participants = new HashSet<>();
-        participants.add(new Participant(SOME_USER));
+        participants.add(SOME_USER);
 
-        assertEquals(participants, event.getParticipants());
+        assertEquals(participants, event.getUsers());
         
         assertFalse(event.removeParticipant(ANOTHER_USER));
     }
@@ -81,7 +71,7 @@ class EventTest {
     @Test
     void addExpenses() {
         Event event = new Event("Trip", SOME_USER);
-        Expense expense = new Expense("Fuel", 95.50d, new Participant(SOME_USER));
+        Expense expense = new Expense("Fuel", 95.50d, SOME_USER);
         event.addExpense(expense);
 
         HashSet<Expense> expenses = new HashSet<>();
@@ -108,18 +98,18 @@ class EventTest {
         Event event = new Event("Trip",SOME_USER);
 
         HashSet<Object> participants = new HashSet<>();
-        participants.add(new Participant(SOME_USER));
+        participants.add(SOME_USER);
 
         String correctCode = event.getInviteCode();
         String wrongCode = "ABCDEFG";
 
         assertTrue(event.join(ANOTHER_USER, wrongCode).isEmpty());
-        assertEquals(participants, event.getParticipants());
+        assertEquals(participants, event.getUsers());
 
-        Optional<Participant> participant = event.join(ANOTHER_USER, correctCode);
+        Optional<User> participant = event.join(ANOTHER_USER, correctCode);
         assertTrue(participant.isPresent());
 
         participants.add(participant.get());
-        assertEquals(participants, event.getParticipants());
+        assertEquals(participants, event.getUsers());
     }
 }

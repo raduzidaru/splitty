@@ -25,9 +25,9 @@ public class Expense {
     private String title;
     private double amount;
     @ManyToOne(cascade = CascadeType.ALL)
-    private Participant payer;
+    private User payer;
     @ManyToMany(cascade = CascadeType.ALL)
-    private Set<Participant> owingParticipants;
+    private Set<User> owingUsers;
 
     /**
      * Constructor for an expense activity/item
@@ -35,11 +35,11 @@ public class Expense {
      * @param amount    Amount of the expense
      * @param payer     The participant that paid for the expense
      */
-    public Expense(String title, double amount, Participant payer) {
+    public Expense(String title, double amount, User payer) {
         this.title = title;
         this.amount = amount;
         this.payer = payer;
-        this.owingParticipants = new HashSet<>();
+        this.owingUsers = new HashSet<>();
     }
 
     // no-arg constructor for entity mapping
@@ -68,16 +68,16 @@ public class Expense {
         return payer;
     }
 
-    public void setPayer(Participant payer) {
+    public void setPayer(User payer) {
         this.payer = payer;
     }
 
-    public Set<Participant> getOwingParticipants() {
-        return owingParticipants;
+    public Set<User> getOwingParticipants() {
+        return owingUsers;
     }
 
-    public void setOwingParticipants(Set<Participant> owingParticipants) {
-        this.owingParticipants = owingParticipants;
+    public void setOwingParticipants(Set<User> owingUsers) {
+        this.owingUsers = owingUsers;
     }
 
     /**
@@ -86,7 +86,7 @@ public class Expense {
      * @return the split amount as a double
      */
     public double equalSplit() {
-        int participantsSize = owingParticipants.size();
+        int participantsSize = owingUsers.size();
         return (amount / participantsSize);
     }
 
@@ -106,7 +106,7 @@ public class Expense {
                 "title: " + title  +
                 ", amount: " + amount +
                 ", payer: " + payer +
-                ", owingParticipants: " + owingParticipants +
+                ", owingParticipants: " + owingUsers +
                 '}';
     }
 }
