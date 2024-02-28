@@ -1,5 +1,7 @@
 package commons;
 
+import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
 
 import jakarta.persistence.CascadeType;
@@ -19,7 +21,7 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
-
+    private String email;
     private String name;
     @ManyToMany(cascade = CascadeType.PERSIST)
     private Set<Expense> expenses;
@@ -31,6 +33,8 @@ public class User {
 
     public User(String name) {
         this.name = name;
+        this.events = new HashSet<>();
+        this.expenses = new HashSet<>();
     }
 
     public long getId() {
@@ -43,6 +47,14 @@ public class User {
 
     public void setName(String username){
         this.name = username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     @Override
