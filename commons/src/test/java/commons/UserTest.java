@@ -25,4 +25,11 @@ public class UserTest {
         user.setName("Dan");
         assertEquals(user.getName(), "Dan");
     }
+
+    @Test
+    void getEmailTest(){
+        User user = new User("Radu");
+        user.setEmail("radu.example@gmail.com");
+        assertEquals("radu.example@gmail.com",user.getEmail());
+    }
 }
