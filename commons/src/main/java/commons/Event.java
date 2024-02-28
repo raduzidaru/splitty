@@ -92,6 +92,10 @@ public class Event {
         return users;
     }
 
+    public long getId() {
+        return id;
+    }
+
     /**
      * Attempt to join a certain event using an invite-code
      * @param user the participant trying to connect
