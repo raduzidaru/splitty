@@ -49,9 +49,10 @@ public class EventService {
             throw new IllegalStateException("The event with id " + eventId + " does not exist");
         }
         Event event = repo.findById(eventId);
-        if (!event.getTitle().equals(title)){
-            event.setTitle(title);
+        if (event.getTitle().equals(title)){
+            throw new IllegalStateException("This event was already named " + title);
         }
+        event.setTitle(title);
     }
 
     //does not work yet due to "Referential integrity constraint violation"

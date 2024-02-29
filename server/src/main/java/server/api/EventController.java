@@ -40,13 +40,13 @@ public class EventController {
     public void addEvent(@RequestBody Event e){
         eServ.addEvent(e);
     }
-
+    //TODO:
     // this will probably contain a form that the user completes
     // in order to make a new event
-    @GetMapping()
-    public String eventPage(){
-        return "TODO";
-    }
+//    @GetMapping()
+//    public String eventPage(){
+//        return "TODO";
+//    }
 
 //    @GetMapping()
 //    public ResponseEntity<Event> getByCode(@RequestParam(value = "code") String code) {
@@ -60,6 +60,7 @@ public class EventController {
     this doesn't currently work because the handler finds it ambiguous
     (either comment code and leave this in or other way around)
     */
+
     //Example localhost:8080/api/v1/events/1
     @GetMapping("/{id}")
     public Event getById(@PathVariable("id") long eventId) {
