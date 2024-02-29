@@ -6,6 +6,7 @@ import commons.Event;
 import org.springframework.beans.factory.annotation.Autowired;
 //import org.springframework.http.ResponseEntity;
 
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -34,6 +35,7 @@ public class EventController {
         return eServ.getEvents();
     }
 
+    // addEvent works but does not generate an inviteCode
     @PostMapping()
     public void addEvent(@RequestBody Event e){
         eServ.addEvent(e);
@@ -69,6 +71,12 @@ public class EventController {
     public void updateEvent(@PathVariable("id") long eventId,
                             @RequestParam(required = true) String title){
         eServ.updateEvent(eventId,title);
+    }
+
+    //does not work yet due to "Referential integrity constraint violation"
+    @DeleteMapping("/{id}")
+    public void deleteEvent(@PathVariable("id") long eventId){
+        eServ.deleteStudent(eventId);
     }
 
 }

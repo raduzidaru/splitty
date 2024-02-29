@@ -53,4 +53,12 @@ public class EventService {
             event.setTitle(title);
         }
     }
+
+    //does not work yet due to "Referential integrity constraint violation"
+    public void deleteStudent(long eventId) {
+        if (!repo.existsById(eventId)){
+            throw new IllegalStateException("The event with id " + eventId + " does not exist");
+        }
+        repo.deleteById(eventId);
+    }
 }
