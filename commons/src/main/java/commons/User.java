@@ -1,40 +1,69 @@
 package commons;
 
-import static org.apache.commons.lang3.builder.ToStringStyle.MULTI_LINE_STYLE;
+import java.util.HashSet;
+import java.util.Set;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.apache.commons.lang3.builder.ToStringBuilder;
+
 
 @Entity
 @Table(name = "appuser")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    public long id;
-
+    private long id;
+    private String email;
     private String name;
+    @ManyToMany(cascade = CascadeType.PERSIST)
+    private Set<Expense> expenses;
+    @ManyToMany(cascade = CascadeType.PERSIST)
+    private Set<Event> events;
+
+    @SuppressWarnings("unused")
+    public User() {}
 
     public User(String name) {
         this.name = name;
+        this.events = new HashSet<>();
+        this.expenses = new HashSet<>();
     }
 
-    @SuppressWarnings("unused")
-    public User() {
-        // for object mappers
+    public long getId() {
+        return id;
     }
 
-    public String getName() {
-        return name;
+    public String getName(){
+        return this.name;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setName(String username){
+        this.name = username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    @Override
+    public String toString() {
+        String result = "";
+        result += "User named " + this.name;
+        if (this.email != null){
+            result += " with email: " + this.email;
+        }
+        return result;
     }
 
     @Override
@@ -45,12 +74,5 @@ public class User {
     @Override
     public int hashCode() {
         return HashCodeBuilder.reflectionHashCode(this);
-    }
-
-    @Override
-    public String toString() {
-        return new ToStringBuilder(this, MULTI_LINE_STYLE)
-                .append("name", name)
-                .toString();
     }
 }
