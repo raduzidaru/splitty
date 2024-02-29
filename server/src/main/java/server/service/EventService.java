@@ -3,6 +3,7 @@ package server.service;
 import java.util.List;
 
 import commons.Event;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -35,9 +36,21 @@ public class EventService {
     }
 
     public Event getById(long id){
-        if (id < 0 || !repo.existsById(id)) {
-            throw new IllegalStateException("invalid id");
+        if (id < 0) {
+            throw new IllegalStateException("Invalid id");
+        } else if (!repo.existsById(id)){
+            throw new IllegalStateException("The event with id " + id + " does not exist");
         }
         return repo.findById(id);
+    }
+    @Transactional
+    public void updateEvent(long eventId, String title){
+        if (!repo.existsById(eventId)){
+            throw new IllegalStateException("The event with id " + eventId + " does not exist");
+        }
+        Event event = repo.findById(eventId);
+        if (!event.getTitle().equals(title)){
+            event.setTitle(title);
+        }
     }
 }

@@ -1,14 +1,14 @@
 package server.Config;
 
-import java.util.List;
-
-import commons.Event;
-import commons.User;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.context.annotation.Bean;
+//import java.util.List;
+//
+//import commons.Event;
+//import commons.User;
+//import org.springframework.boot.CommandLineRunner;
+//import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import server.database.EventRepository;
+//import server.database.EventRepository;
 
 @Configuration
 public class EventConfig {

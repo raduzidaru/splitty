@@ -4,9 +4,16 @@ import java.util.List;
 
 import commons.Event;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+//import org.springframework.http.ResponseEntity;
 
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 import server.service.EventService;
 
 @RestController
@@ -51,8 +58,17 @@ public class EventController {
     this doesn't currently work because the handler finds it ambiguous
     (either comment code and leave this in or other way around)
     */
+    //Example localhost:8080/api/v1/events/1
     @GetMapping("/{id}")
-    public Event getById(@PathVariable("id") long id) {
-        return eServ.getById(id);
+    public Event getById(@PathVariable("id") long eventId) {
+        return eServ.getById(eventId);
     }
+
+    // Example: localhost:8080/api/v1/events/1?title=exampleUpdate
+    @PutMapping("/{id}")
+    public void updateEvent(@PathVariable("id") long eventId,
+                            @RequestParam(required = true) String title){
+        eServ.updateEvent(eventId,title);
+    }
+
 }
