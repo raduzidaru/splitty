@@ -60,7 +60,7 @@ public class User {
     public String toString() {
         String result = "";
         result += "User named " + this.name;
-        if(this.email != null){
+        if (this.email != null){
             result += " with email: " + this.email;
         }
         return result;
