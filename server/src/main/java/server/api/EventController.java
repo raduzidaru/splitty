@@ -5,12 +5,7 @@ import java.util.List;
 import commons.Event;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import server.service.EventService;
 
@@ -44,10 +39,10 @@ public class EventController {
         return "TODO";
     }
 
-    @GetMapping("/{code}")
-    public ResponseEntity<Event> getByCode(@PathVariable("code") String code) {
-        return eServ.getByCode(code);
-    }
+//    @GetMapping()
+//    public ResponseEntity<Event> getByCode(@RequestParam(value = "code") String code) {
+//        return eServ.getByCode(code);
+//    }
 
     // this is more for debugging purposes, since we'll be
     // using codes instead of ids for our events
@@ -56,8 +51,8 @@ public class EventController {
     this doesn't currently work because the handler finds it ambiguous
     (either comment code and leave this in or other way around)
     */
-//    @GetMapping("/{id}")
-//    public ResponseEntity<Event> getById(@PathVariable("id") long id) {
-//        return eServ.getById(id);
-//    }
+    @GetMapping("/{id}")
+    public Event getById(@PathVariable("id") long id) {
+        return eServ.getById(id);
+    }
 }

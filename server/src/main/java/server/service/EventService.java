@@ -34,10 +34,10 @@ public class EventService {
         return ResponseEntity.ok(repo.findByInviteCode(code));
     }
 
-    public ResponseEntity<Event> getById(long id){
+    public Event getById(long id){
         if (id < 0 || !repo.existsById(id)) {
-            return ResponseEntity.badRequest().build();
+            throw new IllegalStateException("invalid id");
         }
-        return ResponseEntity.ok(repo.findById(id));
+        return repo.findById(id);
     }
 }

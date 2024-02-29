@@ -12,19 +12,19 @@ import server.database.EventRepository;
 
 @Configuration
 public class EventConfig {
-    @Bean
-    CommandLineRunner commandLineRunner(EventRepository repo){
-        return args -> {
-            Event a = new Event(
-                    "test1",
-                    new User("Nameadsa")
-            );
-            Event b = new Event(
-                    "this event is cooler than test1",
-                    new User("John")
-            );
-
-            repo.saveAll(List.of(a, b));
-        };
-    }
+//    @Bean
+//    CommandLineRunner commandLineRunner(EventRepository repo){
+//        return args -> {
+//            Event a = new Event(
+//                    "test1",
+//                    new User("Nameadsa")
+//            );
+//            Event b = new Event(
+//                    "this event is cooler than test1",
+//                    new User("John")
+//            );
+//
+//            repo.saveAll(List.of(a, b));
+//        };
+//    }
 }
