@@ -1,4 +1,35 @@
 % !TEX root =  ../report.tex
-\section{Assignment Description}
+\section*{Assignment Description}
 
-Assignment Description
+The assignment consists of an expense tracking system for events, similar to \("\)Wie Betaalt Wat?\("\) and \("\)Tikkie\("\).
+See the following list of general features that the system should support.
+See the backlog for more detailed information about the features.
+
+The system should be implemented as a JavaFX application, and should be backed by a Spring Boot instance.
+
+Features:
+\begin{itemize}
+    \item \textbf{Events:}
+    Users should be able to create events and invite other users to join them.
+
+    \item \textbf{Expenses:}
+    Users should be able to log detailed expenses per event and map them to users.
+
+    \item \textbf{Currencies:}
+    The system should support multiple currencies
+    Users should have their preferred currency, and should be able to pick a currency for expenses.
+
+    \item \textbf{Debts:}
+    The system should be able to calculate the debts between the users of an event and display them in an organized manner.
+
+    \item \textbf{Language Switcher:}
+    Users should be able to switch between languages (only left to right languages are supported) via a widget.
+
+    \item \textbf{Statistics:}
+    The system should be able to generate statistics about the expenses of the event.
+    The expenses are based on tags which are assigned to each expense of an event.
+    The tags should at least be: food, entrance fees & travel expenses.
+
+    \item \textbf{Email Notifications:}
+    Users should be able to receive email notifications, and to send them to other users regarding expenses to be settled.
+\end{itemize}
