@@ -150,7 +150,9 @@ public class TestEventRepository implements EventRepository {
     }
 
     @Override
-    public <S extends Event, R> R findBy(Example<S> example, Function<FetchableFluentQuery<S>, R> queryFunction) {
+    public <S extends Event, R> R findBy(
+            Example<S> example,
+            Function<FetchableFluentQuery<S>, R> queryFunction) {
         // TODO Auto-generated method stub
         return null;
     }
