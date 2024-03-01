@@ -4,8 +4,6 @@ import commons.Event;
 import commons.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import server.api.EventJsonController;
-import server.api.TestEventRepository;
 import server.service.EventService;
 
 import java.util.List;
