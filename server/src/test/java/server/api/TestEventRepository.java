@@ -148,6 +148,7 @@ public class TestEventRepository implements EventRepository {
 
     @Override
     public <S extends Event> List<S> saveAll(Iterable<S> entities) {
+        call("saveAll");
         List<S> savedEntities = new ArrayList<>();
         for (S entity : entities) {
             events.add(entity);

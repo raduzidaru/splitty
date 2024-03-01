@@ -45,4 +45,12 @@ public class EventJsonControllerTest {
         assertTrue(repo.calledMethods.contains("findAll"));
     }
 
+    @Test
+    public void setEvents() {
+        List<Event> inputEvents = List.of(event1, event2);
+        sut.parseJSON(inputEvents);
+        assertTrue(repo.calledMethods.contains("saveAll"));
+        assertEquals(inputEvents, repo.findAll());
+    }
+
 }
