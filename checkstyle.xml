@@ -91,7 +91,8 @@
 <!--            <property name="tokens" value="CTOR_DEF"/>-->
 <!--        </module>-->
         <!-- star import -->
-        <module name="AvoidStarImport"/>
+<!--        Seems weird for big imports? -->
+<!--        <module name="AvoidStarImport"/>-->
         <!-- nested conditionals -->
         <module name="NestedIfDepth">
             <property name="severity" value="warning"/>

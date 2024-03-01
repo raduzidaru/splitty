@@ -42,7 +42,7 @@ public class EventService {
     }
 
     public void setEvents(List<Event> events){
-        if(events == null) return;
+        if (events == null) return;
 
         repo.saveAll(events);
     }
