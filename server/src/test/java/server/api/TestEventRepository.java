@@ -21,7 +21,6 @@ import java.util.Optional;
 import java.util.function.Function;
 
 import commons.Event;
-import commons.Quote;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -29,7 +28,6 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.repository.query.FluentQuery.FetchableFluentQuery;
 
 import server.database.EventRepository;
-import server.database.QuoteRepository;
 
 public class TestEventRepository implements EventRepository {
 
@@ -43,106 +41,123 @@ public class TestEventRepository implements EventRepository {
 
     @Override
     public Boolean existsById(long id) {
+        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public Boolean existsByInviteCode(String inviteCode) {
+        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public Event findById(long id) {
+        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public Event findByInviteCode(String inviteCode) {
+        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public void flush() {
-
+        // TODO Auto-generated method stub
     }
 
     @Override
     public <S extends Event> S saveAndFlush(S entity) {
+        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public <S extends Event> List<S> saveAllAndFlush(Iterable<S> entities) {
+        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public void deleteAllInBatch(Iterable<Event> entities) {
-
+        // TODO Auto-generated method stub
     }
 
     @Override
     public void deleteAllByIdInBatch(Iterable<Long> longs) {
-
+        // TODO Auto-generated method stub
     }
 
     @Override
     public void deleteAllInBatch() {
-
+        // TODO Auto-generated method stub
     }
 
     @Override
     public Event getOne(Long aLong) {
+        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public Event getById(Long aLong) {
+        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public Event getReferenceById(Long aLong) {
+        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public <S extends Event> Optional<S> findOne(Example<S> example) {
+        // TODO Auto-generated method stub
         return Optional.empty();
     }
 
     @Override
     public <S extends Event> List<S> findAll(Example<S> example) {
+        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public <S extends Event> List<S> findAll(Example<S> example, Sort sort) {
+        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public <S extends Event> Page<S> findAll(Example<S> example, Pageable pageable) {
+        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public <S extends Event> long count(Example<S> example) {
+        // TODO Auto-generated method stub
         return 0;
     }
 
     @Override
     public <S extends Event> boolean exists(Example<S> example) {
+        // TODO Auto-generated method stub
         return false;
     }
 
     @Override
     public <S extends Event, R> R findBy(Example<S> example, Function<FetchableFluentQuery<S>, R> queryFunction) {
+        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public <S extends Event> S save(S entity) {
+        // TODO Auto-generated method stub
         return null;
     }
 
@@ -159,11 +174,13 @@ public class TestEventRepository implements EventRepository {
 
     @Override
     public Optional<Event> findById(Long aLong) {
+        // TODO Auto-generated method stub
         return Optional.empty();
     }
 
     @Override
     public boolean existsById(Long aLong) {
+        // TODO Auto-generated method stub
         return false;
     }
 
@@ -175,46 +192,50 @@ public class TestEventRepository implements EventRepository {
 
     @Override
     public List<Event> findAllById(Iterable<Long> longs) {
+        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public long count() {
+        // TODO Auto-generated method stub
         return 0;
     }
 
     @Override
     public void deleteById(Long aLong) {
-
+        // TODO Auto-generated method stub
     }
 
     @Override
     public void delete(Event entity) {
-
+        // TODO Auto-generated method stub
     }
 
     @Override
     public void deleteAllById(Iterable<? extends Long> longs) {
-
+        // TODO Auto-generated method stub
     }
 
     @Override
     public void deleteAll(Iterable<? extends Event> entities) {
-
+        // TODO Auto-generated method stub
     }
 
     @Override
     public void deleteAll() {
-
+        // TODO Auto-generated method stub
     }
 
     @Override
     public List<Event> findAll(Sort sort) {
+        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public Page<Event> findAll(Pageable pageable) {
+        // TODO Auto-generated method stub
         return null;
     }
 }
