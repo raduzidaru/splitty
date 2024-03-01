@@ -10,8 +10,7 @@ import server.service.EventService;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class EventJsonControllerTest {
 
@@ -51,6 +50,12 @@ public class EventJsonControllerTest {
         sut.parseJSON(inputEvents);
         assertTrue(repo.calledMethods.contains("saveAll"));
         assertEquals(inputEvents, repo.findAll());
+    }
+
+    @Test
+    public void setNullEvent() {
+        sut.parseJSON(null);
+        assertFalse(repo.calledMethods.contains("saveAll"));
     }
 
 }
