@@ -40,4 +40,10 @@ public class EventService {
         }
         return ResponseEntity.ok(repo.findById(id));
     }
+
+    public void setEvents(List<Event> events){
+        if(events == null) return;
+
+        repo.saveAll(events);
+    }
 }
