@@ -3,6 +3,7 @@ package server.service;
 import java.util.List;
 
 import commons.Event;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -34,10 +35,31 @@ public class EventService {
         return ResponseEntity.ok(repo.findByInviteCode(code));
     }
 
-    public ResponseEntity<Event> getById(long id){
-        if (id < 0 || !repo.existsById(id)) {
-            return ResponseEntity.badRequest().build();
+    public Event getById(long id){
+        if (id < 0) {
+            throw new IllegalStateException("Invalid id");
+        } else if (!repo.existsById(id)){
+            throw new IllegalStateException("The event with id " + id + " does not exist");
         }
-        return ResponseEntity.ok(repo.findById(id));
+        return repo.findById(id);
+    }
+    @Transactional
+    public void updateEvent(long eventId, String title){
+        if (!repo.existsById(eventId)){
+            throw new IllegalStateException("The event with id " + eventId + " does not exist");
+        }
+        Event event = repo.findById(eventId);
+        if (event.getTitle().equals(title)){
+            throw new IllegalStateException("This event was already named " + title);
+        }
+        event.setTitle(title);
+    }
+
+    //does not work yet due to "Referential integrity constraint violation"
+    public void deleteStudent(long eventId) {
+        if (!repo.existsById(eventId)){
+            throw new IllegalStateException("The event with id " + eventId + " does not exist");
+        }
+        repo.deleteById(eventId);
     }
 }
