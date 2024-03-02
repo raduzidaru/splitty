@@ -21,13 +21,13 @@ public class ExpenseService {
     }
 
     public ResponseEntity<List<Expense>> getExpenses(Long eventId, String tag){
-        if(tag.isEmpty()){
-            if(eventRepo.existsById(eventId)){
-                return ResponseEntity.ok(expenseRepo.findAllByEvent_Id(eventId));
+        if (tag.isEmpty()) {
+            if (eventRepo.existsById(eventId)) {
+                return ResponseEntity.ok(expenseRepo.findAllByEventId(eventId));
             }
 
             return ResponseEntity.badRequest().build();
-        }else{
+        } else {
             // TODO
             //  this is the case when tag is not empty
             //  but tags are not implemented yet
