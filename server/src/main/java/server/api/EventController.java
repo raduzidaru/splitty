@@ -39,10 +39,11 @@ public class EventController {
 
     // addEvent works but does not generate an inviteCode
     @PostMapping()
-    public Event addEvent(
+    public ResponseEntity<Event> addEvent(
             @RequestBody Event e
     ){
-        return eventService.addEvent(e);
+        Event event = eventService.addEvent(e);
+        return ResponseEntity.ok(event);
     }
 
     //TODO:
@@ -58,8 +59,8 @@ public class EventController {
     public ResponseEntity<Event> getById(
             @PathVariable("id") long eventId
     ) {
-        Optional<Event> event = eventService.getById(eventId);
-        return ResponseEntity.of(event);
+        Event event = eventService.getById(eventId);
+        return ResponseEntity.ok(event);
     }
 
     // Example: localhost:8080/api/v1/events/1?title=exampleUpdate
@@ -68,17 +69,16 @@ public class EventController {
             @PathVariable("id") long eventId,
             @RequestParam(required = true) String title
     ){
-        Optional<Event> event = eventService.updateEvent(eventId, title);
-        return ResponseEntity.of(event);
+        Event event = eventService.updateEvent(eventId, title);
+        return ResponseEntity.ok(event);
     }
 
     //does not work yet due to "Referential integrity constraint violation"
     @DeleteMapping("/{id}")
-    public ResponseEntity<Boolean> deleteEvent(@PathVariable("id") long eventId){
-        boolean success = eventService.deleteStudent(eventId);
-        if (!success) {
-            return ResponseEntity.notFound().build();
-        }
+    public ResponseEntity<Boolean> deleteEvent(
+            @PathVariable("id") long eventId
+    ){
+        eventService.deleteEvent(eventId);
         return ResponseEntity.ok(true);
     }
 

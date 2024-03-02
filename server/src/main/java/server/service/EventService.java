@@ -6,8 +6,10 @@ import java.util.Optional;
 import commons.Event;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
+import org.springframework.web.server.ResponseStatusException;
 import server.database.EventRepository;
 
 @Service
@@ -33,29 +35,43 @@ public class EventService {
         return repo.findByInviteCode(code);
     }
 
-    public Optional<Event> getById(long id){
+    public Event getById(long id){
         if (id < 0) {
-            throw new IllegalStateException("Invalid id");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid ID"
+            );
         }
-        return repo.findById(id);
+        Optional<Event> event = repo.findById(id);
+        if (event.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "No event exists with ID " + id
+            );
+        }
+        return event.get();
     }
 
     @Transactional
-    public Optional<Event> updateEvent(long eventId, String title){
-        Optional<Event> event = getById(eventId);
-        if (event.isPresent()) {
-            if (event.get().getTitle().equals(title)) {
-                throw new IllegalStateException("This event was already named " + title);
-            }
-            event.get().setTitle(title);
+    public Event updateEvent(long eventId, String title){
+        Event event = getById(eventId);
+        if (event.getTitle().equals(title)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "This event is already named " + title
+            );
         }
+        event.setTitle(title);
         return event;
     }
 
     //does not work yet due to "Referential integrity constraint violation"
-    public boolean deleteStudent(long eventId) {
-        if (!repo.existsById(eventId)){
-            return false;
+    public void deleteEvent(long eventId) {
+        if (!repo.existsById(eventId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "No event exists with ID " + eventId
+            );
         }
         repo.deleteById(eventId);
         return true;
