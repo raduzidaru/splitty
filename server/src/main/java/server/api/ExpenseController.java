@@ -9,10 +9,10 @@ import server.service.ExpenseService;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/events/{event_id}")
+@RequestMapping("/api/v1/events/{event_id}/expenses")
 public class ExpenseController {
 
-    private ExpenseService expenseService;
+    private final ExpenseService expenseService;
 
     @Autowired
     public ExpenseController(ExpenseService expenseService){
@@ -20,35 +20,39 @@ public class ExpenseController {
     }
 
     // all expenses / all expense by tag
-    @GetMapping("/expenses")
-    public ResponseEntity<List<Expense>> getExpenses(@PathVariable("event_id") Long eventId){
-        //TODO
-        return null;
+    // tag being empty just returns all expenses
+
+    //( maybe treat users as tags here to be able to
+    // get expenses by user?)
+    @GetMapping("")
+    public ResponseEntity<List<Expense>> getExpenses(@PathVariable("event_id") Long eventId,
+                                                    @RequestParam("tag") String tag){
+        return expenseService.getExpenses(eventId, tag);
     }
 
     // expense by id
-    @GetMapping("/expenses/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<Expense> getExpenseById(){
         //TODO
         return null;
     }
 
     // create expense
-    @PostMapping("/expenses")
+    @PostMapping("")
     public ResponseEntity<Boolean> createExpense(){
         //TODO
         return null;
     }
 
     // edit expense
-    @PutMapping("/expenses/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<Boolean> editExpense(){
         //TODO
         return null;
     }
 
     // delete expense
-    @DeleteMapping("/expenses/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Boolean> deleteExpense(){
         //TODO
         return null;

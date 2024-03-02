@@ -6,14 +6,7 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -26,7 +19,9 @@ public class Event {
 
     private String title;
     private String inviteCode;
-    @OneToMany(cascade = CascadeType.ALL)
+    @OneToMany(cascade = CascadeType.ALL,
+                mappedBy = "event",
+                fetch = FetchType.EAGER)
     private Set<Expense> expenses;
     @ManyToMany(cascade = CascadeType.ALL)
     private Set<User> users;
