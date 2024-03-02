@@ -21,24 +21,24 @@ import server.service.EventService;
 @RequestMapping("/api/v1/events")
 public class EventController {
 
-    public EventService eServ;
+    public EventService eventService;
 
     @Autowired
-    public EventController(EventService eServ){
-        this.eServ = eServ;
+    public EventController(EventService eventService){
+        this.eventService = eventService;
     }
 
     // later, this should only be allowed for the server admin
     // (this is the "see all events" functionality)
     @GetMapping("/admin")
     public List<Event> getEvents(){
-        return eServ.getEvents();
+        return eventService.getEvents();
     }
 
     // addEvent works but does not generate an inviteCode
     @PostMapping()
     public void addEvent(@RequestBody Event e){
-        eServ.addEvent(e);
+        eventService.addEvent(e);
     }
     //TODO:
     // this will probably contain a form that the user completes
@@ -64,20 +64,20 @@ public class EventController {
     //Example localhost:8080/api/v1/events/1
     @GetMapping("/{id}")
     public Event getById(@PathVariable("id") long eventId) {
-        return eServ.getById(eventId);
+        return eventService.getById(eventId);
     }
 
     // Example: localhost:8080/api/v1/events/1?title=exampleUpdate
     @PutMapping("/{id}")
     public void updateEvent(@PathVariable("id") long eventId,
                             @RequestParam(required = true) String title){
-        eServ.updateEvent(eventId,title);
+        eventService.updateEvent(eventId,title);
     }
 
     //does not work yet due to "Referential integrity constraint violation"
     @DeleteMapping("/{id}")
     public void deleteEvent(@PathVariable("id") long eventId){
-        eServ.deleteStudent(eventId);
+        eventService.deleteStudent(eventId);
     }
 
 }
