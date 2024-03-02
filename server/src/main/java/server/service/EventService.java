@@ -74,6 +74,5 @@ public class EventService {
             );
         }
         repo.deleteById(eventId);
-        return true;
     }
 }
