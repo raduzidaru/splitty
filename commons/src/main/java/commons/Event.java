@@ -34,8 +34,8 @@ public class Event {
     public Event(String title, User creator) {
         this.title = title;
         expenses = new HashSet<>();
-        inviteCode = randomCodeGenerator(8);
         users = new HashSet<>();
+        this.generateNewInviteCode(8);
         this.addParticipant(creator);
     }
 
@@ -49,7 +49,7 @@ public class Event {
      * Generates a length-digit random code each time
      * @return the length-digit code
      */
-    private String randomCodeGenerator(int length) {
+    public void generateNewInviteCode(int length) {
         char[] chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
                 .toCharArray();
         StringBuilder result = new StringBuilder();
@@ -57,7 +57,7 @@ public class Event {
         for (int i = 0; i < length; i++){
             result.append(chars[random.nextInt(chars.length)]);
         }
-        return result.toString();
+        this.inviteCode = result.toString();
     }
 
     public String getTitle() {
