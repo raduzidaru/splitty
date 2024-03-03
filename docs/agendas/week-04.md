@@ -46,6 +46,7 @@ Attendees:      6
 
 # Required preparations
 - Read the Providing feedback Assignment description
+- Watch the JavaFX Lecture and/or other material on JavaFX
 
 ---
 
