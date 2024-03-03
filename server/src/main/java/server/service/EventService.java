@@ -18,7 +18,7 @@ import server.database.UserRepository;
 public class EventService {
     private final EventRepository repo;
 
-    private final UserRepository userRepository; //this needs to be UserRepository
+    private final UserRepository userRepository;
 
     @Autowired
     public EventService(EventRepository repo, UserRepository userRepository) {
@@ -31,6 +31,12 @@ public class EventService {
     }
 
     public Event addEvent(Event e){
+        if (e.getTitle() == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "No title provided"
+            );
+        }
         e.generateNewInviteCode(8);
         repo.save(e);
         return e;
@@ -77,13 +83,7 @@ public class EventService {
     @Transactional
     public Event updateEvent(long eventId, String title){
         Event event = getById(eventId);
-        if (event.getTitle().equals(title)) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "This event is already named " + title
-            );
-        }
-        event.setTitle(title);
+        if (title != null) event.setTitle(title);
         return event;
     }
 
@@ -98,8 +98,8 @@ public class EventService {
         repo.deleteById(eventId);
     }
 
-    // Does this need a Transactional annotation?
-    public Event addNewParticipant(long eventId, long userId){
+    @Transactional
+    public Event addParticipant(long eventId, long userId){
         Event event = getById(eventId);
         User user = getUserById(userId);
         boolean success = event.addParticipant(user).isPresent();
@@ -112,7 +112,7 @@ public class EventService {
         return event;
     }
 
-    // Does this need a Transactional annotation?
+    @Transactional
     public Event removeParticipant(long eventId, long userId){
         Event event = getById(eventId);
         User user = getUserById(userId);
@@ -121,7 +121,8 @@ public class EventService {
         if (!success) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "The user with id " + userId + " is not a participant in the event with id " + eventId
+                    "The user with id " + userId + " is not a participant in the event with id "
+                            + eventId
             );
         }
 
