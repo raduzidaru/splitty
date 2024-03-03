@@ -36,8 +36,9 @@ public class UserController {
 
     //TODO: What to update?
     @PutMapping("/{id}")
-    public void updateUser(@PathVariable("id") long userId) {
-        userService.updateUser(userId);
+    public void updateUser(@PathVariable("id") long userId,
+                           @RequestParam(required = true) String name) {
+        userService.updateUser(userId, name);
     }
 
     @DeleteMapping("/{id}")
