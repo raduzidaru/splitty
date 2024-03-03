@@ -86,9 +86,13 @@ public class EventController {
         eventService.addNewParticipant(eventId, user);
     }
 
+    @GetMapping("/{eventId}/user")
+    public List<User> getParticipants(@PathVariable("eventId") long eventId){
+        return eventService.getParticipants(eventId);
+    }
+
     @DeleteMapping("/{eventId}/user/{userId}")
     public void removeParticipant(@PathVariable("userId") long userId, @PathVariable("eventId") long eventId){
         eventService.removeParticipant(userId, eventId);
     }
-
 }

@@ -12,15 +12,16 @@ import org.springframework.stereotype.Service;
 
 import org.springframework.web.server.ResponseStatusException;
 import server.database.EventRepository;
+import server.database.UserRepository;
 
 @Service
 public class EventService {
     private final EventRepository repo;
 
-    private final Object userRepository; //this needs to be UserRepository
+    private final UserRepository userRepository; //this needs to be UserRepository
 
     @Autowired
-    public EventService(EventRepository repo, Object userRepository) {
+    public EventService(EventRepository repo, UserRepository userRepository) {
         this.repo = repo;
         this.userRepository = userRepository;
     }
@@ -87,7 +88,7 @@ public class EventService {
                     "No event exists with ID " + eventId
             );
         }
-        if(userRepository.findByEmail().isPresent()){
+        if(userRepository.findByEmail(user.getEmail()).isPresent()){
             throw new IllegalStateException("This email is already taken!");
         }
         userRepository.save(user);
@@ -108,12 +109,22 @@ public class EventService {
             );
         }
         repo.findById(eventId).ifPresent(event -> {
-            if(!event.getUsers().contains(userRepository.getById(userId))){
+            if(!event.getUsers().contains(userRepository.findById(userId))){
                 throw new IllegalStateException("The user with id " + userId +
                         " is not a participant in the event with id " + eventId);
             }else{
-                event.removeParticipant(userRepository.getById(userId));
+                event.removeParticipant(userRepository.findById(userId).get());
             }
         });
+    }
+
+    public List<User> getParticipants(long eventId) {
+        if(!repo.existsById(eventId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "No event exists with ID " + eventId
+            );
+        }
+        return (List<User>) repo.findById(eventId).get().getUsers();
     }
 }
