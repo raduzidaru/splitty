@@ -35,7 +35,7 @@ public class UserService {
                     "No user exists with ID " + userId
             );
         }
-        return userRepository.findById(userId);
+        return userRepository.findById(userId).get();
     }
 
     @Transactional
