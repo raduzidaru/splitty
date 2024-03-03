@@ -16,11 +16,11 @@ import java.util.List;
 @RequestMapping("/api/v1/eventjson")
 public class EventJsonController {
 
-    public EventService eServ;
+    public EventService eventService;
 
     @Autowired
-    public EventJsonController(EventService eServ){
-        this.eServ = eServ;
+    public EventJsonController(EventService eventService){
+        this.eventService = eventService;
     }
 
     // this will probably contain a form that the user completes
@@ -28,11 +28,11 @@ public class EventJsonController {
     @GetMapping()
     @ResponseBody
     public List<Event> dumpJSON(){
-        return eServ.getEvents();
+        return eventService.getEvents();
     }
 
     @PostMapping()
     public void parseJSON(@RequestBody List<Event> events){
-        eServ.setEvents(events);
+        eventService.setEvents(events);
     }
 }
