@@ -82,13 +82,13 @@ public class EventService {
     }
 
     public void addNewParticipant(long eventId, User user){
-        if(!repo.existsById(eventId)) {
+        if (!repo.existsById(eventId)) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
                     "No event exists with ID " + eventId
             );
         }
-        if(userRepository.findByEmail(user.getEmail()).isPresent()){
+        if (userRepository.findByEmail(user.getEmail()).isPresent()){
             throw new IllegalStateException("This email is already taken!");
         }
         userRepository.save(user);
@@ -96,30 +96,30 @@ public class EventService {
     }
 
     public void removeParticipant(long userId, long eventId){
-        if(!repo.existsById(eventId)) {
+        if (!repo.existsById(eventId)) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
                     "No event exists with ID " + eventId
             );
         }
-        if(!userRepository.existsById(userId)){
+        if (!userRepository.existsById(userId)){
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
                     "No user exists with ID " + userId
             );
         }
         repo.findById(eventId).ifPresent(event -> {
-            if(!event.getUsers().contains(userRepository.findById(userId))){
+            if (!event.getUsers().contains(userRepository.findById(userId))){
                 throw new IllegalStateException("The user with id " + userId +
                         " is not a participant in the event with id " + eventId);
-            }else{
+            } else {
                 event.removeParticipant(userRepository.findById(userId).get());
             }
         });
     }
 
     public List<User> getParticipants(long eventId) {
-        if(!repo.existsById(eventId)) {
+        if (!repo.existsById(eventId)) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
                     "No event exists with ID " + eventId

@@ -92,7 +92,8 @@ public class EventController {
     }
 
     @DeleteMapping("/{eventId}/user/{userId}")
-    public void removeParticipant(@PathVariable("userId") long userId, @PathVariable("eventId") long eventId){
+    public void removeParticipant(@PathVariable("userId") long userId,
+                                  @PathVariable("eventId") long eventId){
         eventService.removeParticipant(userId, eventId);
     }
 }
