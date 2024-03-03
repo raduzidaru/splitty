@@ -1,6 +1,7 @@
 package server.Config;
 
 import java.util.List;
+import java.util.Optional;
 
 import commons.Event;
 import commons.Expense;
@@ -38,7 +39,7 @@ public class EventConfig {
 
             eventRepo.saveAll(List.of(e1, e2));
 
-            e1 = eventRepo.findById(e1.getId());
+            Optional<Event> e = eventRepo.findById(e1.getId());
             // the automatic tables means that the event table doesn't contain
             // any references to expenses - instead expense each expense
             // contains a foreign key column that references an event
