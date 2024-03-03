@@ -9,8 +9,10 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
+
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -28,6 +30,9 @@ public class Expense {
     private User payer;
     @ManyToMany(cascade = CascadeType.ALL)
     private Set<User> owingUsers;
+    @ManyToOne
+    @JoinColumn(name = "event_id")
+    private Event event;
 
     /**
      * Constructor for an expense activity/item
@@ -46,6 +51,14 @@ public class Expense {
     @SuppressWarnings("unused")
     public Expense() {
 
+    }
+
+    public Event getEvent() {
+        return event;
+    }
+
+    public void setEvent(Event event) {
+        this.event = event;
     }
 
     public String getTitle() {

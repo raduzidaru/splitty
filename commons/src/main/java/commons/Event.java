@@ -14,6 +14,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.persistence.FetchType;
+
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -26,7 +28,9 @@ public class Event {
 
     private String title;
     private String inviteCode;
-    @OneToMany(cascade = CascadeType.ALL)
+    @OneToMany(cascade = CascadeType.ALL,
+                mappedBy = "event",
+                fetch = FetchType.EAGER)
     private Set<Expense> expenses;
     @ManyToMany(cascade = CascadeType.ALL)
     private Set<User> users;
@@ -34,8 +38,8 @@ public class Event {
     public Event(String title, User creator) {
         this.title = title;
         expenses = new HashSet<>();
-        inviteCode = randomCodeGenerator(8);
         users = new HashSet<>();
+        this.generateNewInviteCode(8);
         this.addParticipant(creator);
     }
 
@@ -49,7 +53,7 @@ public class Event {
      * Generates a length-digit random code each time
      * @return the length-digit code
      */
-    private String randomCodeGenerator(int length) {
+    public void generateNewInviteCode(int length) {
         char[] chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
                 .toCharArray();
         StringBuilder result = new StringBuilder();
@@ -57,7 +61,7 @@ public class Event {
         for (int i = 0; i < length; i++){
             result.append(chars[random.nextInt(chars.length)]);
         }
-        return result.toString();
+        this.inviteCode = result.toString();
     }
 
     public String getTitle() {
