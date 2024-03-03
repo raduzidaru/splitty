@@ -27,7 +27,7 @@ public class EventJsonControllerTest {
     @BeforeEach
     public void setup() {
         repo = new TestEventRepository();
-        service = new EventService(repo);
+        service = new EventService(repo, null);
         sut = new EventJsonController(service);
 
         User user1 = new User("test user 1");
