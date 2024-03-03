@@ -30,8 +30,8 @@ public class EventJsonControllerTest {
         service = new EventService(repo, null);
         sut = new EventJsonController(service);
 
-        User user1 = new User("test user 1");
-        User user2 = new User("test user 2");
+        User user1 = new User("test user 1", "mail1");
+        User user2 = new User("test user 2", "mail2");
         event1 = new Event("event 1", user1);
         event2 = new Event("event 2", user2);
     }
