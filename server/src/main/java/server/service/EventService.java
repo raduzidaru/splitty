@@ -127,4 +127,10 @@ public class EventService {
         }
         return (List<User>) repo.findById(eventId).get().getUsers();
     }
+
+    public void setEvents(List<Event> events){
+        if (events == null) return;
+
+        repo.saveAll(events);
+    }
 }
