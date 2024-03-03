@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import commons.Event;
+import commons.User;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -16,9 +17,12 @@ import server.database.EventRepository;
 public class EventService {
     private final EventRepository repo;
 
+    private final Object userRepository; //this needs to be UserRepository
+
     @Autowired
-    public EventService(EventRepository repo) {
+    public EventService(EventRepository repo, Object userRepository) {
         this.repo = repo;
+        this.userRepository = userRepository;
     }
 
     public List<Event> getEvents(){
@@ -74,5 +78,42 @@ public class EventService {
             );
         }
         repo.deleteById(eventId);
+    }
+
+    public void addNewParticipant(long eventId, User user){
+        if(!repo.existsById(eventId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "No event exists with ID " + eventId
+            );
+        }
+        if(userRepository.findByEmail().isPresent()){
+            throw new IllegalStateException("This email is already taken!");
+        }
+        userRepository.save(user);
+        repo.findById(eventId).ifPresent(event -> event.addParticipant(user));
+    }
+
+    public void removeParticipant(long userId, long eventId){
+        if(!repo.existsById(eventId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "No event exists with ID " + eventId
+            );
+        }
+        if(!userRepository.existsById(userId)){
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "No user exists with ID " + userId
+            );
+        }
+        repo.findById(eventId).ifPresent(event -> {
+            if(!event.getUsers().contains(userRepository.getById(userId))){
+                throw new IllegalStateException("The user with id " + userId +
+                        " is not a participant in the event with id " + eventId);
+            }else{
+                event.removeParticipant(userRepository.getById(userId));
+            }
+        });
     }
 }
