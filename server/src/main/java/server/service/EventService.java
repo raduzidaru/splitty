@@ -1,13 +1,15 @@
 package server.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import commons.Event;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
+import org.springframework.web.server.ResponseStatusException;
 import server.database.EventRepository;
 
 @Service
@@ -15,7 +17,7 @@ public class EventService {
     private final EventRepository repo;
 
     @Autowired
-    public EventService(EventRepository repo){
+    public EventService(EventRepository repo) {
         this.repo = repo;
     }
 
@@ -23,42 +25,53 @@ public class EventService {
         return repo.findAll();
     }
 
-    public void addEvent(Event e){
+    public Event addEvent(Event e){
+        e.generateNewInviteCode(8);
         repo.save(e);
+        return e;
     }
 
-    public ResponseEntity<Event> getByCode(String code){
-        if (!repo.existsByInviteCode(code)){
-            return ResponseEntity.badRequest().build();
-        }
-
-        return ResponseEntity.ok(repo.findByInviteCode(code));
+    public Optional<Event> getByCode(String code){
+        return repo.findByInviteCode(code);
     }
 
     public Event getById(long id){
         if (id < 0) {
-            throw new IllegalStateException("Invalid id");
-        } else if (!repo.existsById(id)){
-            throw new IllegalStateException("The event with id " + id + " does not exist");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid ID"
+            );
         }
-        return repo.findById(id);
+        Optional<Event> event = repo.findById(id);
+        if (event.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "No event exists with ID " + id
+            );
+        }
+        return event.get();
     }
+
     @Transactional
-    public void updateEvent(long eventId, String title){
-        if (!repo.existsById(eventId)){
-            throw new IllegalStateException("The event with id " + eventId + " does not exist");
-        }
-        Event event = repo.findById(eventId);
-        if (event.getTitle().equals(title)){
-            throw new IllegalStateException("This event was already named " + title);
+    public Event updateEvent(long eventId, String title){
+        Event event = getById(eventId);
+        if (event.getTitle().equals(title)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "This event is already named " + title
+            );
         }
         event.setTitle(title);
+        return event;
     }
 
     //does not work yet due to "Referential integrity constraint violation"
-    public void deleteStudent(long eventId) {
-        if (!repo.existsById(eventId)){
-            throw new IllegalStateException("The event with id " + eventId + " does not exist");
+    public void deleteEvent(long eventId) {
+        if (!repo.existsById(eventId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "No event exists with ID " + eventId
+            );
         }
         repo.deleteById(eventId);
     }
