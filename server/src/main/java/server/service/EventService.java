@@ -132,4 +132,10 @@ public class EventService {
         Event event = getById(eventId);
         return List.copyOf(event.getUsers());
     }
+
+    public void setEvents(List<Event> events){
+        if (events == null) return;
+
+        repo.saveAll(events);
+    }
 }
