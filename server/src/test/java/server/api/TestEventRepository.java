@@ -52,15 +52,15 @@ public class TestEventRepository implements EventRepository {
     }
 
     @Override
-    public Event findById(long id) {
+    public Optional<Event> findById(long id) {
         // TODO Auto-generated method stub
-        return null;
+        return Optional.empty();
     }
 
     @Override
-    public Event findByInviteCode(String inviteCode) {
+    public Optional<Event> findByInviteCode(String inviteCode) {
         // TODO Auto-generated method stub
-        return null;
+        return Optional.empty();
     }
 
     @Override
