@@ -11,8 +11,8 @@ import org.junit.jupiter.api.Test;
 class ExpenseTest {
     private Expense expense;
     private User p1;
-    private static final User SOME_USER = new User("User 1");
-    private static final User ANOTHER_USER = new User("User 2");
+    private static final User SOME_USER = new User("User 1", "mail1");
+    private static final User ANOTHER_USER = new User("User 2", "mail2");
 
 
     @BeforeEach
@@ -115,7 +115,7 @@ class ExpenseTest {
     void equalSplit() {
         Set<User> owingUsers = new HashSet<>();
 
-        User thirdUser = new User("User 3");
+        User thirdUser = new User("User 3", "mail3");
         User p2 = ANOTHER_USER;
         User p3 = thirdUser;
 
