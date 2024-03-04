@@ -33,25 +33,33 @@ public class UserController {
     }
 
     @PostMapping
-    public void createUser(@RequestBody User user) {
-        userService.createUser(user);
+    public User createUser(
+            @RequestBody User user
+    ) {
+        return userService.createUser(user);
     }
 
     @GetMapping("/{id}")
-    public User getUserById(@PathVariable("id") long userId) {
+    public User getUserById(
+            @PathVariable("id") long userId
+    ) {
         return userService.getUserById(userId);
     }
 
-    //TODO: What to update?
     @PutMapping("/{id}")
-    public void updateUser(@PathVariable("id") long userId,
-                           @RequestParam(required = true) String name) {
-        userService.updateUser(userId, name);
+    public User updateUser(
+            @PathVariable("id") long userId,
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) String email
+    ) {
+        return userService.updateUser(userId, name, email);
     }
 
     @DeleteMapping("/{id}")
-    public void deleteUser(@PathVariable("id") long userId) {
-        userService.deleteUser(userId);
+    public boolean deleteUser(
+            @PathVariable("id") long userId
+    ) {
+        return userService.deleteUser(userId);
     }
 
 }

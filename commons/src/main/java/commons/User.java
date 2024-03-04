@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -20,7 +21,9 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
+    @Column(nullable = false, unique = true)
     private String email;
+    @Column(nullable = false)
     private String name;
     @ManyToMany(cascade = CascadeType.PERSIST)
     private Set<Expense> expenses;
@@ -30,8 +33,9 @@ public class User {
     @SuppressWarnings("unused")
     public User() {}
 
-    public User(String name) {
+    public User(String name, String email) {
         this.name = name;
+        this.email = email;
         this.events = new HashSet<>();
         this.expenses = new HashSet<>();
     }

@@ -66,7 +66,7 @@ public class EventController {
     @PutMapping("/{id}")
     public ResponseEntity<Event> updateEvent(
             @PathVariable("id") long eventId,
-            @RequestParam(required = true) String title
+            @RequestParam(required = false) String title
     ){
         Event event = eventService.updateEvent(eventId, title);
         return ResponseEntity.ok(event);
@@ -81,19 +81,26 @@ public class EventController {
         return ResponseEntity.ok(true);
     }
 
-    @PostMapping("/{eventId}/user")
-    public void addNewParticipant(@PathVariable("eventId") long eventId, @RequestBody User user){
-        eventService.addNewParticipant(eventId, user);
-    }
-
-    @GetMapping("/{eventId}/user")
-    public List<User> getParticipants(@PathVariable("eventId") long eventId){
+    @GetMapping("/{id}/users")
+    public List<User> getParticipants(
+            @PathVariable("id") long eventId
+    ) {
         return eventService.getParticipants(eventId);
     }
 
-    @DeleteMapping("/{eventId}/user/{userId}")
-    public void removeParticipant(@PathVariable("userId") long userId,
-                                  @PathVariable("eventId") long eventId){
-        eventService.removeParticipant(userId, eventId);
+    @PostMapping("/{id}/users/{userId}")
+    public Event addParticipant(
+            @PathVariable("id") long eventId,
+            @PathVariable("userId") long userId
+    ) {
+        return eventService.addParticipant(eventId, userId);
+    }
+
+    @DeleteMapping("/{id}/users/{userId}")
+    public Event removeParticipant(
+            @PathVariable("id") long eventId,
+            @PathVariable("userId") long userId
+    ) {
+        return eventService.removeParticipant(eventId, userId);
     }
 }

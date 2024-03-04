@@ -12,8 +12,8 @@ import org.junit.jupiter.api.Test;
 
 class EventTest {
 
-    private static final User SOME_USER = new User("User 1");
-    private static final User ANOTHER_USER = new User("User 2");
+    private static final User SOME_USER = new User("User 1", "mail1");
+    private static final User ANOTHER_USER = new User("User 2", "mail2");
 
 
     @Test

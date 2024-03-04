@@ -18,7 +18,7 @@ import server.database.UserRepository;
 public class EventService {
     private final EventRepository repo;
 
-    private final UserRepository userRepository; //this needs to be UserRepository
+    private final UserRepository userRepository;
 
     @Autowired
     public EventService(EventRepository repo, UserRepository userRepository) {
@@ -31,6 +31,12 @@ public class EventService {
     }
 
     public Event addEvent(Event e){
+        if (e.getTitle() == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "No title provided"
+            );
+        }
         e.generateNewInviteCode(8);
         repo.save(e);
         return e;
@@ -57,16 +63,27 @@ public class EventService {
         return event.get();
     }
 
+    public User getUserById(long userId){
+        if (userId < 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid ID"
+            );
+        }
+        Optional<User> user = userRepository.findById(userId);
+        if (user.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "No user exists with ID " + userId
+            );
+        }
+        return user.get();
+    }
+
     @Transactional
     public Event updateEvent(long eventId, String title){
         Event event = getById(eventId);
-        if (event.getTitle().equals(title)) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "This event is already named " + title
-            );
-        }
-        event.setTitle(title);
+        if (title != null) event.setTitle(title);
         return event;
     }
 
@@ -81,51 +98,40 @@ public class EventService {
         repo.deleteById(eventId);
     }
 
-    public void addNewParticipant(long eventId, User user){
-        if (!repo.existsById(eventId)) {
+    @Transactional
+    public Event addParticipant(long eventId, long userId){
+        Event event = getById(eventId);
+        User user = getUserById(userId);
+        boolean success = event.addParticipant(user).isPresent();
+        if (!success) {
             throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "No event exists with ID " + eventId
+                    HttpStatus.BAD_REQUEST,
+                    "User is already participating in this event"
             );
         }
-        if (userRepository.findByEmail(user.getEmail()).isPresent()){
-            throw new IllegalStateException("This email is already taken!");
-        }
-        userRepository.save(user);
-        repo.findById(eventId).ifPresent(event -> event.addParticipant(user));
+        return event;
     }
 
-    public void removeParticipant(long userId, long eventId){
-        if (!repo.existsById(eventId)) {
+    @Transactional
+    public Event removeParticipant(long eventId, long userId){
+        Event event = getById(eventId);
+        User user = getUserById(userId);
+
+        boolean success = event.removeParticipant(user);
+        if (!success) {
             throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "No event exists with ID " + eventId
+                    HttpStatus.BAD_REQUEST,
+                    "The user with id " + userId + " is not a participant in the event with id "
+                            + eventId
             );
         }
-        if (!userRepository.existsById(userId)){
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "No user exists with ID " + userId
-            );
-        }
-        repo.findById(eventId).ifPresent(event -> {
-            if (!event.getUsers().contains(userRepository.findById(userId))){
-                throw new IllegalStateException("The user with id " + userId +
-                        " is not a participant in the event with id " + eventId);
-            } else {
-                event.removeParticipant(userRepository.findById(userId).get());
-            }
-        });
+
+        return event;
     }
 
     public List<User> getParticipants(long eventId) {
-        if (!repo.existsById(eventId)) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "No event exists with ID " + eventId
-            );
-        }
-        return (List<User>) repo.findById(eventId).get().getUsers();
+        Event event = getById(eventId);
+        return List.copyOf(event.getUsers());
     }
 
     public void setEvents(List<Event> events){

@@ -19,8 +19,8 @@ public class EventConfig {
     CommandLineRunner commandLineRunner(EventRepository eventRepo,
                                         ExpenseRepository expenseRepo){
         return args -> {
-            User a = new User("user1");
-            User b = new User("user2");
+            User a = new User("user1", "mail1");
+            User b = new User("user2", "mail2");
 
             Event e1 = new Event("event1", a);
             Event e2 = new Event("event2", b);
