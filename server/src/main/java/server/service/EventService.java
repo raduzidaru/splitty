@@ -63,6 +63,17 @@ public class EventService {
         return event.get();
     }
 
+    public Event getByInviteCode(String code){
+        Optional<Event> event = repo.findByInviteCode(code);
+        if (event.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Unknown invite code " + code
+            );
+        }
+        return event.get();
+    }
+
     public User getUserById(long userId){
         if (userId < 0) {
             throw new ResponseStatusException(
@@ -138,5 +149,18 @@ public class EventService {
         if (events == null) return;
 
         repo.saveAll(events);
+    }
+
+    @Transactional
+    public Event resetInviteCode(long eventId, int length) {
+        if (length < 3 || length > 20) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Length must be between 3 and 20"
+            );
+        }
+        Event event = getById(eventId);
+        event.generateNewInviteCode(length);
+        return event;
     }
 }

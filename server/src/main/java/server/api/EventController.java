@@ -103,4 +103,19 @@ public class EventController {
     ) {
         return eventService.removeParticipant(eventId, userId);
     }
+
+    @GetMapping("/invite/{code}")
+    public Event getEventByInviteCode(
+            @PathVariable("code") String inviteCode
+    ) {
+        return eventService.getByInviteCode(inviteCode);
+    }
+
+    @PutMapping("/{id}/invite")
+    public Event resetInviteCode(
+            @PathVariable("id") long eventId,
+            @RequestParam(value = "length", required = false, defaultValue = "8") int length
+    ) {
+        return eventService.resetInviteCode(eventId, length);
+    }
 }
