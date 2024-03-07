@@ -15,6 +15,7 @@ import javafx.scene.control.TableView;
 import java.net.URL;
 import java.util.ResourceBundle;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class EventOverviewCtrl implements Initializable {
     private final ServerUtils server;
@@ -24,9 +25,9 @@ public class EventOverviewCtrl implements Initializable {
     @FXML
     private Label title;
     @FXML
-    private ListView<Set<User>> participants;
+    private ListView<User> participants;
     @FXML
-    private ListView<Set<Expense>> expenses;
+    private ListView<Expense> expenses;
 
 
     @Inject
@@ -37,7 +38,6 @@ public class EventOverviewCtrl implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-
     }
 
     public void back(){
@@ -49,5 +49,14 @@ public class EventOverviewCtrl implements Initializable {
     public void addExpense(){
         //TODO: will open the Add Expenses scene
     }
+    public void addParticipant(){
+        //TODO: will open the Add/Edit Participant scene
+    }
 
+    public void getData(Event event){
+        this.event = server.getEventById(1L);//TODO: change to event.getId() when we have starter screen
+        title.setText(this.event.getTitle());
+        participants.getItems().addAll(this.event.getUsers());
+        expenses.getItems().addAll(this.event.getExpenses());
+    }
 }

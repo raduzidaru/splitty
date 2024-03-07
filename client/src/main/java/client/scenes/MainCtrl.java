@@ -15,6 +15,7 @@
  */
 package client.scenes;
 
+import commons.Event;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -45,7 +46,7 @@ public class MainCtrl {
         this.eventOverviewCtrl = eventOverview.getKey();
         this.eventOverview = new Scene(eventOverview.getValue());
 
-        showOverview();
+        showEventOverview();
         primaryStage.show();
     }
 
@@ -60,8 +61,10 @@ public class MainCtrl {
         primaryStage.setScene(add);
         add.setOnKeyPressed(e -> addCtrl.keyPressed(e));
     }
-    public void showEventOverview(){
+    public void showEventOverview(){ //TODO: include Event event as parameter when we have starter screen
         primaryStage.setTitle("Event: Showing Event Details");
+        Event event = new Event();// delete when above is done
+        eventOverviewCtrl.getData(event);//this event will be passed from the starter screen instead
         primaryStage.setScene(eventOverview);
     }
 }
