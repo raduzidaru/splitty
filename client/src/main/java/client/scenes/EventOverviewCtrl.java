@@ -3,16 +3,18 @@ package client.scenes;
 import client.utils.ServerUtils;
 import commons.Event;
 import commons.Expense;
-import commons.Quote;
 import commons.User;
 import jakarta.inject.Inject;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 
-import javax.swing.text.TableView;
+import java.net.URL;
+import java.util.ResourceBundle;
 import java.util.Set;
 
-public class EventOverviewCtrl {
+public class EventOverviewCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
     @FXML
@@ -30,4 +32,20 @@ public class EventOverviewCtrl {
         this.server = server;
         this.mainCtrl = mainCtrl;
     }
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+
+    }
+
+    public void back(){
+        //TODO: will go back to all events
+    }
+    public void sendInvites(){
+        //TODO: will open the invitation screen
+    }
+    public void addExpense(){
+        //TODO: will open the Add Expenses scene
+    }
+
 }
