@@ -7,6 +7,8 @@ import commons.User;
 import jakarta.inject.Inject;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
@@ -18,13 +20,13 @@ public class EventOverviewCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
     @FXML
-    private TableView<Event> table;
+    private Event event;
     @FXML
-    private TableColumn<Event, String> colTitle;
+    private Label title;
     @FXML
-    private TableColumn<Event, Set<User>> colParticipants;
+    private ListView<Set<User>> participants;
     @FXML
-    private TableColumn<Event, Set<Expense>> colExpenses;
+    private ListView<Set<Expense>> expenses;
 
 
     @Inject

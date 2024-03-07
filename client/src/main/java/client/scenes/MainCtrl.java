@@ -61,7 +61,7 @@ public class MainCtrl {
         add.setOnKeyPressed(e -> addCtrl.keyPressed(e));
     }
     public void showEventOverview(){
-        primaryStage.setTitle("Event: Showing Quote");
+        primaryStage.setTitle("Event: Showing Event Details");
         primaryStage.setScene(eventOverview);
     }
 }
