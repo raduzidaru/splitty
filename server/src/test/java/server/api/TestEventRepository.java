@@ -43,8 +43,8 @@ public class TestEventRepository implements EventRepository {
     @Override
     public Boolean existsById(long id) {
         call("existsById");
-        for(Event e: events){
-            if (e.getId()==id) return true;
+        for (Event e: events){
+            if (e.getId() == id) return true;
         }
         return false;
     }
@@ -221,7 +221,7 @@ public class TestEventRepository implements EventRepository {
         Iterator<Event> iterator = events.iterator();
         while (iterator.hasNext()) {
             Event event = iterator.next();
-            if (event.getId()==aLong) {
+            if (event.getId() == aLong) {
                 iterator.remove();
             }
         }
