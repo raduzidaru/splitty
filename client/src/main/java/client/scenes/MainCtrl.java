@@ -62,6 +62,6 @@ public class MainCtrl {
     }
     public void showEventOverview(){
         primaryStage.setTitle("Event: Showing Quote");
-
+        primaryStage.setScene(eventOverview);
     }
 }
