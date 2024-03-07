@@ -9,19 +9,18 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
 
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 public class EventOverviewCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
     @FXML
     private Event event;
+    @FXML
+    private List<Expense> expenseList;
     @FXML
     private Label title;
     @FXML
@@ -54,9 +53,11 @@ public class EventOverviewCtrl implements Initializable {
     }
 
     public void getData(Event event){
-        this.event = server.getEventById(1L);//TODO: change to event.getId() when we have starter screen
+        this.event = server.getEventById(1L);//TODO: change to event.getId()
+                                            // when we have starter screen
         title.setText(this.event.getTitle());
         participants.getItems().addAll(this.event.getUsers());
-        expenses.getItems().addAll(this.event.getExpenses());
+        this.expenseList = server.getExpenses(1L);
+        expenses.getItems().addAll(this.expenseList);
     }
 }

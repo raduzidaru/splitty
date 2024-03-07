@@ -115,11 +115,9 @@ public class Expense {
 
     @Override
     public String toString() {
-        return "Expense{" +
-                "title: " + title  +
+        return  "title: " + title  +
                 ", amount: " + amount +
                 ", payer: " + payer +
-                ", owingParticipants: " + owingUsers +
-                '}';
+                ", owingParticipants: " + owingUsers;
     }
 }

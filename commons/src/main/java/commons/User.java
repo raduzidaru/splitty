@@ -62,12 +62,7 @@ public class User {
 
     @Override
     public String toString() {
-        String result = "";
-        result += "User named " + this.name;
-        if (this.email != null){
-            result += " with email: " + this.email;
-        }
-        return result;
+        return name;
     }
 
     @Override

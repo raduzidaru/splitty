@@ -46,7 +46,7 @@ public class MainCtrl {
         this.eventOverviewCtrl = eventOverview.getKey();
         this.eventOverview = new Scene(eventOverview.getValue());
 
-        showEventOverview();
+        showEventOverview();//TODO: change to starter screen when available
         primaryStage.show();
     }
 
@@ -61,7 +61,9 @@ public class MainCtrl {
         primaryStage.setScene(add);
         add.setOnKeyPressed(e -> addCtrl.keyPressed(e));
     }
-    public void showEventOverview(){ //TODO: include Event event as parameter when we have starter screen
+    //TODO: include Event event as parameter that will come
+    // from the starter screen when we have it
+    public void showEventOverview(){
         primaryStage.setTitle("Event: Showing Event Details");
         Event event = new Event();// delete when above is done
         eventOverviewCtrl.getData(event);//this event will be passed from the starter screen instead
