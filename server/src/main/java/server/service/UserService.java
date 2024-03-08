@@ -25,6 +25,7 @@ public class UserService {
         return userRepository.findAll();
     }
 
+    @SuppressWarnings("checkstyle:CyclomaticComplexity")
     public User createUser(User user) {
         if (user.getEmail() == null) {
             throw new ResponseStatusException(
@@ -38,6 +39,23 @@ public class UserService {
                     "No name provided"
             );
         }
+
+        if (user.getAccountHolderName() == null) {
+            if (user.getIban() != null || user.getBic() != null) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Bank information should either all be set or be left out"
+                );
+            }
+        } else {
+            if (user.getIban() == null || user.getBic() == null) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Bank information should either all be set or be left out"
+                );
+            }
+        }
+
         if (userRepository.existsByEmail(user.getEmail())) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
@@ -66,7 +84,8 @@ public class UserService {
     }
 
     @Transactional
-    public User updateUser(long userId, String name, String email) {
+    public User updateUser(long userId, String name, String email,
+                           String accountHolderName, String iban, String bic) {
         User user = getUserById(userId);
         if (name != null) user.setName(name);
         if (email != null && !user.getEmail().equals(email)) {
@@ -78,6 +97,16 @@ public class UserService {
             }
             user.setEmail(email);
         }
+
+        if (accountHolderName != null && iban != null && bic != null) {
+            user.setBankDetails(accountHolderName, iban, bic);
+        } else if (!(accountHolderName == null && iban == null && bic == null)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "accountHolderName, iban and bic must either all be set or all be left out"
+            );
+        }
+
         return user;
     }
 

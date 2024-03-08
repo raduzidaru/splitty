@@ -25,6 +25,16 @@ public class User {
     private String email;
     @Column(nullable = false)
     private String name;
+
+    @Column(nullable = true)
+    private String accountHolderName;
+
+    @Column(nullable = true)
+    private String iban;
+
+    @Column(nullable = true)
+    private String bic;
+
     @ManyToMany(cascade = CascadeType.PERSIST)
     private Set<Expense> expenses;
     @ManyToMany(cascade = CascadeType.PERSIST)
@@ -58,6 +68,33 @@ public class User {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getAccountHolderName() {
+        return accountHolderName;
+    }
+
+    public String getIban() {
+        return iban;
+    }
+
+    public String getBic() {
+        return bic;
+    }
+
+    public void setBankDetails(String accountHolderName, String iban, String bic) {
+        if (accountHolderName == null || iban == null || bic == null) {
+            throw new IllegalArgumentException("None of the parameters must be null");
+        }
+        this.accountHolderName = accountHolderName;
+        this.iban = iban;
+        this.bic = bic;
+    }
+
+    public void removeBankDetails() {
+        this.accountHolderName = null;
+        this.iban = null;
+        this.bic = null;
     }
 
     @Override

@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class UserTest {
 
@@ -33,6 +35,43 @@ public class UserTest {
         user.setEmail("radu.example@gmail.com");
         assertEquals("radu.example@gmail.com",user.getEmail());
     }
+
+    @Test
+    void getBankDetailsEmpty(){
+        User user = new User("Tim", "mail");
+        assertNull(user.getAccountHolderName());
+        assertNull(user.getIban());
+        assertNull(user.getBic());
+    }
+
+    @Test
+    void setBankDetails(){
+        User user = new User("Tim", "mail");
+        user.setBankDetails("a", "b", "c");
+        assertEquals(user.getAccountHolderName(), "a");
+        assertEquals(user.getIban(), "b");
+        assertEquals(user.getBic(), "c");
+    }
+
+    @Test
+    void setBankDetailsNull(){
+        User user = new User("Tim", "mail");
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> user.setBankDetails("a", null, "c")
+        );
+    }
+
+    @Test
+    void removeBankDetails(){
+        User user = new User("Tim", "mail");
+        user.setBankDetails("a", "b", "c");
+        user.removeBankDetails();
+        assertNull(user.getAccountHolderName());
+        assertNull(user.getIban());
+        assertNull(user.getBic());
+    }
+
 
     @Test
     void toStringTest(){

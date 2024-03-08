@@ -50,9 +50,12 @@ public class UserController {
     public User updateUser(
             @PathVariable("id") long userId,
             @RequestParam(required = false) String name,
-            @RequestParam(required = false) String email
+            @RequestParam(required = false) String email,
+            @RequestParam(required = false) String accountHolderName,
+            @RequestParam(required = false) String iban,
+            @RequestParam(required = false) String bic
     ) {
-        return userService.updateUser(userId, name, email);
+        return userService.updateUser(userId, name, email, accountHolderName, iban, bic);
     }
 
     @DeleteMapping("/{id}")
