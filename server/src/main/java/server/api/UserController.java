@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import server.service.UserService;
 
@@ -49,13 +48,9 @@ public class UserController {
     @PutMapping("/{id}")
     public User updateUser(
             @PathVariable("id") long userId,
-            @RequestParam(required = false) String name,
-            @RequestParam(required = false) String email,
-            @RequestParam(required = false) String accountHolderName,
-            @RequestParam(required = false) String iban,
-            @RequestParam(required = false) String bic
+            @RequestBody(required = true) User user
     ) {
-        return userService.updateUser(userId, name, email, accountHolderName, iban, bic);
+        return userService.updateUser(userId, user);
     }
 
     @DeleteMapping("/{id}")
