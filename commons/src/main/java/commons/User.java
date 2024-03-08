@@ -97,6 +97,14 @@ public class User {
         this.bic = null;
     }
 
+    public boolean verifyBankDetails() {
+        if (this.accountHolderName == null) {
+            return this.iban == null && this.bic == null;
+        } else {
+            return this.iban != null && this.bic != null;
+        }
+    }
+
     @Override
     public String toString() {
         String result = "";

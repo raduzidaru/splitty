@@ -25,7 +25,6 @@ public class UserService {
         return userRepository.findAll();
     }
 
-    @SuppressWarnings("checkstyle:CyclomaticComplexity")
     public User createUser(User user) {
         if (user.getEmail() == null) {
             throw new ResponseStatusException(
@@ -40,20 +39,11 @@ public class UserService {
             );
         }
 
-        if (user.getAccountHolderName() == null) {
-            if (user.getIban() != null || user.getBic() != null) {
-                throw new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST,
-                        "Bank information should either all be set or be left out"
-                );
-            }
-        } else {
-            if (user.getIban() == null || user.getBic() == null) {
-                throw new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST,
-                        "Bank information should either all be set or be left out"
-                );
-            }
+        if (!user.verifyBankDetails()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Bank information should either all be set or be left out"
+            );
         }
 
         if (userRepository.existsByEmail(user.getEmail())) {
