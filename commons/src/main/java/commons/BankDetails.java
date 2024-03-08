@@ -2,6 +2,8 @@ package commons;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 @Embeddable()
 public class BankDetails {
@@ -46,5 +48,15 @@ public class BankDetails {
         this.accountHolder = accountHolder;
         this.iban = iban;
         this.bic = bic;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        return EqualsBuilder.reflectionEquals(this, obj);
+    }
+
+    @Override
+    public int hashCode() {
+        return HashCodeBuilder.reflectionHashCode(this);
     }
 }
