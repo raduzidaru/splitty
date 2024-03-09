@@ -25,6 +25,10 @@ public class User {
     private String email;
     @Column(nullable = false)
     private String name;
+
+    @Column(nullable = true)
+    private BankDetails bankDetails;
+
     @ManyToMany(cascade = CascadeType.PERSIST)
     private Set<Expense> expenses;
     @ManyToMany(cascade = CascadeType.PERSIST)
@@ -58,6 +62,21 @@ public class User {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public BankDetails getBankDetails() {
+        return bankDetails;
+    }
+
+    public void setBankDetails(BankDetails bankDetails) {
+        this.bankDetails = bankDetails;
+    }
+
+    /**
+     * Set all bank details back to null
+     */
+    public void removeBankDetails() {
+        this.bankDetails = null;
     }
 
     @Override

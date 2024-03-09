@@ -1,5 +1,6 @@
 package server.service;
 
+import commons.BankDetails;
 import commons.User;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,6 +39,7 @@ public class UserService {
                     "No name provided"
             );
         }
+
         if (userRepository.existsByEmail(user.getEmail())) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
@@ -66,19 +68,32 @@ public class UserService {
     }
 
     @Transactional
-    public User updateUser(long userId, String name, String email) {
-        User user = getUserById(userId);
-        if (name != null) user.setName(name);
-        if (email != null && !user.getEmail().equals(email)) {
-            if (userRepository.existsByEmail(email)) {
+    public User updateUser(long userId, User user) {
+        User oldUser = getUserById(userId);
+        if (user.getName() != null) oldUser.setName(user.getName());
+        if (user.getEmail() != null && !oldUser.getEmail().equals(user.getEmail())) {
+            if (userRepository.existsByEmail(user.getEmail())) {
                 throw new ResponseStatusException(
                         HttpStatus.BAD_REQUEST,
                         "Email is already in use"
                 );
             }
-            user.setEmail(email);
+            oldUser.setEmail(user.getEmail());
         }
-        return user;
+        // You can't remove bank details though the API now... but that's
+        // not a requirement either, so, whatever
+        BankDetails bd = user.getBankDetails();
+        if (bd != null) {
+            if (bd.getAccountHolder() == null || bd.getIban() == null || bd.getBic() == null) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Incomplete bank details"
+                );
+            }
+            oldUser.setBankDetails(bd);
+        }
+
+        return oldUser;
     }
 
     public boolean deleteUser(long userId) {
