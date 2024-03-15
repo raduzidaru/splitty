@@ -2,6 +2,7 @@ package client.scenes;
 
 import client.utils.ServerUtils;
 import commons.Event;
+import jakarta.inject.Inject;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -26,12 +27,19 @@ public class StartScreenCtrl implements Initializable {
     @FXML
     private TextField joinTextBox;
 
+    @Inject
     public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl){
         this.server = server;
         this.mainCtrl = mainCtrl;
     }
 
     public void createEvent(){
+        try {
+            String inputTitle = createTextBox.getText();
+            Event event = server.createEvent(inputTitle);
+        } catch (Exception e){
+            e.printStackTrace();
+        }
 
     }
 
@@ -39,7 +47,7 @@ public class StartScreenCtrl implements Initializable {
         try {
             String inputCode = joinTextBox.getText();
             Event event = server.getEventByInviteCode(inputCode);
-        } catch (Exception e){
+        } catch (Exception e){ //This needs to be changed to handle the 404 error
             e.printStackTrace();
         }
     }
