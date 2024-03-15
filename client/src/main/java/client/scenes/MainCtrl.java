@@ -31,11 +31,16 @@ public class MainCtrl {
     private AddQuoteCtrl addCtrl;
     private Scene add;
 
+    private StartScreenCtrl startScreenCtrl;
+    private Scene startScreen;
+
+
     private EventOverviewCtrl eventOverviewCtrl;
     private Scene eventOverview;
 
     public void initialize(Stage primaryStage, Pair<QuoteOverviewCtrl, Parent> overview,
-            Pair<AddQuoteCtrl, Parent> add,Pair<EventOverviewCtrl, Parent> eventOverview) {
+                           Pair<AddQuoteCtrl, Parent> add, Pair<EventOverviewCtrl, Parent> eventOverview,
+                           Pair<StartScreenCtrl, Parent> startScreen) {
         this.primaryStage = primaryStage;
         this.overviewCtrl = overview.getKey();
         this.overview = new Scene(overview.getValue());
@@ -46,7 +51,11 @@ public class MainCtrl {
         this.eventOverviewCtrl = eventOverview.getKey();
         this.eventOverview = new Scene(eventOverview.getValue());
 
-        showEventOverview();//TODO: change to starter screen when available
+        this.startScreenCtrl = startScreen.getKey();
+        this.startScreen = new Scene(startScreen.getValue());
+
+
+        showStartScreen();//TODO: change to starter screen when available
         primaryStage.show();
     }
 
@@ -69,4 +78,10 @@ public class MainCtrl {
         eventOverviewCtrl.getData(event);//this event will be passed from the starter screen instead
         primaryStage.setScene(eventOverview);
     }
+
+    public void showStartScreen(){
+        primaryStage.setTitle("Start Screen: Overview");
+        primaryStage.setScene(startScreen);
+    }
+
 }

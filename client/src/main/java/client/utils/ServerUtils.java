@@ -78,4 +78,13 @@ public class ServerUtils {
 				.get(new GenericType<List<Expense>>() {});
 	}
 
+	public Event getEventByInviteCode(String inviteCode){
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/v1/events/invite/" + inviteCode)
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.get(new GenericType<Event>(){});
+	}
+
+
 }
