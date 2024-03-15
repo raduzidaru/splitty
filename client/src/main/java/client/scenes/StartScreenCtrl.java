@@ -36,10 +36,10 @@ public class StartScreenCtrl implements Initializable {
     }
 
     public void joinEvent(){
-        try{
+        try {
             String inputCode = joinTextBox.getText();
             Event event = server.getEventByInviteCode(inputCode);
-        }catch (Exception e){
+        } catch (Exception e){
             e.printStackTrace();
         }
     }

@@ -39,7 +39,8 @@ public class MainCtrl {
     private Scene eventOverview;
 
     public void initialize(Stage primaryStage, Pair<QuoteOverviewCtrl, Parent> overview,
-                           Pair<AddQuoteCtrl, Parent> add, Pair<EventOverviewCtrl, Parent> eventOverview,
+                           Pair<AddQuoteCtrl, Parent> add,
+                           Pair<EventOverviewCtrl, Parent> eventOverview,
                            Pair<StartScreenCtrl, Parent> startScreen) {
         this.primaryStage = primaryStage;
         this.overviewCtrl = overview.getKey();
