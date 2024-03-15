@@ -73,10 +73,9 @@ public class MainCtrl {
     }
     //TODO: include Event event as parameter that will come
     // from the starter screen when we have it
-    public void showEventOverview(){
+    public void showEventOverview(Event event){
         primaryStage.setTitle("Event: Showing Event Details");
-        Event event = new Event();// delete when above is done
-        eventOverviewCtrl.getData(event);//this event will be passed from the starter screen instead
+        eventOverviewCtrl.getData(event);
         primaryStage.setScene(eventOverview);
     }
 
