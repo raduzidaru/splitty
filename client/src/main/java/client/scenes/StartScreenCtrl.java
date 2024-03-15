@@ -11,7 +11,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -60,7 +59,7 @@ public class StartScreenCtrl implements Initializable {
         try {
             String inputCode = joinTextBox.getText();
             Event event = server.getEventByInviteCode(inputCode);
-            if(recentlyViewed.contains(event)){
+            if (recentlyViewed.contains(event)){
                 recentlyViewed.remove(event);
             }
             recentlyViewed.addFirst(event);
@@ -74,21 +73,24 @@ public class StartScreenCtrl implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         List<String> titles = recentlyViewed.stream().map(event -> event.getTitle()).toList();
         eventList.getItems().addAll(titles);
-        eventList.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
-            @Override
-            public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-                String targetTitle = eventList.getSelectionModel().getSelectedItem();
-                Event targetEvent = null;
-                for (Event event : recentlyViewed){
-                    if(event.getTitle().equals(targetTitle)){
-                        targetEvent = event;
+        eventList.getSelectionModel().
+                selectedItemProperty().addListener(new ChangeListener<String>()
+                {
+                    @Override
+                    public void changed(ObservableValue<? extends String> observable,
+                                        String oldValue, String newValue) {
+                        String targetTitle = eventList.getSelectionModel().getSelectedItem();
+                        Event targetEvent = null;
+                        for (Event event : recentlyViewed){
+                            if (event.getTitle().equals(targetTitle)){
+                                targetEvent = event;
+                            }
+                        }
+                        recentlyViewed.remove(targetEvent);
+                        recentlyViewed.addFirst(targetEvent);
+                        mainCtrl.showEventOverview(targetEvent);
                     }
-                }
-                recentlyViewed.remove(targetEvent);
-                recentlyViewed.addFirst(targetEvent);
-                mainCtrl.showEventOverview(targetEvent);
-            }
-        });
+                });
     }
 
 

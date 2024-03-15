@@ -40,7 +40,7 @@ public class EventOverviewCtrl implements Initializable {
     }
 
     public void back(){
-        try{
+        try {
             mainCtrl.showStartScreen();
         } catch (Exception e) {
             e.printStackTrace();
