@@ -102,12 +102,10 @@ class ExpenseTest {
 
         expense.setOwingParticipants(owingUsers);
 
-        String expectedString = "Expense{" +
-                "title: activity" +
+        String expectedString = "title: activity" +
                 ", amount: 100.0" +
                 ", payer: " + p1 +
-                ", owingParticipants: " + owingUsers +
-                '}';
+                ", owingParticipants: " + owingUsers;
         assertEquals(expectedString, expense.toString());
     }
 

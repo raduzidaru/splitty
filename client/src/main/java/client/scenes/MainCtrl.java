@@ -15,6 +15,7 @@
  */
 package client.scenes;
 
+import commons.Event;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -30,8 +31,11 @@ public class MainCtrl {
     private AddQuoteCtrl addCtrl;
     private Scene add;
 
+    private EventOverviewCtrl eventOverviewCtrl;
+    private Scene eventOverview;
+
     public void initialize(Stage primaryStage, Pair<QuoteOverviewCtrl, Parent> overview,
-            Pair<AddQuoteCtrl, Parent> add) {
+            Pair<AddQuoteCtrl, Parent> add,Pair<EventOverviewCtrl, Parent> eventOverview) {
         this.primaryStage = primaryStage;
         this.overviewCtrl = overview.getKey();
         this.overview = new Scene(overview.getValue());
@@ -39,7 +43,10 @@ public class MainCtrl {
         this.addCtrl = add.getKey();
         this.add = new Scene(add.getValue());
 
-        showOverview();
+        this.eventOverviewCtrl = eventOverview.getKey();
+        this.eventOverview = new Scene(eventOverview.getValue());
+
+        showEventOverview();//TODO: change to starter screen when available
         primaryStage.show();
     }
 
@@ -53,5 +60,13 @@ public class MainCtrl {
         primaryStage.setTitle("Quotes: Adding Quote");
         primaryStage.setScene(add);
         add.setOnKeyPressed(e -> addCtrl.keyPressed(e));
+    }
+    //TODO: include Event event as parameter that will come
+    // from the starter screen when we have it
+    public void showEventOverview(){
+        primaryStage.setTitle("Event: Showing Event Details");
+        Event event = new Event();// delete when above is done
+        eventOverviewCtrl.getData(event);//this event will be passed from the starter screen instead
+        primaryStage.setScene(eventOverview);
     }
 }

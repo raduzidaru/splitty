@@ -80,7 +80,7 @@ public class UserTest {
         User user = new User("Radu", "mail");
         user.setEmail("radu.example@gmail.com");
         String result = "";
-        result += "User named Radu with email: radu.example@gmail.com";
+        result += "Radu";
         assertEquals(result,user.toString());
     }
 

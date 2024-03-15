@@ -24,6 +24,8 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
 
+import commons.Event;
+import commons.Expense;
 import commons.Quote;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
@@ -59,4 +61,21 @@ public class ServerUtils {
 				.accept(APPLICATION_JSON) //
 				.post(Entity.entity(quote, APPLICATION_JSON), Quote.class);
 	}
+
+	public Event getEventById(long id){
+		return ClientBuilder.newClient(new ClientConfig()) //
+				.target(SERVER).path("api/v1/events/" + id) //
+				.request(APPLICATION_JSON) //
+				.accept(APPLICATION_JSON) //
+				.get(new GenericType<Event>() {});
+	}
+
+	public List<Expense> getExpenses(long id){
+		return ClientBuilder.newClient(new ClientConfig()) //
+				.target(SERVER).path("/api/v1/events/" + id + "/expenses/") //
+				.request(APPLICATION_JSON) //
+				.accept(APPLICATION_JSON) //
+				.get(new GenericType<List<Expense>>() {});
+	}
+
 }
