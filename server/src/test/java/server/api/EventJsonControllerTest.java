@@ -1,62 +1,89 @@
 package server.api;
 
 import commons.Event;
-import commons.User;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.springframework.core.io.Resource;
 import server.service.EventService;
 
+import java.io.*;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.when;
 
+class EventJsonControllerTest {
 
-public class EventJsonControllerTest {
+    @Mock
+    private Resource resource;
 
-    public Event event1;
-    public Event event2;
+    @Mock
+    private EventService eventService;
 
-    private TestEventRepository repo;
+    @InjectMocks
+    private EventJsonController eventJsonController;
 
-    private EventService service;
+    @Test
+    void dumpJSON() throws IOException {
+        String json = """
+            [
+                {
+                  "id": 3,
+                  "title": "event1",
+                  "inviteCode": "aQz1ChLA",
+                  "expenses": [],
+                  "users": [
 
-    private EventJsonController sut;
+                  ]
+                },
+                {
+                  "id": 4,
+                  "title": "event2",
+                  "inviteCode": "YMYCLluQ",
+                  "expenses": [],
+                  "users": [
 
-    @BeforeEach
-    public void setup() {
-        repo = new TestEventRepository();
-        service = new EventService(repo, null);
-        sut = new EventJsonController(service);
+                  ]
+                }
+             ]
+             """;
+        InputStream inputStream = new ByteArrayInputStream(json.getBytes());
+        when(resource.getInputStream()).thenReturn(inputStream);
 
-        User user1 = new User("test user 1", "mail1");
-        User user2 = new User("test user 2", "mail2");
-        event1 = new Event("event 1", user1);
-        event2 = new Event("event 2", user2);
+        List<Event> events = eventJsonController.dumpJSON(resource);
+
+        assertEquals(1, events.size());
+        assertEquals("event 1", events.get(0).getTitle());
     }
 
     @Test
-    public void getEvents() {
-        List<Event> inputEvents = List.of(event1, event2);
-        repo.saveAll(inputEvents);
-        List<Event> events = sut.dumpJSON();
-        assertEquals(inputEvents, events);
-        assertTrue(repo.calledMethods.contains("findAll"));
-    }
+    void parseJSON() throws IOException {
+        String json = """
+            [
+                {
+                  "id": 3,
+                  "title": "event1",
+                  "inviteCode": "aQz1ChLA",
+                  "expenses": [],
+                  "users": [
 
-    @Test
-    public void setEvents() {
-        List<Event> inputEvents = List.of(event1, event2);
-        sut.parseJSON(inputEvents);
-        assertTrue(repo.calledMethods.contains("saveAll"));
-        assertEquals(inputEvents, repo.findAll());
-    }
+                  ]
+                },
+                {
+                  "id": 4,
+                  "title": "event2",
+                  "inviteCode": "YMYCLluQ",
+                  "expenses": [],
+                  "users": [
 
-    @Test
-    public void setNullEvent() {
-        sut.parseJSON(null);
-        assertFalse(repo.calledMethods.contains("saveAll"));
-    }
+                  ]
+                }
+            ]
+            """;
+        InputStream inputStream = new ByteArrayInputStream(json.getBytes());
+        when(resource.getInputStream()).thenReturn(inputStream);
 
+        eventJsonController.parseJSON(resource);
+    }
 }
