@@ -52,7 +52,7 @@ public class ExpenseController {
     // create expense
     // (should this instead create a new empty expense?)
     @PostMapping("")
-    public ResponseEntity<Boolean> createExpense(@PathVariable("event_id") Long eventId,
+    public Expense createExpense(@PathVariable("event_id") Long eventId,
                                                  Expense expense){
         return expenseService.createExpense(eventId, expense);
     }
