@@ -9,11 +9,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -44,6 +40,7 @@ public class ExpenseOverviewCtrl implements Initializable{
     @FXML
     private CheckBox splitEqualBox;
     private Event event;
+    private boolean isSplitEqualChecked;
 
 
     @Inject
@@ -55,10 +52,32 @@ public class ExpenseOverviewCtrl implements Initializable{
     public void addExpense() {
         try {
             String expenseTitle = titleTextBox.getText();
-            double expenseAmount = Double.parseDouble(amountTextBox.getText());
-            User payer = whoPaidComboBox.getValue();
-            Expense newExpense = new Expense(expenseTitle, expenseAmount, payer);
+            if (expenseTitle.isEmpty()) {
+                showAlert("A Title is required!");
+                return;
+            }
 
+            double expenseAmount;
+            try {
+                expenseAmount = Double.parseDouble(amountTextBox.getText());
+                if (amountTextBox.getText().isEmpty()) {
+                    showAlert("An amount is requiredQ");
+                    return;
+                }
+            } catch (NumberFormatException e){
+                showAlert("You have not filled in a valid amount!");
+                return;
+            }
+
+            User payer = whoPaidComboBox.getValue();
+            if (payer == null) {
+                showAlert("Please select a payer");
+            }
+
+            Expense newExpense = new Expense(expenseTitle, expenseAmount, payer);
+            if (isSplitEqualChecked) {
+                newExpense.setOwingParticipants(event.getUsers());
+            }
 
             long eventId = event.getId();
             event.addExpense(newExpense);
@@ -90,6 +109,18 @@ public class ExpenseOverviewCtrl implements Initializable{
 
     public void abortButtonClicked() {
         mainCtrl.showEventOverview();
+    }
+
+    public void splitEqualChecked() {
+        isSplitEqualChecked = splitEqualBox.isSelected();
+    }
+
+    private void showAlert(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
 
