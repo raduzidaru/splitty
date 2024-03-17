@@ -55,10 +55,10 @@ public class ExpenseService {
     }
 
     // should this method return the newly created expense?
-    public ResponseEntity<Boolean> createExpense(Long eventId, Expense expense){
+    public Expense createExpense(Long eventId, Expense expense){
         if (eventRepo.existsById(eventId)){
             Expense e = expenseRepo.save(expense);
-            return ResponseEntity.ok(e.equals(expense));
+            return e;
         } else {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,

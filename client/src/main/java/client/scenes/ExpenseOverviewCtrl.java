@@ -10,6 +10,7 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -36,6 +37,12 @@ public class ExpenseOverviewCtrl implements Initializable{
 
     @FXML
     private Button abortButton;
+
+    @FXML
+    private Button splitEqualButton;
+
+    @FXML
+    private CheckBox splitEqualBox;
     private Event event;
 
 
@@ -52,9 +59,11 @@ public class ExpenseOverviewCtrl implements Initializable{
             User payer = whoPaidComboBox.getValue();
             Expense newExpense = new Expense(expenseTitle, expenseAmount, payer);
 
+
             long eventId = event.getId();
             event.addExpense(newExpense);
             server.addExpense(eventId, newExpense);
+
             mainCtrl.showEventOverview();
         } catch (Exception e){
             e.printStackTrace();

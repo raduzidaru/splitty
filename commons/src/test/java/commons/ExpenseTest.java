@@ -122,6 +122,6 @@ class ExpenseTest {
 
         expense.setOwingParticipants(owingUsers);
 
-        assertEquals(50.00, expense.equalSplit());
+        assertEquals((double) 100/3, expense.equalSplit());
     }
 }

@@ -22,11 +22,15 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import commons.Event;
 import commons.Expense;
 import commons.Quote;
+import commons.User;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.GenericType;
@@ -79,11 +83,24 @@ public class ServerUtils {
 	}
 
 	public void addExpense(long eventId, Expense expense) {
+		String queryParams = "?title=" + URLEncoder.encode(expense.getTitle(), StandardCharsets.UTF_8) +
+				"&amount=" + URLEncoder.encode(String.valueOf(expense.getAmount()), StandardCharsets.UTF_8) +
+				"&payerId=" + URLEncoder.encode(String.valueOf(expense.getPayer().getId()), StandardCharsets.UTF_8) +
+				"&event=" + URLEncoder.encode(String.valueOf(eventId), StandardCharsets.UTF_8);
+		if (expense.getOwingParticipants() != null && !expense.getOwingParticipants().isEmpty()) {
+			String participants = expense.getOwingParticipants().stream()
+					.map(User::getId)
+					.map(String::valueOf)
+					.collect(Collectors.joining(","));
+			queryParams += "&owingParticipants=" + URLEncoder.encode(participants, StandardCharsets.UTF_8);
+		}
+
+		String url = SERVER + "api/v1/events/" + eventId + "/expenses" + queryParams;
+
 		ClientBuilder.newClient(new ClientConfig())
-				.target(SERVER)
-				.path("api/v1/events/" + eventId + "/expenses")
+				.target(url)
 				.request()
-				.post(Entity.json(expense));
+				.post(null);
 	}
 
 }
