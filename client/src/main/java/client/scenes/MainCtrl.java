@@ -34,8 +34,16 @@ public class MainCtrl {
     private EventOverviewCtrl eventOverviewCtrl;
     private Scene eventOverview;
 
-    public void initialize(Stage primaryStage, Pair<QuoteOverviewCtrl, Parent> overview,
-            Pair<AddQuoteCtrl, Parent> add,Pair<EventOverviewCtrl, Parent> eventOverview) {
+    private OpenDebtsCtrl openDebtsCtrl;
+    private Scene openDebts;
+
+    public void initialize(
+            Stage primaryStage,
+            Pair<QuoteOverviewCtrl, Parent> overview,
+            Pair<AddQuoteCtrl, Parent> add,
+            Pair<EventOverviewCtrl, Parent> eventOverview,
+            Pair<OpenDebtsCtrl, Parent> openDebts
+    ) {
         this.primaryStage = primaryStage;
         this.overviewCtrl = overview.getKey();
         this.overview = new Scene(overview.getValue());
@@ -46,7 +54,11 @@ public class MainCtrl {
         this.eventOverviewCtrl = eventOverview.getKey();
         this.eventOverview = new Scene(eventOverview.getValue());
 
-        showEventOverview();//TODO: change to starter screen when available
+        this.openDebtsCtrl = openDebts.getKey();
+        this.openDebts = new Scene(openDebts.getValue());
+
+//        showEventOverview();//TODO: change to starter screen when available
+        showOpenDebts();
         primaryStage.show();
     }
 
@@ -68,5 +80,11 @@ public class MainCtrl {
         Event event = new Event();// delete when above is done
         eventOverviewCtrl.getData(event);//this event will be passed from the starter screen instead
         primaryStage.setScene(eventOverview);
+    }
+
+    public void showOpenDebts(){
+        primaryStage.setTitle("Event: Showing Open Debts");
+        // TODO: Load data into scene
+        primaryStage.setScene(openDebts);
     }
 }
