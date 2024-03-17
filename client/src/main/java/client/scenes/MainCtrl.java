@@ -31,6 +31,9 @@ public class MainCtrl {
     private AddQuoteCtrl addCtrl;
     private Scene add;
 
+    private StartScreenCtrl startScreenCtrl;
+    private Scene startScreen;
+
     private EventOverviewCtrl eventOverviewCtrl;
     private Scene eventOverview;
 
@@ -42,8 +45,10 @@ public class MainCtrl {
             Pair<QuoteOverviewCtrl, Parent> overview,
             Pair<AddQuoteCtrl, Parent> add,
             Pair<EventOverviewCtrl, Parent> eventOverview,
+            Pair<StartScreenCtrl, Parent> startScreen,
             Pair<OpenDebtsCtrl, Parent> openDebts
     ) {
+
         this.primaryStage = primaryStage;
         this.overviewCtrl = overview.getKey();
         this.overview = new Scene(overview.getValue());
@@ -54,11 +59,13 @@ public class MainCtrl {
         this.eventOverviewCtrl = eventOverview.getKey();
         this.eventOverview = new Scene(eventOverview.getValue());
 
+        this.startScreenCtrl = startScreen.getKey();
+        this.startScreen = new Scene(startScreen.getValue());
+
         this.openDebtsCtrl = openDebts.getKey();
         this.openDebts = new Scene(openDebts.getValue());
 
-//        showEventOverview();//TODO: change to starter screen when available
-        showOpenDebts();
+        showStartScreen();
         primaryStage.show();
     }
 
@@ -75,10 +82,9 @@ public class MainCtrl {
     }
     //TODO: include Event event as parameter that will come
     // from the starter screen when we have it
-    public void showEventOverview(){
+    public void showEventOverview(Event event){
         primaryStage.setTitle("Event: Showing Event Details");
-        Event event = new Event();// delete when above is done
-        eventOverviewCtrl.getData(event);//this event will be passed from the starter screen instead
+        eventOverviewCtrl.getData(event);
         primaryStage.setScene(eventOverview);
     }
 
@@ -86,5 +92,10 @@ public class MainCtrl {
         primaryStage.setTitle("Event: Showing Open Debts");
         // TODO: Load data into scene
         primaryStage.setScene(openDebts);
+    }
+
+    public void showStartScreen(){
+        primaryStage.setTitle("Start Screen: Overview");
+        primaryStage.setScene(startScreen);
     }
 }
