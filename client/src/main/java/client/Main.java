@@ -22,6 +22,7 @@ import java.net.URISyntaxException;
 
 import client.scenes.AddQuoteCtrl;
 import client.scenes.EventOverviewCtrl;
+import client.scenes.ExpenseOverviewCtrl;
 import client.scenes.MainCtrl;
 import client.scenes.QuoteOverviewCtrl;
 import com.google.inject.Injector;
@@ -44,8 +45,10 @@ public class Main extends Application {
         var add = FXML.load(AddQuoteCtrl.class, "client", "scenes", "AddQuote.fxml");
         var eventOverview = FXML.load(EventOverviewCtrl.class,
                 "client", "scenes", "EventOverview.fxml");
+        var expenseOverview = FXML.load(ExpenseOverviewCtrl.class,
+                "client", "scenes", "ExpenseOverview.fxml");
 
         var mainCtrl = INJECTOR.getInstance(MainCtrl.class);
-        mainCtrl.initialize(primaryStage, overview, add, eventOverview);
+        mainCtrl.initialize(primaryStage, overview, add, eventOverview, expenseOverview);
     }
 }

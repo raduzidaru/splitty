@@ -34,8 +34,12 @@ public class MainCtrl {
     private EventOverviewCtrl eventOverviewCtrl;
     private Scene eventOverview;
 
+    private ExpenseOverviewCtrl expenseOverviewCtrl;
+    private Scene expenseOverview;
+
     public void initialize(Stage primaryStage, Pair<QuoteOverviewCtrl, Parent> overview,
-            Pair<AddQuoteCtrl, Parent> add,Pair<EventOverviewCtrl, Parent> eventOverview) {
+            Pair<AddQuoteCtrl, Parent> add,Pair<EventOverviewCtrl, Parent> eventOverview,
+                           Pair<ExpenseOverviewCtrl, Parent> expenseOverview) {
         this.primaryStage = primaryStage;
         this.overviewCtrl = overview.getKey();
         this.overview = new Scene(overview.getValue());
@@ -45,6 +49,9 @@ public class MainCtrl {
 
         this.eventOverviewCtrl = eventOverview.getKey();
         this.eventOverview = new Scene(eventOverview.getValue());
+
+        this.expenseOverviewCtrl = expenseOverview.getKey();
+        this.expenseOverview = new Scene(expenseOverview.getValue());
 
         showEventOverview();//TODO: change to starter screen when available
         primaryStage.show();
@@ -68,5 +75,11 @@ public class MainCtrl {
         Event event = new Event();// delete when above is done
         eventOverviewCtrl.getData(event);//this event will be passed from the starter screen instead
         primaryStage.setScene(eventOverview);
+    }
+
+    public void showExpenseOverview(Event event){
+        primaryStage.setTitle("Expense: Adding/editing Expense");
+        expenseOverviewCtrl.setEventData(event);
+        primaryStage.setScene(expenseOverview);
     }
 }

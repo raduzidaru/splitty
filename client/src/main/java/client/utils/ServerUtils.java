@@ -78,4 +78,12 @@ public class ServerUtils {
 				.get(new GenericType<List<Expense>>() {});
 	}
 
+	public void addExpense(long eventId, Expense expense) {
+		ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER)
+				.path("api/v1/events/" + eventId + "/expenses")
+				.request()
+				.post(Entity.json(expense));
+	}
+
 }

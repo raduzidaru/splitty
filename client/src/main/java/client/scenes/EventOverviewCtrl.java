@@ -46,7 +46,11 @@ public class EventOverviewCtrl implements Initializable {
         //TODO: will open the invitation screen
     }
     public void addExpense(){
-        //TODO: will open the Add Expenses scene
+        try {
+            mainCtrl.showExpenseOverview(event);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
     public void addParticipant(){
         //TODO: will open the Add/Edit Participant scene
