@@ -22,13 +22,11 @@ public class EventJsonServiceTest {
 
     private EventService service;
 
-    private EventJsonController sut;
 
     @BeforeEach
     public void setup() {
         repo = new TestEventRepository();
         service = new EventService(repo, null);
-        sut = new EventJsonController(service);
 
         User user1 = new User("test user 1", "mail1");
         User user2 = new User("test user 2", "mail2");
