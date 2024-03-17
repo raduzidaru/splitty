@@ -41,7 +41,11 @@ public class TestEventRepository implements EventRepository {
 
     @Override
     public Boolean existsById(long id) {
-        // TODO Auto-generated method stub
+        for (Event event : events) {
+            if (event.getId() == id) {
+                return true;
+            }
+        }
         return null;
     }
 
@@ -53,7 +57,11 @@ public class TestEventRepository implements EventRepository {
 
     @Override
     public Optional<Event> findById(long id) {
-        // TODO Auto-generated method stub
+        for (Event event : events) {
+            if (event.getId() == id) {
+                return Optional.of(event);
+            }
+        }
         return Optional.empty();
     }
 
