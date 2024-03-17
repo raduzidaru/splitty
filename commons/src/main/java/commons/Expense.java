@@ -77,7 +77,7 @@ public class Expense {
         this.amount = amount;
     }
 
-    public Object getPayer() {
+    public User getPayer() {
         return payer;
     }
 
@@ -91,6 +91,14 @@ public class Expense {
 
     public void setOwingParticipants(Set<User> owingUsers) {
         this.owingUsers = owingUsers;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
     }
 
     /**

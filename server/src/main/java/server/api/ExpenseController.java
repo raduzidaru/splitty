@@ -45,29 +45,30 @@ public class ExpenseController {
 
     // expense by id
     @GetMapping("/{id}")
-    public ResponseEntity<Expense> getExpenseById(){
-        //TODO
-        return null;
+    public ResponseEntity<Expense> getExpenseById(@PathVariable("id") Long expenseId){
+        return expenseService.getExpense(expenseId);
     }
 
     // create expense
+    // (should this instead create a new empty expense?)
     @PostMapping("")
-    public ResponseEntity<Boolean> createExpense(){
-        //TODO
-        return null;
+    public ResponseEntity<Boolean> createExpense(@PathVariable("event_id") Long eventId,
+                                                 Expense expense){
+        return expenseService.createExpense(eventId, expense);
     }
 
     // edit expense
     @PutMapping("/{id}")
-    public ResponseEntity<Boolean> editExpense(){
-        //TODO
-        return null;
+    public ResponseEntity<Boolean> editExpense(@PathVariable("event_id") Long eventId,
+                                               @PathVariable("id") Long expenseId,
+                                               Expense newExpense){
+        return expenseService.editExpense(eventId, expenseId, newExpense);
     }
 
     // delete expense
     @DeleteMapping("/{id}")
-    public ResponseEntity<Boolean> deleteExpense(){
-        //TODO
-        return null;
+    public ResponseEntity<Boolean> deleteExpense(@PathVariable("event_id") Long eventId,
+                                                 @PathVariable("id") Long expenseId){
+        return expenseService.deleteExpense(eventId, expenseId);
     }
 }
