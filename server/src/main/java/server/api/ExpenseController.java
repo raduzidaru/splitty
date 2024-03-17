@@ -45,23 +45,23 @@ public class ExpenseController {
 
     // expense by id
     @GetMapping("/{id}")
-    public ResponseEntity<Expense> getExpenseById(){
-        //TODO
-        return null;
+    public ResponseEntity<Expense> getExpenseById(@PathVariable("id") Long expenseId){
+        return expenseService.getExpense(expenseId);
     }
 
     // create expense
     @PostMapping("")
-    public ResponseEntity<Boolean> createExpense(){
-        //TODO
-        return null;
+    public ResponseEntity<Boolean> createExpense(@PathVariable("event_id") Long eventId,
+                                                 Expense expense){
+        return expenseService.createExpense(eventId, expense);
     }
 
     // edit expense
     @PutMapping("/{id}")
-    public ResponseEntity<Boolean> editExpense(){
-        //TODO
-        return null;
+    public ResponseEntity<Boolean> editExpense(@PathVariable("event_id") Long eventId,
+                                               @PathVariable("id") Long expenseId,
+                                               Expense newExpense){
+        return expenseService.editExpense(eventId, expenseId, newExpense);
     }
 
     // delete expense
