@@ -16,6 +16,7 @@
 package client.utils;
 
 import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
+import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON_TYPE;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -76,6 +77,26 @@ public class ServerUtils {
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.get(new GenericType<List<Expense>>() {});
+	}
+
+	public Event getEventByInviteCode(String inviteCode){
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/v1/events/invite/" + inviteCode)
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.get(new GenericType<Event>(){});
+	}
+
+	public Event createEvent(String title){
+		Event event = new Event(title);
+		//I created a new event constructor for now, we can delete it later,
+		//but I don't know how to get the User instance associated to the actual user
+
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/v1/events")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.post(Entity.entity(event, APPLICATION_JSON_TYPE), Event.class);
 	}
 
 }
