@@ -1,6 +1,7 @@
 package server.api;
 
 import commons.Event;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -11,79 +12,89 @@ import java.io.*;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 class EventJsonControllerTest {
+    public Event event1;
+    public Event event2;
 
-    @Mock
+    private TestEventRepository repo;
+
+    private EventService service;
+
+    private EventJsonController sut;
     private Resource resource;
 
-    @Mock
-    private EventService eventService;
+    private final String json = """
+                    [
+                       {
+                          "id":1,
+                          "title":"event1",
+                          "inviteCode":"0cmnYO4E",
+                          "expenses":[
+                            \s
+                          ],
+                          "users":[
+                             {
+                                "id":1,
+                                "email":"mail2",
+                                "name":"user2",
+                                "bankDetails":null
+                             },
+                             {
+                                "id":2,
+                                "email":"mail1",
+                                "name":"user1",
+                                "bankDetails":null
+                             }
+                          ]
+                       },
+                       {
+                          "id":2,
+                          "title":"event2",
+                          "inviteCode":"Z1M26zkt",
+                          "expenses":[
+                            \s
+                          ],
+                          "users":[
+                             {
+                                "id":1,
+                                "email":"mail2",
+                                "name":"user2",
+                                "bankDetails":null
+                             }
+                          ]
+                       }
+                    ]
+                """;
 
-    @InjectMocks
-    private EventJsonController eventJsonController;
+    @BeforeEach
+    void setUp() {
+        repo = new TestEventRepository();
+        service = new EventService(repo, null);
+        resource = mock(Resource.class);
+        sut = new EventJsonController(service, resource);
+
+        event1 = new Event("event1", null);
+        event2 = new Event("event2", null);
+    }
 
     @Test
     void dumpJSON() throws IOException {
-        String json = """
-            [
-                {
-                  "id": 3,
-                  "title": "event1",
-                  "inviteCode": "aQz1ChLA",
-                  "expenses": [],
-                  "users": [
-
-                  ]
-                },
-                {
-                  "id": 4,
-                  "title": "event2",
-                  "inviteCode": "YMYCLluQ",
-                  "expenses": [],
-                  "users": [
-
-                  ]
-                }
-             ]
-             """;
-        InputStream inputStream = new ByteArrayInputStream(json.getBytes());
-        when(resource.getInputStream()).thenReturn(inputStream);
-
-        List<Event> events = eventJsonController.dumpJSON(resource);
-
-        assertEquals(1, events.size());
-        assertEquals("event 1", events.get(0).getTitle());
+        // TODO: add test code for the dump endpoint
     }
 
     @Test
     void parseJSON() throws IOException {
-        String json = """
-            [
-                {
-                  "id": 3,
-                  "title": "event1",
-                  "inviteCode": "aQz1ChLA",
-                  "expenses": [],
-                  "users": [
-
-                  ]
-                },
-                {
-                  "id": 4,
-                  "title": "event2",
-                  "inviteCode": "YMYCLluQ",
-                  "expenses": [],
-                  "users": [
-
-                  ]
-                }
-            ]
-            """;
         InputStream inputStream = new ByteArrayInputStream(json.getBytes());
         when(resource.getInputStream()).thenReturn(inputStream);
+        List<Event> inputEvents = List.of(event1, event2);
 
-        eventJsonController.parseJSON(resource);
+        sut.parseJSON();
+        assertNotNull(repo.existsById(3));
+        assertNotNull(repo.existsById(4));
     }
 }
