@@ -53,7 +53,7 @@ public class ExpenseOverviewCtrl implements Initializable{
         try {
             String expenseTitle = titleTextBox.getText();
             if (expenseTitle.isEmpty()) {
-                showAlert("A Title is required!");
+                newExpenseAlert("A Title is required!");
                 return;
             }
 
@@ -61,17 +61,21 @@ public class ExpenseOverviewCtrl implements Initializable{
             try {
                 expenseAmount = Double.parseDouble(amountTextBox.getText());
                 if (amountTextBox.getText().isEmpty()) {
-                    showAlert("An amount is requiredQ");
+                    newExpenseAlert("An amount is required!");
+                    return;
+                }
+                if (expenseAmount < 0 ) {
+                    newExpenseAlert("You cannot have a negative amount!");
                     return;
                 }
             } catch (NumberFormatException e){
-                showAlert("You have not filled in a valid amount!");
+                newExpenseAlert("You have not filled in a valid amount!");
                 return;
             }
 
             User payer = whoPaidComboBox.getValue();
             if (payer == null) {
-                showAlert("Please select a payer");
+                newExpenseAlert("Please select a payer!");
             }
 
             Expense newExpense = new Expense(expenseTitle, expenseAmount, payer);
@@ -115,9 +119,9 @@ public class ExpenseOverviewCtrl implements Initializable{
         isSplitEqualChecked = splitEqualBox.isSelected();
     }
 
-    private void showAlert(String message) {
+    private void newExpenseAlert(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Error");
+        alert.setTitle("Error creating expense");
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();

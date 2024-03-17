@@ -78,7 +78,7 @@ public class MainCtrl {
     }
 
     public void showExpenseOverview(Event event){
-        primaryStage.setTitle("Expense: Adding/editing Expense");
+        primaryStage.setTitle("Expense: Adding Expense");
         expenseOverviewCtrl.setEventData(event);
         primaryStage.setScene(expenseOverview);
     }

@@ -84,9 +84,9 @@ public class ServerUtils {
 
 	public void addExpense(long eventId, Expense expense) {
 		String queryParams = "?title=" + URLEncoder.encode(expense.getTitle(), StandardCharsets.UTF_8) +
-				"&amount=" + URLEncoder.encode(String.valueOf(expense.getAmount()), StandardCharsets.UTF_8) +
-				"&payer=" + URLEncoder.encode(String.valueOf(expense.getPayer().getId()), StandardCharsets.UTF_8) +
-				"&event=" + URLEncoder.encode(String.valueOf(eventId), StandardCharsets.UTF_8);
+				"&amount=" + expense.getAmount() +
+				"&payer=" + expense.getPayer().getId() +
+				"&event=" + eventId;
 		if (expense.getOwingParticipants() != null && !expense.getOwingParticipants().isEmpty()) {
 			String participants = expense.getOwingParticipants().stream()
 					.map(User::getId)
