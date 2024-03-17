@@ -50,6 +50,7 @@ public class ExpenseController {
     }
 
     // create expense
+    // (should this instead create a new empty expense?)
     @PostMapping("")
     public ResponseEntity<Boolean> createExpense(@PathVariable("event_id") Long eventId,
                                                  Expense expense){
@@ -66,8 +67,8 @@ public class ExpenseController {
 
     // delete expense
     @DeleteMapping("/{id}")
-    public ResponseEntity<Boolean> deleteExpense(){
-        //TODO
-        return null;
+    public ResponseEntity<Boolean> deleteExpense(@PathVariable("event_id") Long eventId,
+                                                 @PathVariable("id") Long expenseId){
+        return expenseService.deleteExpense(eventId, expenseId);
     }
 }

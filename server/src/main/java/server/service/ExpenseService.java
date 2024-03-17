@@ -112,4 +112,24 @@ public class ExpenseService {
         oldExpense.setOwingParticipants(newExpense.getOwingParticipants());
         return ResponseEntity.ok(oldExpense.equals(newExpense));
     }
+
+    public ResponseEntity<Boolean> deleteExpense(Long eventId, Long expenseId){
+        if (!eventRepo.existsById(eventId)){
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "No event exists with id " + eventId
+            );
+        }
+
+        if (!expenseRepo.existsById(expenseId)){
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Cannot delete expense that doesn't exist. No " +
+                            "expense with id " + expenseId + " found"
+            );
+        }
+
+        expenseRepo.deleteById(expenseId);
+        return ResponseEntity.ok(expenseRepo.findById(expenseId).isEmpty());
+    }
 }
