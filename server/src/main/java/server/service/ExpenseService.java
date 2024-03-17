@@ -54,6 +54,7 @@ public class ExpenseService {
         );
     }
 
+    // should this method return the newly created expense?
     public ResponseEntity<Boolean> createExpense(Long eventId, Expense expense){
         if (eventRepo.existsById(eventId)){
             Expense e = expenseRepo.save(expense);
@@ -66,6 +67,7 @@ public class ExpenseService {
         }
     }
 
+    // should this method return the new Expense?
     @Transactional
     public ResponseEntity<Boolean> editExpense(Long eventId, Long expenseId,
                                                Expense newExpense){
@@ -83,6 +85,7 @@ public class ExpenseService {
             );
         }
 
+        // title should not be null, other fields can be I think
         if (newExpense.getTitle() == null){
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
@@ -91,6 +94,7 @@ public class ExpenseService {
         }
 
         Optional<Expense> oe = expenseRepo.findById(expenseId);
+        // sanity check
         if (oe.isEmpty()){
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
@@ -98,6 +102,9 @@ public class ExpenseService {
             );
         }
 
+        // in the context of a transaction, to update the attributes of a specific entity
+        // we only need to find it and then change the fields;
+        // after the transaction, the changes are automatically flushed to the db
         Expense oldExpense = oe.get();
         oldExpense.setAmount(newExpense.getAmount());
         oldExpense.setPayer(newExpense.getPayer());
