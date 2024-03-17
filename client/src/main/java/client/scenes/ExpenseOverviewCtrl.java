@@ -91,7 +91,7 @@ public class ExpenseOverviewCtrl implements Initializable{
             event.addExpense(newExpense);
             server.addExpense(eventId, newExpense);
 
-            mainCtrl.showEventOverview();
+            mainCtrl.showEventOverview(event);
         } catch (Exception e){
             e.printStackTrace();
         }
@@ -116,7 +116,7 @@ public class ExpenseOverviewCtrl implements Initializable{
     }
 
     public void abortButtonClicked() {
-        mainCtrl.showEventOverview();
+        mainCtrl.showEventOverview(event);
     }
 
     public void splitEqualChecked() {
