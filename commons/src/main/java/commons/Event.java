@@ -100,6 +100,10 @@ public class Event {
         return id;
     }
 
+    public void setId(long id) {
+        this.id = id;
+    }
+
     /**
      * Attempt to join a certain event using an invite-code
      * @param user the participant trying to connect
