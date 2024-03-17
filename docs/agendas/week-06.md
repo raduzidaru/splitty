@@ -32,6 +32,7 @@ Attendees:      6
 - How far away are we from a properly functional application? (5-10 min)
 - With this in mind, which additional features should think about we implement? (5-10 min)
 - Talk about accesibility and other non-functional aspects. (5-10 min)
+- Design choices (0-10 min)
 - Assign tasks for next week. (5-15 min)
 
 # Feedback and Question round (~3 min)
