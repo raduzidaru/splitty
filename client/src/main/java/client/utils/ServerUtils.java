@@ -83,7 +83,8 @@ public class ServerUtils {
 	}
 
 	public void addExpense(long eventId, Expense expense) {
-		String queryParams = "?title=" + URLEncoder.encode(expense.getTitle(), StandardCharsets.UTF_8) +
+		String queryParams =
+				"?title=" + URLEncoder.encode(expense.getTitle(), StandardCharsets.UTF_8) +
 				"&amount=" + expense.getAmount() +
 				"&payer=" + expense.getPayer().getId() +
 				"&event=" + eventId;
@@ -92,7 +93,8 @@ public class ServerUtils {
 					.map(User::getId)
 					.map(String::valueOf)
 					.collect(Collectors.joining(","));
-			queryParams += "&owingParticipants=" + URLEncoder.encode(participants, StandardCharsets.UTF_8);
+			queryParams += "&owingParticipants=" +
+					URLEncoder.encode(participants, StandardCharsets.UTF_8);
 		}
 
 		String url = SERVER + "api/v1/events/" + eventId + "/expenses" + queryParams;
