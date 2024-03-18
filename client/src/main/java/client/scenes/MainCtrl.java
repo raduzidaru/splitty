@@ -81,6 +81,7 @@ public class MainCtrl {
 
     public void showStartScreen(){
         primaryStage.setTitle("Start Screen: Overview");
+        startScreenCtrl.displayInViewList();
         primaryStage.setScene(startScreen);
     }
 
