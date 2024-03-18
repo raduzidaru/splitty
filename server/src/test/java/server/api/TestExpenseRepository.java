@@ -25,7 +25,7 @@ public class TestExpenseRepository implements ExpenseRepository {
     public List<Expense> findAllByEventId(Long eventId){
         call("findAllByEventId");
         List<Expense> ret = new ArrayList<>();
-        for(Expense e: expenses){
+        for (Expense e: expenses){
             if (e.getEvent().getId() == eventId) {
                 ret.add(e);
             }
@@ -36,7 +36,7 @@ public class TestExpenseRepository implements ExpenseRepository {
 
     @Override
     public List<Expense> findAll() {
-        calledMethods.add("findAll");
+        call("findAll");
         return expenses;
     }
 
@@ -112,6 +112,7 @@ public class TestExpenseRepository implements ExpenseRepository {
     }
 
     private Optional<Expense> find(Long id) {
+        call("find");
         return expenses.stream().filter(e -> e.getId() == id).findFirst();
     }
 
@@ -143,6 +144,7 @@ public class TestExpenseRepository implements ExpenseRepository {
 
     @Override
     public Optional<Expense> findById(Long id) {
+        call("findById");
         return find(id);
     }
 
@@ -154,6 +156,7 @@ public class TestExpenseRepository implements ExpenseRepository {
 
     @Override
     public long count() {
+        call("count");
         return expenses.size();
     }
 
