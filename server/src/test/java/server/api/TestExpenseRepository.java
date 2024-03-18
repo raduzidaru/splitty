@@ -137,7 +137,7 @@ public class TestExpenseRepository implements ExpenseRepository {
     @Override
     public <S extends Expense> S save(S entity) {
         call("save");
-        entity.setId(expenses.size());
+        entity.setId(expenses.size() + 1);
         expenses.add(entity);
         return entity;
     }

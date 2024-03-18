@@ -160,7 +160,7 @@ public class TestEventRepository implements EventRepository {
     @Override
     public <S extends Event> S save(S entity) {
         call("save");
-        entity.setId(events.size()); // setting id is important for testing purposes
+        entity.setId(events.size() + 1); // setting id is important for testing purposes
         events.add(entity);
         return entity;
     }
@@ -187,8 +187,8 @@ public class TestEventRepository implements EventRepository {
 
     @Override
     public boolean existsById(Long aLong) {
-        // TODO Auto-generated method stub
-        return false;
+        call("existsById");
+        return findById(aLong).isPresent();
     }
 
     @Override
