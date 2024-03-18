@@ -59,8 +59,10 @@ public class EventOverviewCtrl implements Initializable {
     public void getData(Event event){
         this.event = server.getEventById(event.getId());
         title.setText(this.event.getTitle());
+        participants.getItems().clear();
         participants.getItems().addAll(this.event.getUsers());
-        this.expenseList = server.getExpenses(1L);
+        this.expenseList = server.getExpenses(event.getId());
+        expenses.getItems().clear();
         expenses.getItems().addAll(this.expenseList);
     }
 }
