@@ -49,6 +49,13 @@ public class Event {
 
     }
 
+    public Event(String title){
+        this.title = title;
+        expenses = new HashSet<>();
+        users = new HashSet<>();
+        this.generateNewInviteCode(8);
+    }
+
     /**
      * Generates a length-digit random code each time
      * @return the length-digit code

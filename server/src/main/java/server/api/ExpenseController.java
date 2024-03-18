@@ -45,14 +45,15 @@ public class ExpenseController {
 
     // expense by id
     @GetMapping("/{id}")
-    public ResponseEntity<Expense> getExpenseById(@PathVariable("id") Long expenseId){
-        return expenseService.getExpense(expenseId);
+    public ResponseEntity<Expense> getExpenseById(@PathVariable("event_id") Long eventId,
+                                                  @PathVariable("id") Long expenseId){
+        return expenseService.getExpense(eventId, expenseId);
     }
 
     // create expense
     // (should this instead create a new empty expense?)
     @PostMapping("")
-    public ResponseEntity<Boolean> createExpense(@PathVariable("event_id") Long eventId,
+    public Expense createExpense(@PathVariable("event_id") Long eventId,
                                                  Expense expense){
         return expenseService.createExpense(eventId, expense);
     }

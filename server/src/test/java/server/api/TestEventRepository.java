@@ -16,6 +16,7 @@
 package server.api;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
@@ -159,7 +160,7 @@ public class TestEventRepository implements EventRepository {
     @Override
     public <S extends Event> S save(S entity) {
         call("save");
-        entity.setId(events.size());
+        entity.setId(events.size()); // setting id is important for testing purposes
         events.add(entity);
         return entity;
     }
@@ -177,7 +178,10 @@ public class TestEventRepository implements EventRepository {
 
     @Override
     public Optional<Event> findById(Long aLong) {
-        // TODO Auto-generated method stub
+        call("findById");
+        for (Event e: events){
+            if (e.getId() == aLong) return Optional.of(e);
+        }
         return Optional.empty();
     }
 
@@ -207,7 +211,14 @@ public class TestEventRepository implements EventRepository {
 
     @Override
     public void deleteById(Long aLong) {
-        // TODO Auto-generated method stub
+        call("deleteById");
+        Iterator<Event> iterator = events.iterator();
+        while (iterator.hasNext()) {
+            Event event = iterator.next();
+            if (event.getId() == aLong) {
+                iterator.remove();
+            }
+        }
     }
 
     @Override

@@ -40,21 +40,28 @@ public class EventOverviewCtrl implements Initializable {
     }
 
     public void back(){
-        //TODO: will go back to all events
+        try {
+            mainCtrl.showStartScreen();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
     public void sendInvites(){
         //TODO: will open the invitation screen
     }
     public void addExpense(){
-        //TODO: will open the Add Expenses scene
+        try {
+            mainCtrl.showExpenseOverview(event);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
     public void addParticipant(){
         //TODO: will open the Add/Edit Participant scene
     }
 
     public void getData(Event event){
-        this.event = server.getEventById(1L);//TODO: change to event.getId()
-                                            // when we have starter screen
+        this.event = server.getEventById(event.getId());
         title.setText(this.event.getTitle());
         participants.getItems().addAll(this.event.getUsers());
         this.expenseList = server.getExpenses(1L);
