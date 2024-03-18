@@ -35,17 +35,30 @@ public class ExpenseService {
             // TODO
             //  this is the case when tag is not empty
             //  but tags are not implemented yet
+            System.out.println("TAGS NOT IMPLEMENTED");
             return ResponseEntity.badRequest().build();
         }
     }
 
-    public ResponseEntity<Expense> getExpense(Long expenseId){
-        if (expenseRepo.existsById(expenseId)){
-            Optional<Expense> e = expenseRepo.findById(expenseId);
-            // we know it is present, but we may as well do a sanity check
-            if (e.isPresent()) {
-                return ResponseEntity.ok(e.get());
-            }
+    public ResponseEntity<Expense> getExpense(Long eventId, Long expenseId){
+        if (!eventRepo.existsById(eventId)){
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "No event exists with id " + eventId
+            );
+        }
+
+        if (!expenseRepo.existsById(expenseId)){
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "No expense exists with id " + expenseId
+            );
+        }
+
+        Optional<Expense> e = expenseRepo.findById(expenseId);
+        // we know it is present, but we may as well do a sanity check
+        if (e.isPresent()) {
+            return ResponseEntity.ok(e.get());
         }
 
         throw new ResponseStatusException(
