@@ -34,6 +34,7 @@ Attendees:      6
 - Talk about accesibility and other non-functional aspects. (5-10 min)
 - Design choices (0-10 min)
 - Assign tasks for next week. (5-15 min)
+- Small checkstyle adjustment (2 min)
 
 # Feedback and Question round (~3 min)
 - What went well and/or wrong this meeting and how could we improve the next one? (2 min)

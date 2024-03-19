@@ -22,6 +22,7 @@ import java.net.URISyntaxException;
 
 import client.scenes.AddQuoteCtrl;
 import client.scenes.EventOverviewCtrl;
+import client.scenes.ExpenseOverviewCtrl;
 import client.scenes.MainCtrl;
 import client.scenes.OpenDebtsCtrl;
 import client.scenes.QuoteOverviewCtrl;
@@ -48,8 +49,11 @@ public class Main extends Application {
                 "client", "scenes", "EventOverview.fxml");
         var startScreen = FXML.load(StartScreenCtrl.class, "client", "scenes", "StartScreen.fxml");
         var openDebts = FXML.load(OpenDebtsCtrl.class, "client", "scenes", "OpenDebts.fxml");
+        var expenseOverview = FXML.load(ExpenseOverviewCtrl.class,
+                "client", "scenes", "ExpenseOverview.fxml");
 
         var mainCtrl = INJECTOR.getInstance(MainCtrl.class);
-        mainCtrl.initialize(primaryStage, overview, add, eventOverview, startScreen, openDebts);
+        mainCtrl.initialize(primaryStage, overview, add, eventOverview, startScreen,
+                openDebts, expenseOverview);
     }
 }

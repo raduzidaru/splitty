@@ -108,7 +108,7 @@ public class Expense {
      */
     public double equalSplit() {
         int participantsSize = owingUsers.size();
-        return (amount / participantsSize);
+        return (amount / (participantsSize + 1));
     }
 
     @Override
