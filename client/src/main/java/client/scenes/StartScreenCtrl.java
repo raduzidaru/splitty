@@ -48,6 +48,7 @@ public class StartScreenCtrl implements Initializable {
             String inputTitle = createTextBox.getText();
             Event event = server.createEvent(inputTitle);
             recentlyViewed.addFirst(event);
+            displayInViewList();
             mainCtrl.showEventOverview(event);
         } catch (Exception e){
             e.printStackTrace();
@@ -63,6 +64,7 @@ public class StartScreenCtrl implements Initializable {
                 recentlyViewed.remove(event);
             }
             recentlyViewed.addFirst(event);
+            displayInViewList();
             mainCtrl.showEventOverview(event);
         } catch (Exception e){ //This needs to be changed to handle the 404 error
             e.printStackTrace();
@@ -71,8 +73,7 @@ public class StartScreenCtrl implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        List<String> titles = recentlyViewed.stream().map(event -> event.getTitle()).toList();
-        eventList.getItems().addAll(titles);
+        displayInViewList();
         eventList.getSelectionModel().
                 selectedItemProperty().addListener(new ChangeListener<String>()
                 {
@@ -86,12 +87,19 @@ public class StartScreenCtrl implements Initializable {
                                 targetEvent = event;
                             }
                         }
-                        recentlyViewed.remove(targetEvent);
-                        recentlyViewed.addFirst(targetEvent);
-                        mainCtrl.showEventOverview(targetEvent);
+                        if (targetEvent != null) {
+                            recentlyViewed.remove(targetEvent);
+                            recentlyViewed.addFirst(targetEvent);
+                            mainCtrl.showEventOverview(targetEvent);
+                        }
                     }
                 });
     }
 
+    public void displayInViewList() {
+        List<String> titles = recentlyViewed.stream().map(event -> event.getTitle()).toList();
+        eventList.getItems().clear();
+        eventList.getItems().addAll(titles);
+    }
 
 }
