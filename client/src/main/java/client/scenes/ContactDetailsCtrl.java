@@ -1,6 +1,7 @@
 package client.scenes;
 
 import client.utils.ServerUtils;
+import commons.Event;
 import jakarta.inject.Inject;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -10,6 +11,8 @@ import javafx.scene.control.TextField;
 public class ContactDetailsCtrl {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
+
+    private Event event;
 
     @FXML
     private TextField bicTextBox;
@@ -36,17 +39,20 @@ public class ContactDetailsCtrl {
     }
 
     @FXML
-    void abortView(ActionEvent event) {
+    void abortView() {
         try {
-            // TODO: Go back to event
-            mainCtrl.showStartScreen();
+            mainCtrl.showEventOverview(event);
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
     @FXML
-    void saveParticipant(ActionEvent event) {
+    void saveParticipant() {
         // TODO: Save participant
+    }
+
+    public void setEventData(Event event) {
+        this.event = event;
     }
 }

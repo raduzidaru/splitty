@@ -81,8 +81,9 @@ public class MainCtrl {
         overviewCtrl.refresh();
     }
 
-    public void showContactDetails(){
+    public void showContactDetails(Event event) {
         primaryStage.setTitle("Contact: Details");
+        contactDetailsCtrl.setEventData(event);
         primaryStage.setScene(contactDetails);
     }
 
