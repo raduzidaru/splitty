@@ -34,18 +34,25 @@ public class MainCtrl {
     private StartScreenCtrl startScreenCtrl;
     private Scene startScreen;
 
-
     private EventOverviewCtrl eventOverviewCtrl;
     private Scene eventOverview;
+
+    private OpenDebtsCtrl openDebtsCtrl;
+    private Scene openDebts;
 
     private ExpenseOverviewCtrl expenseOverviewCtrl;
     private Scene expenseOverview;
 
-    public void initialize(Stage primaryStage, Pair<QuoteOverviewCtrl, Parent> overview,
-                           Pair<AddQuoteCtrl, Parent> add,
-                           Pair<EventOverviewCtrl, Parent> eventOverview,
-                           Pair<StartScreenCtrl, Parent> startScreen,
-                           Pair<ExpenseOverviewCtrl, Parent> expenseOverview) {
+    public void initialize(
+            Stage primaryStage,
+            Pair<QuoteOverviewCtrl, Parent> overview,
+            Pair<AddQuoteCtrl, Parent> add,
+            Pair<EventOverviewCtrl, Parent> eventOverview,
+            Pair<StartScreenCtrl, Parent> startScreen,
+            Pair<OpenDebtsCtrl, Parent> openDebts,
+            Pair<ExpenseOverviewCtrl, Parent> expenseOverview
+    ) {
+
         this.primaryStage = primaryStage;
         this.overviewCtrl = overview.getKey();
         this.overview = new Scene(overview.getValue());
@@ -62,6 +69,8 @@ public class MainCtrl {
         this.startScreenCtrl = startScreen.getKey();
         this.startScreen = new Scene(startScreen.getValue());
 
+        this.openDebtsCtrl = openDebts.getKey();
+        this.openDebts = new Scene(openDebts.getValue());
 
         showStartScreen();
         primaryStage.show();
@@ -86,6 +95,12 @@ public class MainCtrl {
         primaryStage.setScene(eventOverview);
     }
 
+    public void showOpenDebts() {
+        primaryStage.setTitle("Event: Showing Open Debts");
+        // TODO: Load data into scene
+        primaryStage.setScene(openDebts);
+    }
+
     public void showExpenseOverview(Event event){
         primaryStage.setTitle("Expense: Adding Expense");
         expenseOverviewCtrl.setEventData(event);
@@ -94,7 +109,7 @@ public class MainCtrl {
 
     public void showStartScreen(){
         primaryStage.setTitle("Start Screen: Overview");
+        startScreenCtrl.displayInViewList();
         primaryStage.setScene(startScreen);
     }
-
 }
