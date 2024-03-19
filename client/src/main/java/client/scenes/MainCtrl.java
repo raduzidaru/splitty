@@ -41,11 +41,16 @@ public class MainCtrl {
     private ExpenseOverviewCtrl expenseOverviewCtrl;
     private Scene expenseOverview;
 
+    private ContactDetailsCtrl contactDetailsCtrl;
+
+    private Scene contactDetails;
+
     public void initialize(Stage primaryStage, Pair<QuoteOverviewCtrl, Parent> overview,
                            Pair<AddQuoteCtrl, Parent> add,
                            Pair<EventOverviewCtrl, Parent> eventOverview,
                            Pair<StartScreenCtrl, Parent> startScreen,
-                           Pair<ExpenseOverviewCtrl, Parent> expenseOverview) {
+                           Pair<ExpenseOverviewCtrl, Parent> expenseOverview,
+                           Pair<ContactDetailsCtrl, Parent> contactDetails) {
         this.primaryStage = primaryStage;
         this.overviewCtrl = overview.getKey();
         this.overview = new Scene(overview.getValue());
@@ -62,6 +67,9 @@ public class MainCtrl {
         this.startScreenCtrl = startScreen.getKey();
         this.startScreen = new Scene(startScreen.getValue());
 
+        this.contactDetailsCtrl = contactDetails.getKey();
+        this.contactDetails = new Scene(contactDetails.getValue());
+
 
         showStartScreen();
         primaryStage.show();
@@ -71,6 +79,11 @@ public class MainCtrl {
         primaryStage.setTitle("Quotes: Overview");
         primaryStage.setScene(overview);
         overviewCtrl.refresh();
+    }
+
+    public void showContactDetails(){
+        primaryStage.setTitle("Contact: Details");
+        primaryStage.setScene(contactDetails);
     }
 
     public void showAdd() {
