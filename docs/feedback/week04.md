@@ -2,6 +2,7 @@
 
 #### Meeting Organization
 Mark: Pass/Fail
+
 Feedback: Pass
 
 #### Agenda
@@ -21,6 +22,7 @@ Do they contain concrete agreements and assigned people to tasks? No
 Are the agreements actionable and realistic? No
 
 Mark: Sufficient
+
 Feedback: Please add action points to your minutes. Ideally, it needs to tell what each person should do
 
 #### Chair performance
@@ -39,6 +41,7 @@ Was the overall athmosphere constructive? Yes
 Was everyone listened to and ideas/comments/questions taken into account? YEs
 
 Mark: Excellent
+
 Feedback: Excellent
 
 #### Potentially Shippable Product
@@ -49,6 +52,7 @@ Was there progress compared to last week? Yes
 Is the team on a good track to create a working application until project end? Yes
 
 Mark: Sufficient
+
 Feedback: I was able to see some progres with what you showed me, but ideally I would want to see an integrated demo with a lot of functionality on both frontend and backend.
 
 #### Work Contribution/Distribution in the Team
@@ -58,4 +62,5 @@ Did all students reach their goals? More or less
 Does it feel like all students contribute equally to the team? yes
 
 Mark: Excellent
+
 Feedback: Good job!
