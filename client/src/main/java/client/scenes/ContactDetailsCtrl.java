@@ -34,10 +34,11 @@ public class ContactDetailsCtrl {
         this.server = server;
         this.mainCtrl = mainCtrl;
     }
-    
+
     @FXML
     void abortView(ActionEvent event) {
         try {
+            // TODO: Go back to event
             mainCtrl.showStartScreen();
         } catch (Exception e) {
             e.printStackTrace();
@@ -46,6 +47,6 @@ public class ContactDetailsCtrl {
 
     @FXML
     void saveParticipant(ActionEvent event) {
-
+        // TODO: Save participant
     }
 }
