@@ -1,11 +1,15 @@
 package client.scenes;
 
+import client.utils.ServerUtils;
+import jakarta.inject.Inject;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 
 public class ContactDetailsCtrl {
+    private final ServerUtils server;
+    private final MainCtrl mainCtrl;
 
     @FXML
     private TextField bicTextBox;
@@ -25,9 +29,19 @@ public class ContactDetailsCtrl {
     @FXML
     private TextField nameTextBox;
 
+    @Inject
+    public ContactDetailsCtrl(ServerUtils server, MainCtrl mainCtrl) {
+        this.server = server;
+        this.mainCtrl = mainCtrl;
+    }
+    
     @FXML
     void abortView(ActionEvent event) {
-
+        try {
+            mainCtrl.showStartScreen();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
