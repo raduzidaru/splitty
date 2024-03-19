@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="470.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.StartScreenCtrl">
+    <children>
+        <Label layoutX="96.0" layoutY="81.0" text="Create New Participant">
+            <font>
+                <Font size="18.0" />
+            </font>
+        </Label>
+        <Button fx:id="createButton" layoutX="312.0" layoutY="270.0" mnemonicParsing="false" onAction="#createEvent" prefHeight="26.0" prefWidth="72.0" text="Create" />
+        <Button fx:id="joinButton" layoutX="216.0" layoutY="270.0" mnemonicParsing="false" onAction="#joinEvent" prefHeight="26.0" prefWidth="72.0" text="Abort" />
+      <VBox layoutX="96.0" layoutY="118.0" prefHeight="138.0" prefWidth="287.0" spacing="10.0">
+         <children>
+            <HBox prefHeight="26.0" prefWidth="251.0">
+               <children>
+                    <Label prefHeight="23.0" prefWidth="72.0" text="Name" HBox.hgrow="ALWAYS">
+                        <font>
+                            <Font size="16.0" />
+                        </font>
+                    </Label>
+                  <Region prefHeight="26.0" prefWidth="20.0" HBox.hgrow="ALWAYS" />
+                    <TextField fx:id="createTextBox" onAction="#createEvent" prefHeight="26.0" prefWidth="180.0" promptText="John Doe" />
+               </children>
+            </HBox>
+            <HBox prefHeight="26.0" prefWidth="251.0">
+               <children>
+                  <Label prefHeight="23.0" prefWidth="72.0" text="Email" HBox.hgrow="ALWAYS">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+                  <Region prefHeight="26.0" prefWidth="20.0" HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="createTextBox1" onAction="#createEvent" prefHeight="26.0" prefWidth="180.0" promptText="john.doe@gmail.com" />
+               </children>
+            </HBox>
+            <HBox prefHeight="26.0" prefWidth="251.0">
+               <children>
+                  <Label prefHeight="23.0" prefWidth="72.0" text="IBAN" HBox.hgrow="ALWAYS">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+                  <Region prefHeight="26.0" prefWidth="20.0" HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="createTextBox2" onAction="#createEvent" prefHeight="26.0" prefWidth="180.0" promptText="NL12 3456 7890 1234 56" />
+               </children>
+            </HBox>
+            <HBox prefHeight="26.0" prefWidth="251.0">
+               <children>
+                  <Label prefHeight="23.0" prefWidth="72.0" text="BIC" HBox.hgrow="ALWAYS">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+                  <Region prefHeight="26.0" prefWidth="20.0" HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="createTextBox3" onAction="#createEvent" prefHeight="26.0" prefWidth="180.0" promptText="ABCFDEF" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+    </children>
+</AnchorPane>
