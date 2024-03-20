@@ -4,13 +4,12 @@ import commons.Event;
 import commons.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
 import org.springframework.core.io.Resource;
 import server.service.EventService;
 
 import java.io.*;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -83,8 +82,8 @@ class EventJsonControllerTest {
         User user1 = new User("user1", "mail1");
         User user2 = new User("user2", "mail2");
 
-        event1 = new Event("event1", user2);
-        event1.addParticipant(user1);
+        event1 = new Event("event1", user1);
+        event1.addParticipant(user2);
         event2 = new Event("event2", user2);
     }
 
@@ -97,11 +96,17 @@ class EventJsonControllerTest {
     void parseWithMockTest() throws IOException {
         InputStream inputStream = new ByteArrayInputStream(json.getBytes());
         when(resource.getInputStream()).thenReturn(inputStream);
-        List<Event> inputEvents = List.of(event1, event2);
 
         sut.parseJSON();
-        assertNotNull(repo.existsById(3));
-        assertNotNull(repo.existsById(4));
+        Optional<Event> resultEvent1 = repo.findById(1);
+        Optional<Event> resultEvent2 = repo.findById(2);
+        assertTrue(resultEvent1.isPresent());
+        assertTrue(resultEvent2.isPresent());
+        assertEquals(event1.getTitle(), resultEvent1.get().getTitle());
+        assertEquals(event2.getTitle(), resultEvent2.get().getTitle());
+        assertTrue(resultEvent1.get().getUsers().stream().anyMatch(u -> u.getName().equals("user1")));
+        assertTrue(resultEvent1.get().getUsers().stream().anyMatch(u -> u.getName().equals("user2")));
+        assertTrue(resultEvent2.get().getUsers().stream().anyMatch(u -> u.getName().equals("user2")));
     }
 
     @Test
