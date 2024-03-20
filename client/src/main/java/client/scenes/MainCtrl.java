@@ -48,7 +48,6 @@ public class MainCtrl {
 
     private Scene contactDetails;
 
-    @SuppressWarnings("checkstyle:ParameterNumber")
     public void initialize(
             Stage primaryStage,
             Pair<QuoteOverviewCtrl, Parent> overview,
