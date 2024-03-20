@@ -38,12 +38,17 @@ public class MainCtrl {
     private ExpenseOverviewCtrl expenseOverviewCtrl;
     private Scene expenseOverview;
 
+    private ContactDetailsCtrl contactDetailsCtrl;
+
+    private Scene contactDetails;
+
     public void initialize(
             Stage primaryStage,
             Pair<EventOverviewCtrl, Parent> eventOverview,
             Pair<StartScreenCtrl, Parent> startScreen,
             Pair<OpenDebtsCtrl, Parent> openDebts,
-            Pair<ExpenseOverviewCtrl, Parent> expenseOverview
+            Pair<ExpenseOverviewCtrl, Parent> expenseOverview,
+            Pair<ContactDetailsCtrl, Parent> contactDetails
     ) {
 
         this.primaryStage = primaryStage;
@@ -57,11 +62,20 @@ public class MainCtrl {
         this.startScreenCtrl = startScreen.getKey();
         this.startScreen = new Scene(startScreen.getValue());
 
+        this.contactDetailsCtrl = contactDetails.getKey();
+        this.contactDetails = new Scene(contactDetails.getValue());
+
         this.openDebtsCtrl = openDebts.getKey();
         this.openDebts = new Scene(openDebts.getValue());
 
         showStartScreen();
         primaryStage.show();
+    }
+
+    public void showContactDetails(Event event) {
+        primaryStage.setTitle("Contact: Details");
+        contactDetailsCtrl.setEventData(event);
+        primaryStage.setScene(contactDetails);
     }
 
     //TODO: include Event event as parameter that will come

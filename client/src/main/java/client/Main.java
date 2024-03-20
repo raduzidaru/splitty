@@ -24,6 +24,7 @@ import client.scenes.EventOverviewCtrl;
 import client.scenes.ExpenseOverviewCtrl;
 import client.scenes.MainCtrl;
 import client.scenes.OpenDebtsCtrl;
+import client.scenes.ContactDetailsCtrl;
 import client.scenes.StartScreenCtrl;
 import com.google.inject.Injector;
 import javafx.application.Application;
@@ -47,9 +48,11 @@ public class Main extends Application {
         var openDebts = FXML.load(OpenDebtsCtrl.class, "client", "scenes", "OpenDebts.fxml");
         var expenseOverview = FXML.load(ExpenseOverviewCtrl.class,
                 "client", "scenes", "ExpenseOverview.fxml");
+        var contactDetails = FXML.load(ContactDetailsCtrl.class,
+                "client", "scenes", "ContactDetails.fxml");
 
         var mainCtrl = INJECTOR.getInstance(MainCtrl.class);
         mainCtrl.initialize(primaryStage, eventOverview, startScreen,
-                openDebts, expenseOverview);
+                openDebts, expenseOverview, contactDetails);
     }
 }

@@ -57,7 +57,11 @@ public class EventOverviewCtrl implements Initializable {
         }
     }
     public void addParticipant(){
-        //TODO: will open the Add/Edit Participant scene
+        try {
+            mainCtrl.showContactDetails(event);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public void getData(Event event){
