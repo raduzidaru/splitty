@@ -1,7 +1,6 @@
 package commons;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -30,9 +29,9 @@ public class User {
     private BankDetails bankDetails;
 
     @ManyToMany(cascade = CascadeType.PERSIST)
-    private Set<Expense> expenses;
+    private Set<Expense> expenses = new HashSet<>();
     @ManyToMany(cascade = CascadeType.PERSIST)
-    private Set<Event> events;
+    private Set<Event> events = new HashSet<>();
 
     @SuppressWarnings("unused")
     public User() {}
@@ -40,8 +39,6 @@ public class User {
     public User(String name, String email) {
         this.name = name;
         this.email = email;
-        this.events = new HashSet<>();
-        this.expenses = new HashSet<>();
     }
 
     public long getId() {
