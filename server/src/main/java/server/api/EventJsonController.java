@@ -6,16 +6,12 @@ import commons.Event;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
-import org.springframework.http.HttpStatusCode;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import server.service.EventService;
 
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.List;
 
 @RestController
@@ -38,24 +34,30 @@ public class EventJsonController {
         List<Event> events = eventService.getEvents();
         String json = mapper.writeValueAsString(events);
 
-        // Write JSON string to file
         try (FileWriter writer = new FileWriter(resourceFile.getFile())) {
             writer.write(json);
             writer.close();
             System.out.println("JSON data successfully written to file: " + resourceFile.getFile().getPath());
         } catch (IOException e) {
             System.err.println("Error writing JSON data to file: " + e.getMessage());
-            throw e; // Rethrow the exception to be handled by the caller
+            throw e; // rethrow exception to Spring boot can show/handle it
         }
-
 
         return events;
     }
 
     @PostMapping()
     public void parseJSON() throws IOException {
+        if(resourceFile == null) {
+            throw new IOException("Resource file not found");
+        }
+        InputStream data = resourceFile.getInputStream();
+        if(data.available() == 0) {
+            throw new IOException("Resource file input stream empty");
+        }
+
         ObjectMapper mapper = new ObjectMapper();
-        List<Event> events = mapper.readValue(resourceFile.getInputStream(), new TypeReference<List<Event>>(){});
+        List<Event> events = mapper.readValue(data, new TypeReference<List<Event>>(){});
         eventService.setEvents(events);
     }
 }

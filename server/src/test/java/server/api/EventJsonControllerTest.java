@@ -1,6 +1,7 @@
 package server.api;
 
 import commons.Event;
+import commons.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -13,6 +14,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -78,8 +80,12 @@ class EventJsonControllerTest {
         resource = mock(Resource.class);
         sut = new EventJsonController(service, resource);
 
-        event1 = new Event("event1", null);
-        event2 = new Event("event2", null);
+        User user1 = new User("user1", "mail1");
+        User user2 = new User("user2", "mail2");
+
+        event1 = new Event("event1", user2);
+        event1.addParticipant(user1);
+        event2 = new Event("event2", user2);
     }
 
     @Test
@@ -88,7 +94,7 @@ class EventJsonControllerTest {
     }
 
     @Test
-    void parseJSON() throws IOException {
+    void parseWithMockTest() throws IOException {
         InputStream inputStream = new ByteArrayInputStream(json.getBytes());
         when(resource.getInputStream()).thenReturn(inputStream);
         List<Event> inputEvents = List.of(event1, event2);
@@ -96,5 +102,22 @@ class EventJsonControllerTest {
         sut.parseJSON();
         assertNotNull(repo.existsById(3));
         assertNotNull(repo.existsById(4));
+    }
+
+    @Test
+    void parseWithEmptyTest() throws IOException {
+        InputStream inputStream = new ByteArrayInputStream(new byte[]{});
+        when(resource.getInputStream()).thenReturn(inputStream);
+        Exception exception = assertThrowsExactly(IOException.class, sut::parseJSON);
+        assertEquals("Resource file input stream empty", exception.getMessage());
+    }
+
+    @Test
+    void parseJSONWithNullResourceFile() {
+        EventService eventService = mock(EventService.class);
+        EventJsonController controller = new EventJsonController(eventService, null);
+
+        Exception exception = assertThrowsExactly(IOException.class, controller::parseJSON);
+        assertEquals("Resource file not found", exception.getMessage());
     }
 }
