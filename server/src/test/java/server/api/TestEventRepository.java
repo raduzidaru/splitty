@@ -39,14 +39,10 @@ public class TestEventRepository implements EventRepository {
         calledMethods.add(name);
     }
 
-
     @Override
     public Boolean existsById(long id) {
         call("existsById");
-        for (Event e: events){
-            if (e.getId() == id) return true;
-        }
-        return false;
+        return findById(id).isPresent();
     }
 
     @Override
@@ -58,10 +54,7 @@ public class TestEventRepository implements EventRepository {
     @Override
     public Optional<Event> findById(long id) {
         call("findById");
-        for (Event e: events){
-            if (e.getId() == id) return Optional.of(e);
-        }
-        return Optional.empty();
+        return events.stream().filter(e -> e.getId() == id).findFirst();
     }
 
     @Override
@@ -167,7 +160,8 @@ public class TestEventRepository implements EventRepository {
     @Override
     public <S extends Event> S save(S entity) {
         call("save");
-        this.events.add(entity);
+        entity.setId(events.size() + 1); // setting id is important for testing purposes
+        events.add(entity);
         return entity;
     }
 
@@ -189,8 +183,8 @@ public class TestEventRepository implements EventRepository {
 
     @Override
     public boolean existsById(Long aLong) {
-        // TODO Auto-generated method stub
-        return false;
+        call("existsById");
+        return findById(aLong).isPresent();
     }
 
     @Override
