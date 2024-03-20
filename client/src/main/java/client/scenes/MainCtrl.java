@@ -83,6 +83,7 @@ public class MainCtrl {
     public void showEventOverview(Event event){
         primaryStage.setTitle("Event: Showing Event Details");
         eventOverviewCtrl.getData(event);
+        eventOverviewCtrl.setup();
         primaryStage.setScene(eventOverview);
     }
 
