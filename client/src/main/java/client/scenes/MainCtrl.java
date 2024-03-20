@@ -25,15 +25,9 @@ public class MainCtrl {
 
     private Stage primaryStage;
 
-    private QuoteOverviewCtrl overviewCtrl;
-    private Scene overview;
-
-    private AddQuoteCtrl addCtrl;
-    private Scene add;
 
     private StartScreenCtrl startScreenCtrl;
     private Scene startScreen;
-
 
     private EventOverviewCtrl eventOverviewCtrl;
     private Scene eventOverview;
@@ -50,8 +44,6 @@ public class MainCtrl {
 
     public void initialize(
             Stage primaryStage,
-            Pair<QuoteOverviewCtrl, Parent> overview,
-            Pair<AddQuoteCtrl, Parent> add,
             Pair<EventOverviewCtrl, Parent> eventOverview,
             Pair<StartScreenCtrl, Parent> startScreen,
             Pair<OpenDebtsCtrl, Parent> openDebts,
@@ -60,11 +52,6 @@ public class MainCtrl {
     ) {
 
         this.primaryStage = primaryStage;
-        this.overviewCtrl = overview.getKey();
-        this.overview = new Scene(overview.getValue());
-
-        this.addCtrl = add.getKey();
-        this.add = new Scene(add.getValue());
 
         this.eventOverviewCtrl = eventOverview.getKey();
         this.eventOverview = new Scene(eventOverview.getValue());
@@ -85,23 +72,12 @@ public class MainCtrl {
         primaryStage.show();
     }
 
-    public void showOverview() {
-        primaryStage.setTitle("Quotes: Overview");
-        primaryStage.setScene(overview);
-        overviewCtrl.refresh();
-    }
-
     public void showContactDetails(Event event) {
         primaryStage.setTitle("Contact: Details");
         contactDetailsCtrl.setEventData(event);
         primaryStage.setScene(contactDetails);
     }
 
-    public void showAdd() {
-        primaryStage.setTitle("Quotes: Adding Quote");
-        primaryStage.setScene(add);
-        add.setOnKeyPressed(e -> addCtrl.keyPressed(e));
-    }
     //TODO: include Event event as parameter that will come
     // from the starter screen when we have it
     public void showEventOverview(Event event){
@@ -127,5 +103,4 @@ public class MainCtrl {
         startScreenCtrl.displayInViewList();
         primaryStage.setScene(startScreen);
     }
-
 }
