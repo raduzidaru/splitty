@@ -1,0 +1,105 @@
+package client.scenes;
+
+import client.utils.ServerUtils;
+import commons.Event;
+import jakarta.inject.Inject;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
+import java.net.URL;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ResourceBundle;
+
+public class StartScreenCtrl implements Initializable {
+    private final ServerUtils server;
+
+    private final MainCtrl mainCtrl;
+
+    @FXML
+    private Button joinButton;
+
+    @FXML
+    private Button createButton;
+
+    @FXML
+    private TextField createTextBox;
+
+    @FXML
+    private TextField joinTextBox;
+
+    @FXML
+    private ListView<String> eventList;
+
+    private List<Event> recentlyViewed = new LinkedList<>();
+
+    @Inject
+    public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl){
+        this.server = server;
+        this.mainCtrl = mainCtrl;
+    }
+
+    public void createEvent(){
+        try {
+            String inputTitle = createTextBox.getText();
+            Event event = server.createEvent(inputTitle);
+            recentlyViewed.addFirst(event);
+            displayInViewList();
+            mainCtrl.showEventOverview(event);
+        } catch (Exception e){
+            e.printStackTrace();
+        }
+
+    }
+
+    public void joinEvent(){
+        try {
+            String inputCode = joinTextBox.getText();
+            Event event = server.getEventByInviteCode(inputCode);
+            if (recentlyViewed.contains(event)){
+                recentlyViewed.remove(event);
+            }
+            recentlyViewed.addFirst(event);
+            displayInViewList();
+            mainCtrl.showEventOverview(event);
+        } catch (Exception e){ //This needs to be changed to handle the 404 error
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        displayInViewList();
+        eventList.getSelectionModel().
+                selectedItemProperty().addListener(new ChangeListener<String>()
+                {
+                    @Override
+                    public void changed(ObservableValue<? extends String> observable,
+                                        String oldValue, String newValue) {
+                        String targetTitle = eventList.getSelectionModel().getSelectedItem();
+                        Event targetEvent = null;
+                        for (Event event : recentlyViewed){
+                            if (event.getTitle().equals(targetTitle)){
+                                targetEvent = event;
+                            }
+                        }
+                        if (targetEvent != null) {
+                            recentlyViewed.remove(targetEvent);
+                            recentlyViewed.addFirst(targetEvent);
+                            mainCtrl.showEventOverview(targetEvent);
+                        }
+                    }
+                });
+    }
+
+    public void displayInViewList() {
+        List<String> titles = recentlyViewed.stream().map(event -> event.getTitle()).toList();
+        eventList.getItems().clear();
+        eventList.getItems().addAll(titles);
+    }
+
+}

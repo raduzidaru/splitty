@@ -16,6 +16,7 @@
 package server.api;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
@@ -41,12 +42,11 @@ public class TestEventRepository implements EventRepository {
 
     @Override
     public Boolean existsById(long id) {
-        for (Event event : events) {
-            if (event.getId() == id) {
-                return true;
-            }
+        call("existsById");
+        for (Event e: events){
+            if (e.getId() == id) return true;
         }
-        return null;
+        return false;
     }
 
     @Override
@@ -57,10 +57,9 @@ public class TestEventRepository implements EventRepository {
 
     @Override
     public Optional<Event> findById(long id) {
-        for (Event event : events) {
-            if (event.getId() == id) {
-                return Optional.of(event);
-            }
+        call("findById");
+        for (Event e: events){
+            if (e.getId() == id) return Optional.of(e);
         }
         return Optional.empty();
     }
@@ -167,8 +166,9 @@ public class TestEventRepository implements EventRepository {
 
     @Override
     public <S extends Event> S save(S entity) {
-        // TODO Auto-generated method stub
-        return null;
+        call("save");
+        this.events.add(entity);
+        return entity;
     }
 
     @Override
@@ -184,7 +184,10 @@ public class TestEventRepository implements EventRepository {
 
     @Override
     public Optional<Event> findById(Long aLong) {
-        // TODO Auto-generated method stub
+        call("findById");
+        for (Event e: events){
+            if (e.getId() == aLong) return Optional.of(e);
+        }
         return Optional.empty();
     }
 
@@ -214,7 +217,14 @@ public class TestEventRepository implements EventRepository {
 
     @Override
     public void deleteById(Long aLong) {
-        // TODO Auto-generated method stub
+        call("deleteById");
+        Iterator<Event> iterator = events.iterator();
+        while (iterator.hasNext()) {
+            Event event = iterator.next();
+            if (event.getId() == aLong) {
+                iterator.remove();
+            }
+        }
     }
 
     @Override
