@@ -22,7 +22,10 @@ public class EventJsonController {
     public Resource resourceFile;
 
     @Autowired
-    public EventJsonController(EventService eventService, @Value("classpath:data/events.json") Resource resourceFile){
+    public EventJsonController(
+            EventService eventService,
+            @Value("classpath:data/events.json") Resource resourceFile
+    ) {
         this.eventService = eventService;
         this.resourceFile = resourceFile;
     }
@@ -37,7 +40,7 @@ public class EventJsonController {
         try (FileWriter writer = new FileWriter(resourceFile.getFile())) {
             writer.write(json);
             writer.close();
-            System.out.println("JSON data successfully written to file: " + resourceFile.getFile().getPath());
+            System.out.println("JSON written to: " + resourceFile.getFile().getPath());
         } catch (IOException e) {
             System.err.println("Error writing JSON data to file: " + e.getMessage());
             throw e; // rethrow exception to Spring boot can show/handle it
@@ -48,11 +51,11 @@ public class EventJsonController {
 
     @PostMapping()
     public void parseJSON() throws IOException {
-        if(resourceFile == null) {
+        if (resourceFile == null) {
             throw new IOException("Resource file not found");
         }
         InputStream data = resourceFile.getInputStream();
-        if(data.available() == 0) {
+        if (data.available() == 0) {
             throw new IOException("Resource file input stream empty");
         }
 
