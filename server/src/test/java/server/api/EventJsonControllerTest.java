@@ -1,81 +1,43 @@
 package server.api;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import commons.Event;
 import commons.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.*;
 import org.springframework.core.io.Resource;
+import server.database.EventRepository;
 import server.service.EventService;
 
 import java.io.*;
-import java.util.List;
-import java.util.Optional;
+import java.nio.file.Files;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 class EventJsonControllerTest {
     public Event event1;
     public Event event2;
 
-    private TestEventRepository repo;
+    @Mock
+    private EventRepository repo;
 
+    @Mock
     private EventService service;
 
     private EventJsonController sut;
     private Resource resource;
 
-    private final String json = """
-                    [
-                       {
-                          "id":1,
-                          "title":"event1",
-                          "inviteCode":"0cmnYO4E",
-                          "expenses":[
-                            \s
-                          ],
-                          "users":[
-                             {
-                                "id":1,
-                                "email":"mail2",
-                                "name":"user2",
-                                "bankDetails":null
-                             },
-                             {
-                                "id":2,
-                                "email":"mail1",
-                                "name":"user1",
-                                "bankDetails":null
-                             }
-                          ]
-                       },
-                       {
-                          "id":2,
-                          "title":"event2",
-                          "inviteCode":"Z1M26zkt",
-                          "expenses":[
-                            \s
-                          ],
-                          "users":[
-                             {
-                                "id":1,
-                                "email":"mail2",
-                                "name":"user2",
-                                "bankDetails":null
-                             }
-                          ]
-                       }
-                    ]
-                """;
+    private String json;
 
     @BeforeEach
-    void setUp() {
-        repo = new TestEventRepository();
-        service = new EventService(repo, null);
+    void setUp() throws JsonProcessingException {
+        MockitoAnnotations.openMocks(this);
         resource = mock(Resource.class);
         sut = new EventJsonController(service, resource);
 
@@ -85,28 +47,40 @@ class EventJsonControllerTest {
         event1 = new Event("event1", user1);
         event1.addParticipant(user2);
         event2 = new Event("event2", user2);
+
+        List<Event> events = Arrays.asList(event1, event2);
+        ObjectMapper mapper = new ObjectMapper();
+        json = mapper.writeValueAsString(events);
     }
 
     @Test
-    void dumpJSON() throws IOException {
-        // TODO: add test code for the dump endpoint
+    void dumpWithMockTest() throws IOException {
+        when(service.getEvents()).thenReturn(Arrays.asList(event1, event2));
+        File tempFile = File.createTempFile("test", ".json");
+        when(resource.getFile()).thenReturn(tempFile);
+
+        List<Event> result = sut.dumpJSON();
+
+        verify(service, times(1)).getEvents();
+        assertEquals(Arrays.asList(event1, event2), result);
+
+        String fileContent = new String(Files.readAllBytes(tempFile.toPath()));
+        assertEquals(json, fileContent);
+        tempFile.delete();
     }
 
     @Test
     void parseWithMockTest() throws IOException {
         InputStream inputStream = new ByteArrayInputStream(json.getBytes());
         when(resource.getInputStream()).thenReturn(inputStream);
-
         sut.parseJSON();
-        Optional<Event> resultEvent1 = repo.findById(1);
-        Optional<Event> resultEvent2 = repo.findById(2);
-        assertTrue(resultEvent1.isPresent());
-        assertTrue(resultEvent2.isPresent());
-        assertEquals(event1.getTitle(), resultEvent1.get().getTitle());
-        assertEquals(event2.getTitle(), resultEvent2.get().getTitle());
-        assertTrue(resultEvent1.get().getUsers().stream().anyMatch(u -> u.getName().equals("user1")));
-        assertTrue(resultEvent1.get().getUsers().stream().anyMatch(u -> u.getName().equals("user2")));
-        assertTrue(resultEvent2.get().getUsers().stream().anyMatch(u -> u.getName().equals("user2")));
+
+        ArgumentCaptor<List<Event>> captor = ArgumentCaptor.forClass(List.class);
+        verify(service, times(1)).setEvents(captor.capture());
+        List<Event> capturedEvents = captor.getValue();
+
+        assertEquals(2, capturedEvents.size());
+        assertTrue(capturedEvents.containsAll(Arrays.asList(event1, event2)));
     }
 
     @Test
