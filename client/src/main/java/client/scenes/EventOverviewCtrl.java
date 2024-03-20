@@ -37,6 +37,9 @@ public class EventOverviewCtrl implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        server.registerForMessage("/topic/" + event.getId() + "/expenses",Expense.class, e ->{
+            expenseList.add(e);
+        });
     }
 
     public void back(){
