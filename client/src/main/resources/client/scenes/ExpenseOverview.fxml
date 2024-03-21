@@ -1,29 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.ExpenseOverviewCtrl">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: e8e8e8;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.ExpenseOverviewCtrl">
    <children>
-      <Label layoutX="58.0" layoutY="43.0" text="Add Expense">
+      <Label layoutX="95.0" layoutY="105.0" text="Who Paid?">
          <font>
-            <Font size="18.0" />
+            <Font name="Gill Sans MT" size="18.0" />
+         </font></Label>
+      <Label layoutX="94.0" layoutY="154.0" text="What for?">
+         <font>
+            <Font name="Gill Sans MT" size="18.0" />
+         </font></Label>
+      <Label layoutX="96.0" layoutY="204.0" text="How much?">
+         <font>
+            <Font name="Gill Sans MT" size="18.0" />
+         </font></Label>
+      <Label layoutX="96.0" layoutY="245.0" text="How to Split?">
+         <font>
+            <Font name="Gill Sans MT" size="18.0" />
+         </font></Label>
+      <Button fx:id="addButton" layoutX="423.0" layoutY="312.0" mnemonicParsing="false" onAction="#addExpense" prefHeight="41.0" prefWidth="79.0" style="-fx-background-color: #45b814;" text="Add">
+         <font>
+            <Font name="Gill Sans MT" size="12.0" />
          </font>
-      </Label>
-      <Label layoutX="98.0" layoutY="90.0" text="Who Paid?" />
-      <Label layoutX="98.0" layoutY="127.0" text="What for?" />
-      <Label layoutX="98.0" layoutY="166.0" text="How much?" />
-      <Label layoutX="99.0" layoutY="202.0" text="How to Split?" />
-      <Button fx:id="addButton" layoutX="484.0" layoutY="329.0" mnemonicParsing="false" onAction="#addExpense" text="Add" />
-      <Button fx:id="abortButton" layoutX="418.0" layoutY="329.0" mnemonicParsing="false" onAction="#abortButtonClicked" text="Abort" />
-      <ComboBox fx:id="whoPaidComboBox" layoutX="244.0" layoutY="87.0" prefWidth="150.0" />
-      <TextField fx:id="titleTextBox" layoutX="245.0" layoutY="124.0" />
-      <TextField fx:id="amountTextBox" layoutX="245.0" layoutY="162.0" />
-      <CheckBox fx:id="splitEqualBox" layoutX="122.0" layoutY="229.0" mnemonicParsing="false" onAction="#splitEqualChecked" text="Equally Between Everybody" />
+         <graphic>
+            <ImageView fitHeight="30.0" fitWidth="46.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/accept-circular-button-outline.png" />
+               </image>
+            </ImageView>
+         </graphic></Button>
+      <Button fx:id="abortButton" layoutX="151.0" layoutY="313.0" mnemonicParsing="false" onAction="#abortButtonClicked" prefHeight="41.0" prefWidth="87.0" style="-fx-background-color: d4371c;" text="Cancel">
+         <graphic>
+            <ImageView fitHeight="33.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/cancel.png" />
+               </image>
+            </ImageView>
+         </graphic>
+         <font>
+            <Font name="Gill Sans MT" size="12.0" />
+         </font></Button>
+      <ComboBox fx:id="whoPaidComboBox" accessibleText="Select the user who paid" layoutX="241.0" layoutY="102.0" prefWidth="150.0" />
+      <TextField fx:id="titleTextBox" accessibleText="What did this expense pay for?" layoutX="241.0" layoutY="151.0" />
+      <TextField fx:id="amountTextBox" accessibleText="How much did the expense cost?" layoutX="241.0" layoutY="202.0" />
+      <CheckBox fx:id="splitEqualBox" layoutX="119.0" layoutY="272.0" mnemonicParsing="false" onAction="#splitEqualChecked" text="Equally Between Everybody">
+         <font>
+            <Font name="Gill Sans MT" size="12.0" />
+         </font></CheckBox>
+      <Pane prefHeight="49.0" prefWidth="676.0" style="-fx-background-color: FFFFFF;">
+         <padding>
+            <Insets left="10.0" right="10.0" />
+         </padding>
+         <children>
+            <Label layoutX="264.0" layoutY="10.0" text="Add Expense">
+               <font>
+                  <Font name="Gill Sans MT Bold" size="24.0" />
+               </font>
+            </Label>
+            <Label layoutX="14.0" layoutY="4.0" text="Splitty">
+               <font>
+                  <Font name="Tw Cen MT" size="36.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
    </children>
 </AnchorPane>
