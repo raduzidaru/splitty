@@ -38,7 +38,7 @@ public class ExpenseController {
     }
 
     //used to retrieve all expenses of an event without the tag
-    @GetMapping("")
+    @GetMapping("/")
     public ResponseEntity<List<Expense>> getExpenses(@PathVariable("event_id") Long eventId){
         return expenseService.getExpenses(eventId, "");
     }
