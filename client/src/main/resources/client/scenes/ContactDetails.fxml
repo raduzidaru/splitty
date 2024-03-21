@@ -15,7 +15,7 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="524.0" prefWidth="676.0" style="-fx-background-color: e8e8e8;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.ContactDetailsCtrl">
     <children>
-        <Button fx:id="createButton" layoutX="373.0" layoutY="332.0" mnemonicParsing="false" onAction="#saveParticipant" prefHeight="53.0" prefWidth="101.0" style="-fx-background-color: #45b814; -fx-background-radius: 8;" text="Create">
+        <Button fx:id="createButton" layoutX="373.0" layoutY="332.0" mnemonicParsing="false" onAction="#saveParticipant" prefHeight="53.0" prefWidth="129.0" style="-fx-background-color: #45b814; -fx-background-radius: 8;" text="Create">
          <graphic>
             <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
                <image>
@@ -26,7 +26,7 @@
          <font>
             <Font name="Gill Sans MT" size="14.0" />
          </font></Button>
-        <Button fx:id="joinButton" layoutX="186.0" layoutY="333.0" mnemonicParsing="false" onAction="#abortView" prefHeight="51.0" prefWidth="101.0" style="-fx-background-color: d4371c; -fx-background-radius: 8;" text="Abort">
+        <Button fx:id="joinButton" layoutX="162.0" layoutY="333.0" mnemonicParsing="false" onAction="#abortView" prefHeight="53.0" prefWidth="135.0" style="-fx-background-color: d4371c; -fx-background-radius: 8;" text="Cancel">
          <font>
             <Font name="Gill Sans MT" size="14.0" />
          </font>
