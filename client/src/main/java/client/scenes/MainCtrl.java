@@ -16,6 +16,7 @@
 package client.scenes;
 
 import commons.Event;
+import commons.Expense;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -94,7 +95,13 @@ public class MainCtrl {
 
     public void showExpenseOverview(Event event){
         primaryStage.setTitle("Expense: Adding Expense");
-        expenseOverviewCtrl.setEventData(event);
+        expenseOverviewCtrl.setEventData(event, null);
+        primaryStage.setScene(expenseOverview);
+    }
+
+    public void showExpenseOverviewWithData(Event event, Expense expense){
+        primaryStage.setTitle("Expense: Editing Expense");
+        expenseOverviewCtrl.setEventData(event, expense);
         primaryStage.setScene(expenseOverview);
     }
 

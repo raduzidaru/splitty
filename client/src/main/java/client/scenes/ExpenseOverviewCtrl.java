@@ -9,11 +9,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -45,6 +41,7 @@ public class ExpenseOverviewCtrl implements Initializable{
     private CheckBox splitEqualBox;
     private Event event;
     private boolean isSplitEqualChecked;
+    private Expense expense;
 
 
     @Inject
@@ -82,16 +79,27 @@ public class ExpenseOverviewCtrl implements Initializable{
                 newExpenseAlert("Please select a payer!");
             }
 
-            Expense newExpense = new Expense(expenseTitle, expenseAmount, payer);
-            if (isSplitEqualChecked) {
-                newExpense.setOwingParticipants(event.getUsers());
+            if (event != null) {
+                if (expense != null) {
+                    // Editing existing expense
+                    expense.setTitle(expenseTitle);
+                    expense.setAmount(expenseAmount);
+                    expense.setPayer(payer);
+                    if (isSplitEqualChecked) {
+                        expense.setOwingParticipants(event.getUsers());
+                    }
+                    server.editExpense(event.getId(), expense.getId(), expense);
+                } else {
+                    // Creating new expense
+                    Expense newExpense = new Expense(expenseTitle, expenseAmount, payer);
+                    if (isSplitEqualChecked) {
+                        newExpense.setOwingParticipants(event.getUsers());
+                    }
+                    event.addExpense(newExpense);
+                    server.addExpense(event.getId(), newExpense);
+                }
+                mainCtrl.showEventOverview(event);
             }
-
-            long eventId = event.getId();
-            event.addExpense(newExpense);
-            server.addExpense(eventId, newExpense);
-
-            mainCtrl.showEventOverview(event);
         } catch (Exception e){
             e.printStackTrace();
         }
@@ -102,9 +110,16 @@ public class ExpenseOverviewCtrl implements Initializable{
         whoPaidComboBox.setItems(FXCollections.observableArrayList());
     }
 
-    public void setEventData(Event event) {
+    public void setEventData(Event event, Expense expense) {
         this.event = event;
         populateWhoPaidComboBox();
+
+        if (expense != null) {
+            titleTextBox.setText(expense.getTitle());
+            amountTextBox.setText(String.valueOf(expense.getAmount()));
+            whoPaidComboBox.setValue(expense.getPayer());
+            this.expense = expense;
+        }
     }
 
     private void populateWhoPaidComboBox() {
