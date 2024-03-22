@@ -64,7 +64,7 @@
             <Insets left="10.0" right="10.0" />
          </padding>
          <children>
-            <Label layoutX="264.0" layoutY="10.0" text="Add Expense">
+            <Label layoutX="264.0" layoutY="10.0" text="Add/Edit Expense">
                <font>
                   <Font name="Gill Sans MT Bold" size="24.0" />
                </font>
