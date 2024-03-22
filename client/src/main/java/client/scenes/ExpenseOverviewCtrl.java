@@ -12,6 +12,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 
 import java.net.URL;
+import java.util.Collections;
 import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.Set;
@@ -80,34 +81,43 @@ public class ExpenseOverviewCtrl implements Initializable{
                 newExpenseAlert("Please select a payer!");
             }
 
-            if (event != null) {
-                if (expense != null) {
-                    Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
-                    confirm.setTitle("Confirm changes");
-                    confirm.setContentText("Are you sure you want to edit this expense?");
-                    Optional<ButtonType> confirmButton = confirm.showAndWait();
-
-                    // Editing existing expense
-                    expense.setTitle(expenseTitle);
-                    expense.setAmount(expenseAmount);
-                    expense.setPayer(payer);
-                    if (isSplitEqualChecked) {
-                        expense.setOwingParticipants(event.getUsers());
-                    }
-                    server.editExpense(event.getId(), expense.getId(), expense);
-                } else {
-                    // Creating new expense
-                    Expense newExpense = new Expense(expenseTitle, expenseAmount, payer);
-                    if (isSplitEqualChecked) {
-                        newExpense.setOwingParticipants(event.getUsers());
-                    }
-                    event.addExpense(newExpense);
-                    server.addExpense(event.getId(), newExpense);
-                }
-                mainCtrl.showEventOverview(event);
+            if (event != null && expense != null) {
+                editExpense(expenseTitle, expenseAmount, payer);
+            } else {
+                createNewExpense(expenseTitle, expenseAmount, payer);
             }
+            mainCtrl.showEventOverview(event);
         } catch (Exception e){
             e.printStackTrace();
+        }
+    }
+
+    public void createNewExpense(String expenseTitle, double expenseAmount, User payer) {
+        // Creating new expense
+        Expense newExpense = new Expense(expenseTitle, expenseAmount, payer);
+        if (isSplitEqualChecked) {
+            newExpense.setOwingParticipants(event.getUsers());
+        }
+        event.addExpense(newExpense);
+        server.addExpense(event.getId(), newExpense);
+    }
+
+    public void editExpense(String expenseTitle, double expenseAmount, User payer) {
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        confirm.setTitle("Confirm changes");
+        confirm.setContentText("Are you sure you want to edit this expense?");
+        Optional<ButtonType> confirmButton = confirm.showAndWait();
+
+        if (confirmButton.isPresent() && confirmButton.get() == ButtonType.OK) {
+            // Editing existing expense
+            expense.setTitle(expenseTitle);
+            expense.setAmount(expenseAmount);
+            expense.setPayer(payer);
+            expense.setOwingParticipants(isSplitEqualChecked ?
+                    event.getUsers() : Collections.emptySet());
+            server.editExpense(event.getId(), expense.getId(), expense);
+        } else {
+            mainCtrl.showEventOverview(event);
         }
     }
 
@@ -124,6 +134,15 @@ public class ExpenseOverviewCtrl implements Initializable{
             titleTextBox.setText(expense.getTitle());
             amountTextBox.setText(String.valueOf(expense.getAmount()));
             whoPaidComboBox.setValue(expense.getPayer());
+            if (expense.getOwingParticipants() != null
+                    && !expense.getOwingParticipants().isEmpty()) {
+                splitEqualBox.setSelected(true);
+                isSplitEqualChecked = true;
+            } else {
+                splitEqualBox.setSelected(false);
+                isSplitEqualChecked = false;
+            }
+
             this.expense = expense;
         }
     }
