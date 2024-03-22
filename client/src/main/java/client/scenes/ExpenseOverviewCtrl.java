@@ -98,8 +98,9 @@ public class ExpenseOverviewCtrl implements Initializable{
         if (isSplitEqualChecked) {
             newExpense.setOwingParticipants(event.getUsers());
         }
-        event.addExpense(newExpense);
-        server.addExpense(event.getId(), newExpense);
+        Expense e = server.addExpense(event.getId(), newExpense);
+        event.addExpense(e);
+
     }
 
     public void editExpense(String expenseTitle, double expenseAmount, User payer) {
