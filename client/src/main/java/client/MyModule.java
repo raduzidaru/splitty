@@ -15,9 +15,11 @@
  */
 package client;
 
+import client.scenes.ContactDetailsCtrl;
 import client.scenes.EventOverviewCtrl;
 import client.scenes.ExpenseOverviewCtrl;
 import client.scenes.MainCtrl;
+import client.scenes.OpenDebtsCtrl;
 import client.scenes.StartScreenCtrl;
 import com.google.inject.Binder;
 import com.google.inject.Module;
@@ -28,8 +30,10 @@ public class MyModule implements Module {
     @Override
     public void configure(Binder binder) {
         binder.bind(MainCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(ContactDetailsCtrl.class).in(Scopes.SINGLETON);
         binder.bind(EventOverviewCtrl.class).in(Scopes.SINGLETON);
         binder.bind(ExpenseOverviewCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(OpenDebtsCtrl.class).in(Scopes.SINGLETON);
         binder.bind(StartScreenCtrl.class).in(Scopes.SINGLETON);
     }
 }
