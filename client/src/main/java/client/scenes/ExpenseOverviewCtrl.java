@@ -12,6 +12,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 
 import java.net.URL;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.Set;
 
@@ -81,6 +82,11 @@ public class ExpenseOverviewCtrl implements Initializable{
 
             if (event != null) {
                 if (expense != null) {
+                    Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+                    confirm.setTitle("Confirm changes");
+                    confirm.setContentText("Are you sure you want to edit this expense?");
+                    Optional<ButtonType> confirmButton = confirm.showAndWait();
+
                     // Editing existing expense
                     expense.setTitle(expenseTitle);
                     expense.setAmount(expenseAmount);
