@@ -19,7 +19,7 @@
          <graphic>
             <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@images/accept-circular-button-outline.png" />
+                  <Image url="@/client/scenes/images/accept-circular-button-outline.png" />
                </image>
             </ImageView>
          </graphic>
@@ -33,7 +33,7 @@
          <graphic>
             <ImageView fitHeight="43.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@images/cancel.png" />
+                  <Image url="@/client/scenes/images/cancel.png" />
                </image>
             </ImageView>
          </graphic></Button>
