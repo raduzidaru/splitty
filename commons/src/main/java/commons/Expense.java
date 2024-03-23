@@ -26,9 +26,9 @@ public class Expense {
 
     private String title;
     private double amount;
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.MERGE)
     private User payer;
-    @ManyToMany(cascade = CascadeType.ALL)
+    @ManyToMany(cascade = CascadeType.MERGE)
     private Set<User> owingUsers;
     @ManyToOne
     @JoinColumn(name = "event_id")

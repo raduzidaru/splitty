@@ -18,14 +18,10 @@ package client.utils;
 import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
 import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON_TYPE;
 
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import commons.Event;
 import commons.Expense;
-import commons.User;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.GenericType;
@@ -51,27 +47,12 @@ public class ServerUtils {
 				.get(new GenericType<List<Expense>>() {});
 	}
 
-	public void addExpense(long eventId, Expense expense) {
-		String queryParams =
-				"?title=" + URLEncoder.encode(expense.getTitle(), StandardCharsets.UTF_8) +
-						"&amount=" + expense.getAmount() +
-						"&payer=" + expense.getPayer().getId() +
-						"&event=" + eventId;
-		if (expense.getOwingParticipants() != null && !expense.getOwingParticipants().isEmpty()) {
-			String participants = expense.getOwingParticipants().stream()
-					.map(User::getId)
-					.map(String::valueOf)
-					.collect(Collectors.joining(","));
-			queryParams += "&owingParticipants=" +
-					URLEncoder.encode(participants, StandardCharsets.UTF_8);
-		}
-
-		String url = SERVER + "api/v1/events/" + eventId + "/expenses" + queryParams;
-
-		ClientBuilder.newClient(new ClientConfig())
-				.target(url)
-				.request()
-				.post(null);
+	public Expense addExpense(long eventId, Expense expense) {
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/v1/events/" + eventId + "/expenses")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.post(Entity.entity(expense, APPLICATION_JSON_TYPE), Expense.class);
 	}
 
 	public Event getEventByInviteCode(String inviteCode){
@@ -95,27 +76,28 @@ public class ServerUtils {
 
 	}
 
-	public void editExpense(Long eventId, Long expenseId, Expense expense) {
-		String queryParams =
-				"?title=" + URLEncoder.encode(expense.getTitle(), StandardCharsets.UTF_8) +
-						"&amount=" + expense.getAmount() +
-						"&payer=" + expense.getPayer().getId() +
-						"&event=" + eventId;
-		if (expense.getOwingParticipants() != null && !expense.getOwingParticipants().isEmpty()) {
-			String participants = expense.getOwingParticipants().stream()
-					.map(User::getId)
-					.map(String::valueOf)
-					.collect(Collectors.joining(","));
-			queryParams += "&owingParticipants=" +
-					URLEncoder.encode(participants, StandardCharsets.UTF_8);
-		}
+	public Expense editExpense(Long eventId, Long expenseId, Expense expense) {
+//		String queryParams =
+//				"?title=" + URLEncoder.encode(expense.getTitle(), StandardCharsets.UTF_8) +
+//						"&amount=" + expense.getAmount() +
+//						"&payer=" + expense.getPayer().getId() +
+//						"&event=" + eventId;
+//		if (expense.getOwingParticipants() != null && !expense.getOwingParticipants().isEmpty()) {
+//			String participants = expense.getOwingParticipants().stream()
+//					.map(User::getId)
+//					.map(String::valueOf)
+//					.collect(Collectors.joining(","));
+//			queryParams += "&owingParticipants=" +
+//					URLEncoder.encode(participants, StandardCharsets.UTF_8);
+//		}
+//
+//		String url = SERVER + "api/v1/events/" + eventId + "/expenses/" + expenseId + queryParams;
 
-		String url = SERVER + "api/v1/events/" + eventId + "/expenses/" + expenseId + queryParams;
-
-		ClientBuilder.newClient(new ClientConfig())
-				.target(url)
-				.request()
-				.put(Entity.text(""));
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/v1/events/" + eventId + "/expenses/" + expenseId)
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.put(Entity.entity(expense, APPLICATION_JSON_TYPE), Expense.class);
 	}
 
 }
