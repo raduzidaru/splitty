@@ -145,6 +145,13 @@ public class ExpenseOverviewCtrl implements Initializable{
             }
 
             this.expense = expense;
+        } else {
+            titleTextBox.setText("");
+            amountTextBox.setText("");
+            whoPaidComboBox.setValue(null);
+            splitEqualBox.setSelected(false);
+            isSplitEqualChecked = false;
+            this.expense = null;
         }
     }
 
