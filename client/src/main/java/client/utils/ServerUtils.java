@@ -19,12 +19,9 @@ import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
 import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON_TYPE;
 
 import java.lang.reflect.Type;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.function.Consumer;
-import java.util.stream.Collectors;
 
 import commons.Event;
 import commons.Expense;
@@ -90,22 +87,6 @@ public class ServerUtils {
 	}
 
 	public Expense editExpense(Long eventId, Long expenseId, Expense expense) {
-//		String queryParams =
-//				"?title=" + URLEncoder.encode(expense.getTitle(), StandardCharsets.UTF_8) +
-//						"&amount=" + expense.getAmount() +
-//						"&payer=" + expense.getPayer().getId() +
-//						"&event=" + eventId;
-//		if (expense.getOwingParticipants() != null && !expense.getOwingParticipants().isEmpty()) {
-//			String participants = expense.getOwingParticipants().stream()
-//					.map(User::getId)
-//					.map(String::valueOf)
-//					.collect(Collectors.joining(","));
-//			queryParams += "&owingParticipants=" +
-//					URLEncoder.encode(participants, StandardCharsets.UTF_8);
-//		}
-//
-//		String url = SERVER + "api/v1/events/" + eventId + "/expenses/" + expenseId + queryParams;
-
 		return ClientBuilder.newClient(new ClientConfig())
 				.target(SERVER).path("api/v1/events/" + eventId + "/expenses/" + expenseId)
 				.request(APPLICATION_JSON)

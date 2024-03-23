@@ -160,7 +160,7 @@ public class TestEventRepository implements EventRepository {
     @Override
     public <S extends Event> S save(S entity) {
         call("save");
-        entity.setId(events.size() + 1); // setting id is important for testing purposes
+        entity.setId(Long.valueOf(events.size() + 1)); // setting id is important for testing purposes
         events.add(entity);
         return entity;
     }
