@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.input.MouseButton;
 
 import java.net.URL;
 import java.util.List;
@@ -37,6 +38,14 @@ public class EventOverviewCtrl implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        expenses.setOnMouseClicked(event -> {
+            if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
+                Expense selectedExpense = expenses.getSelectionModel().getSelectedItem();
+
+                editExpense(selectedExpense);
+
+            }
+        });
     }
 
     public void back(){
@@ -56,6 +65,15 @@ public class EventOverviewCtrl implements Initializable {
             e.printStackTrace();
         }
     }
+
+    public void editExpense(Expense expense){
+        try {
+            mainCtrl.showExpenseOverviewWithData(event, expense);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     public void addParticipant(){
         try {
             mainCtrl.showContactDetails(event);

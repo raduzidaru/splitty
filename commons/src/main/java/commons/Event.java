@@ -32,7 +32,7 @@ public class Event {
                 mappedBy = "event",
                 fetch = FetchType.EAGER)
     private Set<Expense> expenses;
-    @ManyToMany(cascade = CascadeType.ALL)
+    @ManyToMany(cascade = CascadeType.PERSIST)
     private Set<User> users;
 
     public Event(String title, User creator) {
@@ -105,6 +105,10 @@ public class Event {
 
     public long getId() {
         return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
     }
 
     /**

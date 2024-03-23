@@ -15,16 +15,15 @@
  */
 package client.scenes;
 
+import client.MyFXML;
 import commons.Event;
-import javafx.scene.Parent;
+import commons.Expense;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import javafx.util.Pair;
 
 public class MainCtrl {
 
     private Stage primaryStage;
-
 
     private StartScreenCtrl startScreenCtrl;
     private Scene startScreen;
@@ -42,31 +41,33 @@ public class MainCtrl {
 
     private Scene contactDetails;
 
-    public void initialize(
-            Stage primaryStage,
-            Pair<EventOverviewCtrl, Parent> eventOverview,
-            Pair<StartScreenCtrl, Parent> startScreen,
-            Pair<OpenDebtsCtrl, Parent> openDebts,
-            Pair<ExpenseOverviewCtrl, Parent> expenseOverview,
-            Pair<ContactDetailsCtrl, Parent> contactDetails
-    ) {
-
+    public void initialize(Stage primaryStage, MyFXML fxml) {
         this.primaryStage = primaryStage;
 
+        var eventOverview = fxml.load(EventOverviewCtrl.class,
+                "client", "scenes", "EventOverview.fxml");
         this.eventOverviewCtrl = eventOverview.getKey();
         this.eventOverview = new Scene(eventOverview.getValue());
 
-        this.expenseOverviewCtrl = expenseOverview.getKey();
-        this.expenseOverview = new Scene(expenseOverview.getValue());
-
+        var startScreen = fxml.load(StartScreenCtrl.class,
+                "client", "scenes", "StartScreen.fxml");
         this.startScreenCtrl = startScreen.getKey();
         this.startScreen = new Scene(startScreen.getValue());
 
-        this.contactDetailsCtrl = contactDetails.getKey();
-        this.contactDetails = new Scene(contactDetails.getValue());
-
+        var openDebts = fxml.load(OpenDebtsCtrl.class,
+                "client", "scenes", "OpenDebts.fxml");
         this.openDebtsCtrl = openDebts.getKey();
         this.openDebts = new Scene(openDebts.getValue());
+
+        var expenseOverview = fxml.load(ExpenseOverviewCtrl.class,
+                "client", "scenes", "ExpenseOverview.fxml");
+        this.expenseOverviewCtrl = expenseOverview.getKey();
+        this.expenseOverview = new Scene(expenseOverview.getValue());
+
+        var contactDetails = fxml.load(ContactDetailsCtrl.class,
+                "client", "scenes", "ContactDetails.fxml");
+        this.contactDetailsCtrl = contactDetails.getKey();
+        this.contactDetails = new Scene(contactDetails.getValue());
 
         showStartScreen();
         primaryStage.show();
@@ -95,7 +96,13 @@ public class MainCtrl {
 
     public void showExpenseOverview(Event event){
         primaryStage.setTitle("Expense: Adding Expense");
-        expenseOverviewCtrl.setEventData(event);
+        expenseOverviewCtrl.setEventData(event, null);
+        primaryStage.setScene(expenseOverview);
+    }
+
+    public void showExpenseOverviewWithData(Event event, Expense expense){
+        primaryStage.setTitle("Expense: Editing Expense");
+        expenseOverviewCtrl.setEventData(event, expense);
         primaryStage.setScene(expenseOverview);
     }
 

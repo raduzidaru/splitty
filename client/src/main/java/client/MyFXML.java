@@ -36,6 +36,10 @@ public class MyFXML {
         this.injector = injector;
     }
 
+    public Injector getInjector() {
+        return injector;
+    }
+
     public <T> Pair<T, Parent> load(Class<T> c, String... parts) {
         try {
             var loader = new FXMLLoader(getLocation(parts), null, null,

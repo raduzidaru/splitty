@@ -20,12 +20,7 @@ import static com.google.inject.Guice.createInjector;
 import java.io.IOException;
 import java.net.URISyntaxException;
 
-import client.scenes.EventOverviewCtrl;
-import client.scenes.ExpenseOverviewCtrl;
 import client.scenes.MainCtrl;
-import client.scenes.OpenDebtsCtrl;
-import client.scenes.ContactDetailsCtrl;
-import client.scenes.StartScreenCtrl;
 import com.google.inject.Injector;
 import javafx.application.Application;
 import javafx.stage.Stage;
@@ -41,18 +36,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) throws IOException {
-
-        var eventOverview = FXML.load(EventOverviewCtrl.class,
-                "client", "scenes", "EventOverview.fxml");
-        var startScreen = FXML.load(StartScreenCtrl.class, "client", "scenes", "StartScreen.fxml");
-        var openDebts = FXML.load(OpenDebtsCtrl.class, "client", "scenes", "OpenDebts.fxml");
-        var expenseOverview = FXML.load(ExpenseOverviewCtrl.class,
-                "client", "scenes", "ExpenseOverview.fxml");
-        var contactDetails = FXML.load(ContactDetailsCtrl.class,
-                "client", "scenes", "ContactDetails.fxml");
-
         var mainCtrl = INJECTOR.getInstance(MainCtrl.class);
-        mainCtrl.initialize(primaryStage, eventOverview, startScreen,
-                openDebts, expenseOverview, contactDetails);
+        mainCtrl.initialize(primaryStage, FXML);
     }
 }
