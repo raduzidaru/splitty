@@ -22,8 +22,8 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class MainCtrl {
-
     private Stage primaryStage;
+    private MyFXML loader;
 
     private StartScreenCtrl startScreenCtrl;
     private Scene startScreen;
@@ -43,34 +43,39 @@ public class MainCtrl {
 
     public void initialize(Stage primaryStage, MyFXML fxml) {
         this.primaryStage = primaryStage;
+        this.loader = fxml;
 
-        var eventOverview = fxml.load(EventOverviewCtrl.class,
+        var eventOverview = fxml.loadPair(EventOverviewCtrl.class,
                 "client", "scenes", "EventOverview.fxml");
         this.eventOverviewCtrl = eventOverview.getKey();
         this.eventOverview = new Scene(eventOverview.getValue());
 
-        var startScreen = fxml.load(StartScreenCtrl.class,
+        var startScreen = fxml.loadPair(StartScreenCtrl.class,
                 "client", "scenes", "StartScreen.fxml");
         this.startScreenCtrl = startScreen.getKey();
         this.startScreen = new Scene(startScreen.getValue());
 
-        var openDebts = fxml.load(OpenDebtsCtrl.class,
+        var openDebts = fxml.loadPair(OpenDebtsCtrl.class,
                 "client", "scenes", "OpenDebts.fxml");
         this.openDebtsCtrl = openDebts.getKey();
         this.openDebts = new Scene(openDebts.getValue());
 
-        var expenseOverview = fxml.load(ExpenseOverviewCtrl.class,
+        var expenseOverview = fxml.loadPair(ExpenseOverviewCtrl.class,
                 "client", "scenes", "ExpenseOverview.fxml");
         this.expenseOverviewCtrl = expenseOverview.getKey();
         this.expenseOverview = new Scene(expenseOverview.getValue());
 
-        var contactDetails = fxml.load(ContactDetailsCtrl.class,
+        var contactDetails = fxml.loadPair(ContactDetailsCtrl.class,
                 "client", "scenes", "ContactDetails.fxml");
         this.contactDetailsCtrl = contactDetails.getKey();
         this.contactDetails = new Scene(contactDetails.getValue());
 
         showStartScreen();
         primaryStage.show();
+    }
+
+    public MyFXML getLoader() {
+        return loader;
     }
 
     public void showContactDetails(Event event) {

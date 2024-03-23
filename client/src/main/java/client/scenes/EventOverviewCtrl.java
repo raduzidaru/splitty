@@ -3,32 +3,44 @@ package client.scenes;
 import client.utils.ServerUtils;
 import commons.Event;
 import commons.Expense;
-import commons.User;
 import jakarta.inject.Inject;
+import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.input.MouseButton;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
 
 import java.net.URL;
-import java.util.List;
 import java.util.ResourceBundle;
 
 public class EventOverviewCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
-    @FXML
+
+    private static final PseudoClass SELECTED_PSEUDO_CLASS =
+            PseudoClass.getPseudoClass("selected");
+
     private Event event;
-    @FXML
-    private List<Expense> expenseList;
+
     @FXML
     private Label title;
     @FXML
-    private ListView<User> participants;
+    private HBox tabList;
     @FXML
-    private ListView<Expense> expenses;
+    private Button participantsButton;
+    @FXML
+    private Button expensesButton;
+    @FXML
+    private AnchorPane embeddedView;
 
+    private EventParticipantsCtrl participantsCtrl;
+    private AnchorPane participantsPane;
+
+    private EventExpensesCtrl expensesCtrl;
+    private AnchorPane expensesPane;
 
     @Inject
     public EventOverviewCtrl(ServerUtils server, MainCtrl mainCtrl) {
@@ -38,14 +50,29 @@ public class EventOverviewCtrl implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        expenses.setOnMouseClicked(event -> {
-            if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
-                Expense selectedExpense = expenses.getSelectionModel().getSelectedItem();
+//        expenses.setOnMouseClicked(event -> {
+//            if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
+//                Expense selectedExpense = expenses.getSelectionModel().getSelectedItem();
+//
+//                editExpense(selectedExpense);
+//
+//            }
+//        });
+        var participants = mainCtrl.getLoader().loadPair(EventParticipantsCtrl.class,
+                "client", "scenes", "EventParticipants.fxml");
+        this.participantsCtrl = participants.getKey();
+        this.participantsPane = (AnchorPane) participants.getValue();
 
-                editExpense(selectedExpense);
+        var expenses = mainCtrl.getLoader().loadPair(EventExpensesCtrl.class,
+                "client", "scenes", "EventExpenses.fxml");
+        this.expensesCtrl = expenses.getKey();
+        this.expensesPane = (AnchorPane) expenses.getValue();
 
-            }
-        });
+        showParticipants();
+    }
+
+    public Event getEvent() {
+        return event;
     }
 
     public void back(){
@@ -55,6 +82,26 @@ public class EventOverviewCtrl implements Initializable {
             e.printStackTrace();
         }
     }
+
+    public void showParticipants() {
+        embeddedView.getChildren().setAll(participantsPane);
+
+        for (Node node : tabList.getChildren()) {
+            node.pseudoClassStateChanged(SELECTED_PSEUDO_CLASS, false);
+        }
+        participantsButton.pseudoClassStateChanged(SELECTED_PSEUDO_CLASS, true);
+    }
+
+    public void showExpenses() {
+        embeddedView.getChildren().setAll(expensesPane);
+
+        for (Node node : tabList.getChildren()) {
+            node.pseudoClassStateChanged(SELECTED_PSEUDO_CLASS, false);
+        }
+        expensesButton.pseudoClassStateChanged(SELECTED_PSEUDO_CLASS, true);
+    }
+
+
     public void sendInvites(){
         //TODO: will open the invitation screen
     }
@@ -85,10 +132,12 @@ public class EventOverviewCtrl implements Initializable {
     public void getData(Event event){
         this.event = server.getEventById(event.getId());
         title.setText(this.event.getTitle());
-        participants.getItems().clear();
-        participants.getItems().addAll(this.event.getUsers());
-        this.expenseList = server.getExpenses(event.getId());
-        expenses.getItems().clear();
-        expenses.getItems().addAll(this.expenseList);
+        participantsCtrl.loadContents();
+        expensesCtrl.loadContents();
+//        participants.getItems().clear();
+//        participants.getItems().addAll(this.event.getUsers());
+//        this.expenseList = server.getExpenses(event.getId());
+//        expenses.getItems().clear();
+//        expenses.getItems().addAll(this.expenseList);
     }
 }
