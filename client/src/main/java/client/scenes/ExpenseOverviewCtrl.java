@@ -117,7 +117,6 @@ public class ExpenseOverviewCtrl implements Initializable{
             expense.setOwingParticipants(isSplitEqualChecked ?
                     event.getUsers() : Collections.emptySet());
             server.editExpense(event.getId(), expense.getId(), expense);
-            mainCtrl.showEventOverview(event);
         } else {
             mainCtrl.showEventOverview(event);
         }
@@ -146,13 +145,6 @@ public class ExpenseOverviewCtrl implements Initializable{
             }
 
             this.expense = expense;
-        } else {
-            titleTextBox.setText("");
-            amountTextBox.setText("");
-            whoPaidComboBox.setValue(null);
-            splitEqualBox.setSelected(false);
-            isSplitEqualChecked = false;
-            this.expense = null;
         }
     }
 
