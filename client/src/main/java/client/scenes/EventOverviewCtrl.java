@@ -95,10 +95,10 @@ public class EventOverviewCtrl implements Initializable {
     }
 
     public void setup(){
-        if(!this.initializedEvents.contains(event.getId())) {
+        if (!this.initializedEvents.contains(event.getId())) {
             server.registerForMessage("/topic/" + event.getId() + "/expenses", Expense.class, e -> {
                 Platform.runLater(() -> {
-                    if(!expenses.getItems().contains(e)) {
+                    if (!expenses.getItems().contains(e)) {
                         expenses.getItems().add(e);
                     }
                 });
