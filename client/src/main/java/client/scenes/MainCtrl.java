@@ -90,7 +90,7 @@ public class MainCtrl {
     // TODO expand
     public void keyboardNavigation(){
         this.invitation.addEventFilter(KeyEvent.KEY_PRESSED, new EventHandler<KeyEvent>() {
-            final KeyCombination SHIFT_C = new KeyCodeCombination(KeyCode.C,
+            final KeyCombination shiftC = new KeyCodeCombination(KeyCode.C,
                     KeyCombination.SHIFT_DOWN);
             public void handle(KeyEvent ke) {
                 // escape goes back
@@ -101,8 +101,8 @@ public class MainCtrl {
                 }
 
                 // shift + c copies the invite code to clipboard
-                if (SHIFT_C.match(ke)) {
-                    System.out.println("Key Pressed: " + SHIFT_C);
+                if (shiftC.match(ke)) {
+                    System.out.println("Key Pressed: " + shiftC);
                     invitationCtrl.copy();
                     ke.consume(); // <-- stops passing the event to next node
                 }
