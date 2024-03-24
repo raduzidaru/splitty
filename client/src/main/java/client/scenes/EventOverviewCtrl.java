@@ -103,7 +103,16 @@ public class EventOverviewCtrl implements Initializable {
     public void editTitle(){
         TextField textField = new TextField(title.getText());
         textField.setOnAction(e -> {
-            title.setText(textField.getText());
+            try {
+                if (textField.getText().isEmpty()) {
+                    newEventAlert("A Title is required!");
+                    return;
+                }
+                    title.setText(textField.getText());
+            }
+            catch (Exception ex){
+                ex.printStackTrace();
+            }
             AnchorPane parent = (AnchorPane) textField.getParent();
             parent.getChildren().remove(textField);
             parent.getChildren().add(title);
