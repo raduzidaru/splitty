@@ -76,6 +76,14 @@ public class ServerUtils {
 
 	}
 
+	public Event updateEvent(Event event){
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/v1/events/" + event.getId() + "/")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.put(Entity.entity(event, APPLICATION_JSON_TYPE), Event.class);
+	}
+
 	public Expense editExpense(Long eventId, Long expenseId, Expense expense) {
 //		String queryParams =
 //				"?title=" + URLEncoder.encode(expense.getTitle(), StandardCharsets.UTF_8) +

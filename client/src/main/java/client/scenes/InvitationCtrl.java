@@ -43,14 +43,16 @@ public class InvitationCtrl {
         content.putString(event.getInviteCode());
         clipboard.setContent(content);
 
+        // this alert should be made better
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setContentText("Code copied to clipboard");
         alert.show();
     }
 
     public void generateNewInviteCode(){
-        event.generateNewInviteCode(8);
+        event.generateNewInviteCode(8); // length is hard coded here, probably not good
         inviteCodeField.setText(event.getInviteCode());
+        server.updateEvent(event);
     }
 
     public void sendInviteCode(){
@@ -58,6 +60,8 @@ public class InvitationCtrl {
         for (User u: event.getUsers()){
             email.add(u.getEmail());
         }
+
+        email.remove(null);
         // TODO sent invite code to all participants' email addresses
     }
 

@@ -98,6 +98,21 @@ public class EventService {
         return event;
     }
 
+    @Transactional
+    public Event updateEvent(long eventId, Event event){
+        Event e = getById(eventId);
+        if (event.getTitle() == null){
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Event title should not be null"
+            );
+        }
+
+        e.setTitle(event.getTitle());
+        e.setInviteCode(event.getInviteCode());
+        return e;
+    }
+
     //does not work yet due to "Referential integrity constraint violation"
     public void deleteEvent(long eventId) {
         if (!repo.existsById(eventId)) {
