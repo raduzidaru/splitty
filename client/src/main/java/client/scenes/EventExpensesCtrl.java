@@ -4,9 +4,14 @@ import client.components.ParticipantComponent;
 import client.utils.ServerUtils;
 import commons.Event;
 import commons.Expense;
+import commons.User;
 import jakarta.inject.Inject;
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
+
+import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
 
 public class EventExpensesCtrl {
     private final ServerUtils server;
@@ -27,6 +32,10 @@ public class EventExpensesCtrl {
         return eventCtrl.getEvent();
     }
 
+    public List<Expense> getExpenses() {
+        return eventCtrl.getExpenses();
+    }
+
     public void addExpense(){
         try {
             mainCtrl.showExpenseOverview(getEvent());
@@ -44,15 +53,14 @@ public class EventExpensesCtrl {
     }
 
     public void loadContents() {
-        container.getChildren().setAll(
-            new ParticipantComponent()
-                .setPrimaryText("Train Tickets")
-                .setSecondaryText("Paid by Tim Raaymakers")
-                .setValue(18.99),
-            new ParticipantComponent()
-                .setPrimaryText("Hamborgur")
-                .setSecondaryText("Paid by you")
-                .setValue(8.49)
-        );
+        LinkedList<ParticipantComponent> expenses = new LinkedList<>();
+        for (Expense expense : getExpenses()) {
+            ParticipantComponent item = new ParticipantComponent();
+            item.setPrimaryText(expense.getTitle());
+            item.setSecondaryText("Paid by " + expense.getPayer().getName());
+            item.setValue(expense.getAmount());
+            expenses.add(item);
+        }
+        container.getChildren().setAll(expenses);
     }
 }

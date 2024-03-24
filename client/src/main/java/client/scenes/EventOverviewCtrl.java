@@ -2,6 +2,7 @@ package client.scenes;
 
 import client.utils.ServerUtils;
 import commons.Event;
+import commons.Expense;
 import jakarta.inject.Inject;
 import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
@@ -13,6 +14,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class EventOverviewCtrl implements Initializable {
@@ -23,6 +25,7 @@ public class EventOverviewCtrl implements Initializable {
             PseudoClass.getPseudoClass("selected");
 
     private Event event;
+    private List<Expense> expenses;
 
     @FXML
     private Label title;
@@ -74,6 +77,10 @@ public class EventOverviewCtrl implements Initializable {
         return event;
     }
 
+    public List<Expense> getExpenses() {
+        return expenses;
+    }
+
     public void back(){
         try {
             mainCtrl.showStartScreen();
@@ -107,13 +114,9 @@ public class EventOverviewCtrl implements Initializable {
 
     public void getData(Event event){
         this.event = server.getEventById(event.getId());
+        this.expenses = server.getExpenses(event.getId());
         title.setText(this.event.getTitle());
         participantsCtrl.loadContents();
         expensesCtrl.loadContents();
-//        participants.getItems().clear();
-//        participants.getItems().addAll(this.event.getUsers());
-//        this.expenseList = server.getExpenses(event.getId());
-//        expenses.getItems().clear();
-//        expenses.getItems().addAll(this.expenseList);
     }
 }

@@ -9,11 +9,13 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 
 import java.io.IOException;
+import java.text.DecimalFormat;
 
 public class ParticipantComponent extends AnchorPane implements Comparable<ParticipantComponent> {
     private static final Color POSITIVE_COLOR = Color.color(87 / 255.0, 147 / 255.0, 59 / 255.0);
     private static final Color NEUTRAL_COLOR = Color.color(0, 0, 0);
     private static final Color NEGATIVE_COLOR = Color.color(175 / 255.0, 43 / 255.0, 43 / 255.0);
+    private static final DecimalFormat df = new DecimalFormat("0.00");
 
     @FXML
     private Label primaryLabel;
@@ -91,7 +93,7 @@ public class ParticipantComponent extends AnchorPane implements Comparable<Parti
             this.valueLabel.setTextFill(NEUTRAL_COLOR);
         }
         // Round to 2 decimals and strip minus sign
-        out.append(Math.abs(Math.round(value * 100.0) / 100.0));
+        out.append(df.format(Math.abs(value)));
         out.append(" EUR");
         valueLabel.setText(out.toString());
         this.value = value;
