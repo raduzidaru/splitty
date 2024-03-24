@@ -65,6 +65,11 @@ public class StartScreenCtrl implements Initializable {
         try {
             String inputCode = joinTextBox.getText();
             Event event = server.getEventByInviteCode(inputCode);
+            // TODO make changing the invite code not lead to duplicate entries
+            // since the invite code is different, the condition is false
+            // so the "duplicate" event doesn't get deleted
+            // but all events still point to the same one because the change
+            // is persisted to the db
             if (recentlyViewed.contains(event)){
                 recentlyViewed.remove(event);
             }

@@ -76,6 +76,14 @@ public class ServerUtils {
 
 	}
 
+	public Event resetInviteCode(long eventId){
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/v1/events/" + eventId + "/invite")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.put(Entity.entity(Event.class, APPLICATION_JSON_TYPE), Event.class);
+	}
+
 	public Expense editExpense(Long eventId, Long expenseId, Expense expense) {
 		return ClientBuilder.newClient(new ClientConfig())
 				.target(SERVER).path("api/v1/events/" + eventId + "/expenses/" + expenseId)

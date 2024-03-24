@@ -64,7 +64,11 @@ public class EventOverviewCtrl implements Initializable {
         }
     }
     public void sendInvites(){
-        //TODO: will open the invitation screen
+        try {
+            mainCtrl.showInvitationScreen(event);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
     public void addExpense(){
         try {
