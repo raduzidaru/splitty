@@ -1,5 +1,6 @@
 package server.service;
 
+import commons.Event;
 import commons.Expense;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -69,9 +70,10 @@ public class ExpenseService {
 
     // should this method return the newly created expense?
     public Expense createExpense(Long eventId, Expense expense){
-        if (eventRepo.existsById(eventId)){
-            Expense e = expenseRepo.save(expense);
-            return e;
+        Optional<Event> event = eventRepo.findById(eventId);
+        if (event.isPresent()){
+            expense.setEvent(event.get());
+            return expenseRepo.save(expense);
         } else {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
@@ -82,7 +84,7 @@ public class ExpenseService {
 
     // should this method return the new Expense?
     @Transactional
-    public ResponseEntity<Boolean> editExpense(Long eventId, Long expenseId,
+    public Expense editExpense(Long eventId, Long expenseId,
                                                Expense newExpense){
         if (!eventRepo.existsById(eventId)){
             throw new ResponseStatusException(
@@ -123,7 +125,7 @@ public class ExpenseService {
         oldExpense.setPayer(newExpense.getPayer());
         oldExpense.setTitle(newExpense.getTitle());
         oldExpense.setOwingParticipants(newExpense.getOwingParticipants());
-        return ResponseEntity.ok(oldExpense.equals(newExpense));
+        return oldExpense;
     }
 
     public ResponseEntity<Boolean> deleteExpense(Long eventId, Long expenseId){

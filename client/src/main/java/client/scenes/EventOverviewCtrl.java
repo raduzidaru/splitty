@@ -8,10 +8,14 @@ import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.input.MouseButton;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 
 import java.net.URL;
 import java.util.List;
@@ -70,6 +74,12 @@ public class EventOverviewCtrl implements Initializable {
         this.expensesCtrl = expenses.getKey();
         this.expensesPane = (AnchorPane) expenses.getValue();
 
+        title.setOnMouseClicked(event1 -> {
+            if (event1.getButton() == MouseButton.PRIMARY && event1.getClickCount() == 2) {
+                editTitle();
+            }
+        });
+
         showParticipants();
     }
 
@@ -109,7 +119,11 @@ public class EventOverviewCtrl implements Initializable {
 
 
     public void sendInvites(){
-        //TODO: will open the invitation screen
+        try {
+            mainCtrl.showInvitationScreen(event);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public void getData(Event event){
@@ -118,5 +132,36 @@ public class EventOverviewCtrl implements Initializable {
         title.setText(this.event.getTitle());
         participantsCtrl.loadContents();
         expensesCtrl.loadContents();
+    }
+
+    public void editTitle(){
+        TextField textField = new TextField(title.getText());
+        textField.setOnAction(e -> {
+            try {
+                if (textField.getText().isEmpty()) {
+                    newEventAlert("A Title is required!");
+                    return;
+                }
+                title.setText(textField.getText());
+            } catch (Exception ex){
+                ex.printStackTrace();
+            }
+            VBox parent = (VBox) textField.getParent();
+            parent.getChildren().remove(textField);
+            parent.getChildren().add(title);
+            server.editEventTitle(this.event.getId(), title.getText());
+        });
+        VBox parent = (VBox) title.getParent();
+        parent.getChildren().remove(title);
+        parent.getChildren().add(textField);
+        textField.requestFocus();
+    }
+
+    private void newEventAlert(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error regarding event");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }
