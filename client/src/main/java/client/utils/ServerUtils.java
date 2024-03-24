@@ -77,22 +77,6 @@ public class ServerUtils {
 	}
 
 	public Expense editExpense(Long eventId, Long expenseId, Expense expense) {
-//		String queryParams =
-//				"?title=" + URLEncoder.encode(expense.getTitle(), StandardCharsets.UTF_8) +
-//						"&amount=" + expense.getAmount() +
-//						"&payer=" + expense.getPayer().getId() +
-//						"&event=" + eventId;
-//		if (expense.getOwingParticipants() != null && !expense.getOwingParticipants().isEmpty()) {
-//			String participants = expense.getOwingParticipants().stream()
-//					.map(User::getId)
-//					.map(String::valueOf)
-//					.collect(Collectors.joining(","));
-//			queryParams += "&owingParticipants=" +
-//					URLEncoder.encode(participants, StandardCharsets.UTF_8);
-//		}
-//
-//		String url = SERVER + "api/v1/events/" + eventId + "/expenses/" + expenseId + queryParams;
-
 		return ClientBuilder.newClient(new ClientConfig())
 				.target(SERVER).path("api/v1/events/" + eventId + "/expenses/" + expenseId)
 				.request(APPLICATION_JSON)
@@ -100,4 +84,12 @@ public class ServerUtils {
 				.put(Entity.entity(expense, APPLICATION_JSON_TYPE), Expense.class);
 	}
 
+	public void editEventTitle(Long eventId, String newTitle) {
+		ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/v1/events/" + eventId)
+				.queryParam("title", newTitle)
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.put(Entity.text(""));
+	}
 }
