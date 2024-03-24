@@ -7,6 +7,7 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
@@ -46,6 +47,10 @@ public class StartScreenCtrl implements Initializable {
     public void createEvent(){
         try {
             String inputTitle = createTextBox.getText();
+            if (inputTitle.isEmpty()){
+                startScreenAlert("A Title is required!");
+                return;
+            }
             Event event = server.createEvent(inputTitle);
             recentlyViewed.addFirst(event);
             displayInViewList();
@@ -60,6 +65,11 @@ public class StartScreenCtrl implements Initializable {
         try {
             String inputCode = joinTextBox.getText();
             Event event = server.getEventByInviteCode(inputCode);
+            // TODO make changing the invite code not lead to duplicate entries
+            // since the invite code is different, the condition is false
+            // so the "duplicate" event doesn't get deleted
+            // but all events still point to the same one because the change
+            // is persisted to the db
             if (recentlyViewed.contains(event)){
                 recentlyViewed.remove(event);
             }
@@ -100,6 +110,14 @@ public class StartScreenCtrl implements Initializable {
         List<String> titles = recentlyViewed.stream().map(event -> event.getTitle()).toList();
         eventList.getItems().clear();
         eventList.getItems().addAll(titles);
+    }
+
+    private void startScreenAlert(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
 }

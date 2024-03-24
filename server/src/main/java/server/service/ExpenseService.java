@@ -25,7 +25,7 @@ public class ExpenseService {
         this.eventRepo = eventRepo;
     }
 
-    public ResponseEntity<List<Expense>> getExpenses(long eventId, String tag){
+    public ResponseEntity<List<Expense>> getExpenses(Long eventId, String tag){
         if (tag.isEmpty()) {
             if (eventRepo.existsById(eventId)) {
                 return ResponseEntity.ok(expenseRepo.findAllByEventId(eventId));
@@ -41,7 +41,7 @@ public class ExpenseService {
         }
     }
 
-    public ResponseEntity<Expense> getExpense(long eventId, long expenseId){
+    public ResponseEntity<Expense> getExpense(Long eventId, Long expenseId){
         if (!eventRepo.existsById(eventId)){
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
@@ -69,7 +69,7 @@ public class ExpenseService {
     }
 
     // should this method return the newly created expense?
-    public Expense createExpense(long eventId, Expense expense){
+    public Expense createExpense(Long eventId, Expense expense){
         Optional<Event> event = eventRepo.findById(eventId);
         if (event.isPresent()){
             expense.setEvent(event.get());
@@ -84,7 +84,7 @@ public class ExpenseService {
 
     // should this method return the new Expense?
     @Transactional
-    public ResponseEntity<Boolean> editExpense(long eventId, long expenseId,
+    public Expense editExpense(Long eventId, Long expenseId,
                                                Expense newExpense){
         if (!eventRepo.existsById(eventId)){
             throw new ResponseStatusException(
@@ -125,10 +125,10 @@ public class ExpenseService {
         oldExpense.setPayer(newExpense.getPayer());
         oldExpense.setTitle(newExpense.getTitle());
         oldExpense.setOwingParticipants(newExpense.getOwingParticipants());
-        return ResponseEntity.ok(oldExpense.equals(newExpense));
+        return oldExpense;
     }
 
-    public ResponseEntity<Boolean> deleteExpense(long eventId, long expenseId){
+    public ResponseEntity<Boolean> deleteExpense(Long eventId, Long expenseId){
         if (!eventRepo.existsById(eventId)){
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,

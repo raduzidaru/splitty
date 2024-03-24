@@ -111,6 +111,10 @@ public class Event {
         this.id = id;
     }
 
+    public void setInviteCode(String inviteCode) {
+        this.inviteCode = inviteCode;
+    }
+
     /**
      * Attempt to join a certain event using an invite-code
      * @param user the participant trying to connect

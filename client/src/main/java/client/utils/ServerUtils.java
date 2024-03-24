@@ -86,6 +86,14 @@ public class ServerUtils {
 
 	}
 
+	public Event resetInviteCode(long eventId){
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/v1/events/" + eventId + "/invite")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.put(Entity.entity(Event.class, APPLICATION_JSON_TYPE), Event.class);
+	}
+
 	public Expense editExpense(Long eventId, Long expenseId, Expense expense) {
 		return ClientBuilder.newClient(new ClientConfig())
 				.target(SERVER).path("api/v1/events/" + eventId + "/expenses/" + expenseId)
@@ -94,7 +102,17 @@ public class ServerUtils {
 				.put(Entity.entity(expense, APPLICATION_JSON_TYPE), Expense.class);
 	}
 
+	public void editEventTitle(Long eventId, String newTitle) {
+		ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/v1/events/" + eventId)
+				.queryParam("title", newTitle)
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.put(Entity.text(""));
+	}
+
 	private StompSession session = connect("ws://localhost:8080/websocket");
+
 	private StompSession connect(String url) {
 		var client = new StandardWebSocketClient();
 		var stomp = new WebSocketStompClient(client);
@@ -109,6 +127,7 @@ public class ServerUtils {
 		}
 		throw new IllegalStateException();
 	}
+
 	public <T> void registerForMessage(String dest, Class<T> type, Consumer<T> consumer){
 		session.subscribe(dest, new StompFrameHandler() {
 			@Override

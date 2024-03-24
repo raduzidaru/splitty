@@ -15,12 +15,7 @@
  */
 package client;
 
-import client.scenes.ContactDetailsCtrl;
-import client.scenes.EventOverviewCtrl;
-import client.scenes.ExpenseOverviewCtrl;
-import client.scenes.MainCtrl;
-import client.scenes.OpenDebtsCtrl;
-import client.scenes.StartScreenCtrl;
+import client.scenes.*;
 import com.google.inject.Binder;
 import com.google.inject.Module;
 import com.google.inject.Scopes;
@@ -35,5 +30,6 @@ public class MyModule implements Module {
         binder.bind(ExpenseOverviewCtrl.class).in(Scopes.SINGLETON);
         binder.bind(OpenDebtsCtrl.class).in(Scopes.SINGLETON);
         binder.bind(StartScreenCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(InvitationCtrl.class).in(Scopes.SINGLETON);
     }
 }

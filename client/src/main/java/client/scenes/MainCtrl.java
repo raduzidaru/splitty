@@ -18,7 +18,12 @@ package client.scenes;
 import client.MyFXML;
 import commons.Event;
 import commons.Expense;
+import javafx.event.EventHandler;
 import javafx.scene.Scene;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
+import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 
 public class MainCtrl {
@@ -38,8 +43,10 @@ public class MainCtrl {
     private Scene expenseOverview;
 
     private ContactDetailsCtrl contactDetailsCtrl;
-
     private Scene contactDetails;
+
+    private InvitationCtrl invitationCtrl;
+    private Scene invitation;
 
     public void initialize(Stage primaryStage, MyFXML fxml) {
         this.primaryStage = primaryStage;
@@ -69,8 +76,71 @@ public class MainCtrl {
         this.contactDetailsCtrl = contactDetails.getKey();
         this.contactDetails = new Scene(contactDetails.getValue());
 
+        var invitation = fxml.load(InvitationCtrl.class,
+                "client", "scenes", "Invitation.fxml");
+        this.invitationCtrl = invitation.getKey();
+        this.invitation = new Scene(invitation.getValue());
+
+        keyboardNavigation();
+
         showStartScreen();
         primaryStage.show();
+    }
+
+    // TODO expand
+    public void keyboardNavigation(){
+        this.invitation.addEventFilter(KeyEvent.KEY_PRESSED, new EventHandler<KeyEvent>() {
+            final KeyCombination shiftC = new KeyCodeCombination(KeyCode.C,
+                    KeyCombination.SHIFT_DOWN);
+            public void handle(KeyEvent ke) {
+                // escape goes back
+                if (ke.getCode() == KeyCode.ESCAPE) {
+                    System.out.println("Key Pressed: " + ke.getCode());
+                    invitationCtrl.back();
+                    ke.consume(); // <-- stops passing the event to next node
+                }
+
+                // shift + c copies the invite code to clipboard
+                if (shiftC.match(ke)) {
+                    System.out.println("Key Pressed: " + shiftC);
+                    invitationCtrl.copy();
+                    ke.consume(); // <-- stops passing the event to next node
+                }
+            }
+        });
+
+        this.expenseOverview.addEventFilter(KeyEvent.KEY_PRESSED, new EventHandler<KeyEvent>() {
+            public void handle(KeyEvent ke) {
+                // escape goes back
+                if (ke.getCode() == KeyCode.ESCAPE) {
+                    System.out.println("Key Pressed: " + ke.getCode());
+                    expenseOverviewCtrl.abortButtonClicked();
+                    ke.consume(); // <-- stops passing the event to next node
+                }
+            }
+        });
+
+        this.eventOverview.addEventFilter(KeyEvent.KEY_PRESSED, new EventHandler<KeyEvent>() {
+            public void handle(KeyEvent ke) {
+                // escape goes back
+                if (ke.getCode() == KeyCode.ESCAPE) {
+                    System.out.println("Key Pressed: " + ke.getCode());
+                    eventOverviewCtrl.back();
+                    ke.consume(); // <-- stops passing the event to next node
+                }
+            }
+        });
+
+        this.contactDetails.addEventFilter(KeyEvent.KEY_PRESSED, new EventHandler<KeyEvent>() {
+            public void handle(KeyEvent ke) {
+                // escape goes back
+                if (ke.getCode() == KeyCode.ESCAPE) {
+                    System.out.println("Key Pressed: " + ke.getCode());
+                    contactDetailsCtrl.abortView();
+                    ke.consume(); // <-- stops passing the event to next node
+                }
+            }
+        });
     }
 
     public void showContactDetails(Event event) {
@@ -110,5 +180,11 @@ public class MainCtrl {
         primaryStage.setTitle("Start Screen: Overview");
         startScreenCtrl.displayInViewList();
         primaryStage.setScene(startScreen);
+    }
+
+    public void showInvitationScreen(Event event){
+        primaryStage.setTitle("Event: Invitation Screen");
+        invitationCtrl.setEvent(event);
+        primaryStage.setScene(invitation);
     }
 }

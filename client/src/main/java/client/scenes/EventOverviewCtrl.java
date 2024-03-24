@@ -8,9 +8,12 @@ import jakarta.inject.Inject;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
 import javafx.scene.input.MouseButton;
+import javafx.scene.layout.AnchorPane;
 
 import java.net.URL;
 import java.util.*;
@@ -48,6 +51,11 @@ public class EventOverviewCtrl implements Initializable {
 
             }
         });
+        title.setOnMouseClicked(event1 -> {
+            if (event1.getButton() == MouseButton.PRIMARY && event1.getClickCount() == 2) {
+                editTitle();
+            }
+        });
     }
 
     public void back(){
@@ -58,7 +66,11 @@ public class EventOverviewCtrl implements Initializable {
         }
     }
     public void sendInvites(){
-        //TODO: will open the invitation screen
+        try {
+            mainCtrl.showInvitationScreen(event);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
     public void addExpense(){
         try {
@@ -92,6 +104,37 @@ public class EventOverviewCtrl implements Initializable {
         this.expenseList = server.getExpenses(event.getId());
         expenses.getItems().clear();
         expenses.getItems().addAll(this.expenseList);
+    }
+
+    public void editTitle(){
+        TextField textField = new TextField(title.getText());
+        textField.setOnAction(e -> {
+            try {
+                if (textField.getText().isEmpty()) {
+                    newEventAlert("A Title is required!");
+                    return;
+                }
+                title.setText(textField.getText());
+            } catch (Exception ex){
+                ex.printStackTrace();
+            }
+            AnchorPane parent = (AnchorPane) textField.getParent();
+            parent.getChildren().remove(textField);
+            parent.getChildren().add(title);
+            server.editEventTitle(this.event.getId(), title.getText());
+        });
+        AnchorPane parent = (AnchorPane) title.getParent();
+        parent.getChildren().remove(title);
+        parent.getChildren().add(textField);
+        textField.requestFocus();
+    }
+
+    private void newEventAlert(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error regarding event");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
     public void setup(){

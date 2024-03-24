@@ -55,7 +55,7 @@ public class ExpenseController {
 
     // edit expense
     @PutMapping("/{id}")
-    public ResponseEntity<Boolean> editExpense(@PathVariable("event_id") Long eventId,
+    public Expense editExpense(@PathVariable("event_id") Long eventId,
                                                @PathVariable("id") Long expenseId,
                                                @RequestBody Expense newExpense){
         return expenseService.editExpense(eventId, expenseId, newExpense);
