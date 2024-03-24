@@ -4,12 +4,10 @@ import client.components.ParticipantComponent;
 import client.utils.ServerUtils;
 import commons.Event;
 import commons.Expense;
-import commons.User;
 import jakarta.inject.Inject;
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
 
-import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
