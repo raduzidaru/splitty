@@ -46,6 +46,11 @@ public class StartScreenCtrl implements Initializable {
     public void createEvent(){
         try {
             String inputTitle = createTextBox.getText();
+            if (inputTitle.isEmpty()){
+                // TODO error to be thrown in this case
+                // I don't think we should have events with empty title
+                return;
+            }
             Event event = server.createEvent(inputTitle);
             recentlyViewed.addFirst(event);
             displayInViewList();
@@ -60,6 +65,11 @@ public class StartScreenCtrl implements Initializable {
         try {
             String inputCode = joinTextBox.getText();
             Event event = server.getEventByInviteCode(inputCode);
+            // TODO make changing the invite code not lead to duplicate entries
+            // since the invite code is different, the condition is false
+            // so the "duplicate" event doesn't get deleted
+            // but all events still point to the same one because the change
+            // is persisted to the db
             if (recentlyViewed.contains(event)){
                 recentlyViewed.remove(event);
             }
