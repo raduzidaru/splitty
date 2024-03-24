@@ -47,8 +47,8 @@ public class StartScreenCtrl implements Initializable {
     public void createEvent(){
         try {
             String inputTitle = createTextBox.getText();
-            if(inputTitle.isEmpty()){
-                StartScreenAlert("A Title is required!");
+            if (inputTitle.isEmpty()){
+                startScreenAlert("A Title is required!");
                 return;
             }
             Event event = server.createEvent(inputTitle);
@@ -107,7 +107,7 @@ public class StartScreenCtrl implements Initializable {
         eventList.getItems().addAll(titles);
     }
 
-    private void StartScreenAlert(String message) {
+    private void startScreenAlert(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Error");
         alert.setHeaderText(null);

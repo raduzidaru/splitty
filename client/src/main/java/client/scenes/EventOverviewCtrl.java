@@ -108,9 +108,8 @@ public class EventOverviewCtrl implements Initializable {
                     newEventAlert("A Title is required!");
                     return;
                 }
-                    title.setText(textField.getText());
-            }
-            catch (Exception ex){
+                title.setText(textField.getText());
+            } catch (Exception ex){
                 ex.printStackTrace();
             }
             AnchorPane parent = (AnchorPane) textField.getParent();
