@@ -1,7 +1,7 @@
 package client.scenes;
 
 import client.components.ParticipantComponent;
-import client.components.ParticipantCreate;
+import client.components.ParticipantCreateModal;
 import client.utils.ServerUtils;
 import commons.Event;
 import commons.User;
@@ -36,7 +36,7 @@ public class EventParticipantsCtrl {
     }
 
     public void addParticipant(){
-        mainCtrl.createPopup(new ParticipantCreate(this.mainCtrl, this));
+        mainCtrl.createModal(new ParticipantCreateModal(this.mainCtrl, this));
     }
 
     public void loadContents() {

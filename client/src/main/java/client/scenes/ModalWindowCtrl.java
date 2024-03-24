@@ -4,14 +4,14 @@ import jakarta.inject.Inject;
 import javafx.fxml.FXML;
 import javafx.scene.layout.AnchorPane;
 
-public class PopupWindowCtrl {
+public class ModalWindowCtrl {
     private MainCtrl mainCtrl;
 
     @FXML
     private AnchorPane body;
 
     @Inject
-    public PopupWindowCtrl(MainCtrl mainCtrl) {
+    public ModalWindowCtrl(MainCtrl mainCtrl) {
         this.mainCtrl = mainCtrl;
     }
 
@@ -20,7 +20,7 @@ public class PopupWindowCtrl {
     }
 
     public void close() {
-        mainCtrl.closePopup();
+        mainCtrl.closeModal();
     }
 
     @FXML

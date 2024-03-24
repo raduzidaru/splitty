@@ -11,7 +11,7 @@ import javafx.scene.layout.AnchorPane;
 
 import java.io.IOException;
 
-public class ParticipantCreate extends AnchorPane {
+public class ParticipantCreateModal extends AnchorPane {
     private final MainCtrl mainCtrl;
     private final EventParticipantsCtrl eventCtrl;
 
@@ -24,12 +24,12 @@ public class ParticipantCreate extends AnchorPane {
     @FXML
     private TextField bicInput;
 
-    public ParticipantCreate(MainCtrl mainctrl, EventParticipantsCtrl eventCtrl) {
+    public ParticipantCreateModal(MainCtrl mainctrl, EventParticipantsCtrl eventCtrl) {
         this.mainCtrl = mainctrl;
         this.eventCtrl = eventCtrl;
 
         FXMLLoader fxmlLoader = new FXMLLoader(
-                getClass().getResource("/client/components/ParticipantCreate.fxml"));
+                getClass().getResource("/client/components/ParticipantCreateModal.fxml"));
         fxmlLoader.setRoot(this);
         fxmlLoader.setController(this);
 
@@ -48,6 +48,6 @@ public class ParticipantCreate extends AnchorPane {
         user.setBankDetails(bankDetails);
         System.out.println(user);
 
-        this.mainCtrl.closePopup();
+        this.mainCtrl.closeModal();
     }
 }

@@ -29,9 +29,9 @@ public class MainCtrl {
     private Stage primaryStage;
     private MyFXML loader;
 
-    private PopupWindowCtrl popupWindowCtrl;
+    private ModalWindowCtrl popupWindowCtrl;
     private Scene popupWindow;
-    private Parent activePopup;
+    private Parent activeModal;
 
     private StartScreenCtrl startScreenCtrl;
     private Scene startScreen;
@@ -53,8 +53,8 @@ public class MainCtrl {
         this.primaryStage = primaryStage;
         this.loader = fxml;
 
-        var popupWindow = fxml.loadPair(PopupWindowCtrl.class,
-                "client", "scenes", "PopupWindow.fxml");
+        var popupWindow = fxml.loadPair(ModalWindowCtrl.class,
+                "client", "scenes", "ModalWindow.fxml");
         this.popupWindowCtrl = popupWindow.getKey();
         this.popupWindow = new Scene(popupWindow.getValue());
 
@@ -86,7 +86,7 @@ public class MainCtrl {
         // Close popups by pressing ESC
         primaryStage.addEventFilter(KeyEvent.KEY_PRESSED, (KeyEvent event) -> {
             if (event.getCode() == KeyCode.ESCAPE) {
-                boolean closed = closePopup();
+                boolean closed = closeModal();
                 // Only stop further event propagation when a popup was closed
                 if (closed) event.consume();
             }
@@ -100,26 +100,26 @@ public class MainCtrl {
         return loader;
     }
 
-    public void createPopup(AnchorPane component) {
-        closePopup();
+    public void createModal(AnchorPane component) {
+        closeModal();
 
         popupWindowCtrl.setBody(component);
-        activePopup = popupWindow.getRoot();
+        activeModal = popupWindow.getRoot();
 
         AnchorPane root = (AnchorPane) primaryStage.getScene().getRoot();
-        root.getChildren().add(activePopup);
+        root.getChildren().add(activeModal);
     }
 
-    public boolean closePopup() {
-        if (activePopup == null) return false;
+    public boolean closeModal() {
+        if (activeModal == null) return false;
         AnchorPane root = (AnchorPane) primaryStage.getScene().getRoot();
-        boolean result = root.getChildren().remove(activePopup);
-        activePopup = null;
+        boolean result = root.getChildren().remove(activeModal);
+        activeModal = null;
         return result;
     }
 
     public void setScene(Scene scene) {
-        closePopup();
+        closeModal();
         primaryStage.setScene(scene);
     }
 
