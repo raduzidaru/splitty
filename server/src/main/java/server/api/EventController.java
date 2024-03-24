@@ -56,7 +56,7 @@ public class EventController {
     //Example localhost:8080/api/v1/events/1
     @GetMapping("/{id}")
     public ResponseEntity<Event> getById(
-            @PathVariable("id") long eventId
+            @PathVariable("id") Long eventId
     ) {
         Event event = eventService.getById(eventId);
         return ResponseEntity.ok(event);
@@ -65,7 +65,7 @@ public class EventController {
     // Example: localhost:8080/api/v1/events/1?title=exampleUpdate
     @PutMapping("/{id}")
     public ResponseEntity<Event> updateEvent(
-            @PathVariable("id") long eventId,
+            @PathVariable("id") Long eventId,
             @RequestParam(required = false) String title
     ){
         Event event = eventService.updateEvent(eventId, title);
@@ -75,7 +75,7 @@ public class EventController {
     //does not work yet due to "Referential integrity constraint violation"
     @DeleteMapping("/{id}")
     public ResponseEntity<Boolean> deleteEvent(
-            @PathVariable("id") long eventId
+            @PathVariable("id") Long eventId
     ){
         eventService.deleteEvent(eventId);
         return ResponseEntity.ok(true);
@@ -83,23 +83,23 @@ public class EventController {
 
     @GetMapping("/{id}/users")
     public List<User> getParticipants(
-            @PathVariable("id") long eventId
+            @PathVariable("id") Long eventId
     ) {
         return eventService.getParticipants(eventId);
     }
 
     @PostMapping("/{id}/users/{userId}")
     public Event addParticipant(
-            @PathVariable("id") long eventId,
-            @PathVariable("userId") long userId
+            @PathVariable("id") Long eventId,
+            @PathVariable("userId") Long userId
     ) {
         return eventService.addParticipant(eventId, userId);
     }
 
     @DeleteMapping("/{id}/users/{userId}")
     public Event removeParticipant(
-            @PathVariable("id") long eventId,
-            @PathVariable("userId") long userId
+            @PathVariable("id") Long eventId,
+            @PathVariable("userId") Long userId
     ) {
         return eventService.removeParticipant(eventId, userId);
     }
@@ -113,7 +113,7 @@ public class EventController {
 
     @PutMapping("/{id}/invite")
     public Event resetInviteCode(
-            @PathVariable("id") long eventId,
+            @PathVariable("id") Long eventId,
             @RequestParam(value = "length", required = false, defaultValue = "8") int length
     ) {
         return eventService.resetInviteCode(eventId, length);

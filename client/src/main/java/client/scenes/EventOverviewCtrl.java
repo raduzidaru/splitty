@@ -5,6 +5,7 @@ import commons.Event;
 import commons.Expense;
 import commons.User;
 import jakarta.inject.Inject;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
@@ -15,12 +16,12 @@ import javafx.scene.input.MouseButton;
 import javafx.scene.layout.AnchorPane;
 
 import java.net.URL;
-import java.util.List;
-import java.util.ResourceBundle;
+import java.util.*;
 
 public class EventOverviewCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
+    private Set<Long> initializedEvents;
     @FXML
     private Event event;
     @FXML
@@ -37,6 +38,7 @@ public class EventOverviewCtrl implements Initializable {
     public EventOverviewCtrl(ServerUtils server, MainCtrl mainCtrl) {
         this.server = server;
         this.mainCtrl = mainCtrl;
+        this.initializedEvents = new HashSet<>();
     }
 
     @Override
@@ -133,5 +135,18 @@ public class EventOverviewCtrl implements Initializable {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+    public void setup(){
+        if (!this.initializedEvents.contains(event.getId())) {
+            server.registerForMessage("/topic/" + event.getId() + "/expenses", Expense.class, e -> {
+                Platform.runLater(() -> {
+                    if (!expenses.getItems().contains(e)) {
+                        expenses.getItems().add(e);
+                    }
+                });
+            });
+            this.initializedEvents.add(event.getId());
+        }
     }
 }

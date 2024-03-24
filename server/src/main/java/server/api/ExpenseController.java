@@ -3,6 +3,8 @@ package server.api;
 import commons.Expense;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.messaging.handler.annotation.MessageMapping;
+import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.web.bind.annotation.*;
 import server.service.ExpenseService;
 
@@ -64,5 +66,12 @@ public class ExpenseController {
     public ResponseEntity<Boolean> deleteExpense(@PathVariable("event_id") Long eventId,
                                                  @PathVariable("id") Long expenseId){
         return expenseService.deleteExpense(eventId, expenseId);
+    }
+
+    @MessageMapping("/{event1_id}/expenses") // app/{event1_id}/expenses
+    @SendTo("/topic/{event1_id}/expenses")
+    public Expense addMessage(Expense e){ // the second parameter here causes trouble
+        createExpense(e.getEvent().getId(),e);
+        return e;
     }
 }
