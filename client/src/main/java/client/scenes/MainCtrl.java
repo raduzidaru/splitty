@@ -18,7 +18,12 @@ package client.scenes;
 import client.MyFXML;
 import commons.Event;
 import commons.Expense;
+import javafx.event.EventHandler;
 import javafx.scene.Scene;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
+import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 
 public class MainCtrl {
@@ -75,6 +80,28 @@ public class MainCtrl {
                 "client", "scenes", "Invitation.fxml");
         this.invitationCtrl = invitation.getKey();
         this.invitation = new Scene(invitation.getValue());
+        // keyboard navigation example
+        // later, this should probably be moved somewhere else
+        // TODO expand later
+        this.invitation.addEventFilter(KeyEvent.KEY_PRESSED, new EventHandler<KeyEvent>() {
+            final KeyCombination SHIFT_C = new KeyCodeCombination(KeyCode.C,
+                    KeyCombination.SHIFT_DOWN);
+            public void handle(KeyEvent ke) {
+                // escape goes back
+                if (ke.getCode() == KeyCode.ESCAPE) {
+                    System.out.println("Key Pressed: " + ke.getCode());
+                    invitationCtrl.back();
+                    ke.consume(); // <-- stops passing the event to next node
+                }
+
+                // shift + c copies the invite code to clipboard
+                if (SHIFT_C.match(ke)) {
+                    System.out.println("Key Pressed: " + SHIFT_C);
+                    invitationCtrl.copy();
+                    ke.consume(); // <-- stops passing the event to next node
+                }
+            }
+        });
 
         showStartScreen();
         primaryStage.show();
