@@ -38,8 +38,10 @@ public class MainCtrl {
     private Scene expenseOverview;
 
     private ContactDetailsCtrl contactDetailsCtrl;
-
     private Scene contactDetails;
+
+    private InvitationCtrl invitationCtrl;
+    private Scene invitation;
 
     public void initialize(Stage primaryStage, MyFXML fxml) {
         this.primaryStage = primaryStage;
@@ -68,6 +70,11 @@ public class MainCtrl {
                 "client", "scenes", "ContactDetails.fxml");
         this.contactDetailsCtrl = contactDetails.getKey();
         this.contactDetails = new Scene(contactDetails.getValue());
+
+        var invitation = fxml.load(InvitationCtrl.class,
+                "client", "scenes", "Invitation.fxml");
+        this.invitationCtrl = invitation.getKey();
+        this.invitation = new Scene(invitation.getValue());
 
         showStartScreen();
         primaryStage.show();
@@ -109,5 +116,11 @@ public class MainCtrl {
         primaryStage.setTitle("Start Screen: Overview");
         startScreenCtrl.displayInViewList();
         primaryStage.setScene(startScreen);
+    }
+
+    public void showInvitationScreen(Event event){
+        primaryStage.setTitle("Event: Invitation Screen");
+        invitationCtrl.setEvent(event);
+        primaryStage.setScene(invitation);
     }
 }
