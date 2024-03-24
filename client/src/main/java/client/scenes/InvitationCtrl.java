@@ -3,10 +3,15 @@ package client.scenes;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Event;
+import commons.User;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TextArea;
 import javafx.scene.input.Clipboard;
 import javafx.scene.input.ClipboardContent;
+
+import java.util.HashSet;
+import java.util.Set;
 
 public class InvitationCtrl {
     private MainCtrl mainCtrl;
@@ -37,6 +42,10 @@ public class InvitationCtrl {
         ClipboardContent content = new ClipboardContent();
         content.putString(event.getInviteCode());
         clipboard.setContent(content);
+
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Code copied to clipboard");
+        alert.show();
     }
 
     public void generateNewInviteCode(){
@@ -45,6 +54,10 @@ public class InvitationCtrl {
     }
 
     public void sendInviteCode(){
+        Set<String> email = new HashSet<>();
+        for (User u: event.getUsers()){
+            email.add(u.getEmail());
+        }
         // TODO sent invite code to all participants' email addresses
     }
 
