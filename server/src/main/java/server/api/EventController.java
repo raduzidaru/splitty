@@ -72,13 +72,6 @@ public class EventController {
         return ResponseEntity.ok(event);
     }
 
-    @PutMapping("/{id}/")
-    public ResponseEntity<Event> updateEvent(@PathVariable("id") long eventId,
-                                             @RequestBody Event event){
-        Event e = eventService.updateEvent(eventId, event);
-        return ResponseEntity.ok(e);
-    }
-
     //does not work yet due to "Referential integrity constraint violation"
     @DeleteMapping("/{id}")
     public ResponseEntity<Boolean> deleteEvent(

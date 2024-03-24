@@ -58,9 +58,8 @@ public class InvitationCtrl implements Initializable {
     }
 
     public void generateNewInviteCode(){
-        event.generateNewInviteCode(8); // length is hard coded here, probably not good
-        inviteCodeField.setText(event.getInviteCode());
-        server.updateEvent(event);
+        Event e = server.resetInviteCode(event.getId());
+        this.setEvent(e);
     }
 
     public void sendInviteCode(){
