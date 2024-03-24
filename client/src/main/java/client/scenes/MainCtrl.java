@@ -80,9 +80,15 @@ public class MainCtrl {
                 "client", "scenes", "Invitation.fxml");
         this.invitationCtrl = invitation.getKey();
         this.invitation = new Scene(invitation.getValue());
-        // keyboard navigation example
-        // later, this should probably be moved somewhere else
-        // TODO expand later
+
+        keyboardNavigation();
+
+        showStartScreen();
+        primaryStage.show();
+    }
+
+    // TODO expand
+    public void keyboardNavigation(){
         this.invitation.addEventFilter(KeyEvent.KEY_PRESSED, new EventHandler<KeyEvent>() {
             final KeyCombination SHIFT_C = new KeyCodeCombination(KeyCode.C,
                     KeyCombination.SHIFT_DOWN);
@@ -103,8 +109,38 @@ public class MainCtrl {
             }
         });
 
-        showStartScreen();
-        primaryStage.show();
+        this.expenseOverview.addEventFilter(KeyEvent.KEY_PRESSED, new EventHandler<KeyEvent>() {
+            public void handle(KeyEvent ke) {
+                // escape goes back
+                if (ke.getCode() == KeyCode.ESCAPE) {
+                    System.out.println("Key Pressed: " + ke.getCode());
+                    expenseOverviewCtrl.abortButtonClicked();
+                    ke.consume(); // <-- stops passing the event to next node
+                }
+            }
+        });
+
+        this.eventOverview.addEventFilter(KeyEvent.KEY_PRESSED, new EventHandler<KeyEvent>() {
+            public void handle(KeyEvent ke) {
+                // escape goes back
+                if (ke.getCode() == KeyCode.ESCAPE) {
+                    System.out.println("Key Pressed: " + ke.getCode());
+                    eventOverviewCtrl.back();
+                    ke.consume(); // <-- stops passing the event to next node
+                }
+            }
+        });
+
+        this.contactDetails.addEventFilter(KeyEvent.KEY_PRESSED, new EventHandler<KeyEvent>() {
+            public void handle(KeyEvent ke) {
+                // escape goes back
+                if (ke.getCode() == KeyCode.ESCAPE) {
+                    System.out.println("Key Pressed: " + ke.getCode());
+                    contactDetailsCtrl.abortView();
+                    ke.consume(); // <-- stops passing the event to next node
+                }
+            }
+        });
     }
 
     public void showContactDetails(Event event) {
