@@ -43,7 +43,8 @@ public class ParticipantCreate extends AnchorPane {
     public void submit() {
         // TODO: Add participant
         User user = new User(nameInput.getText(), mailInput.getText());
-        BankDetails bankDetails = new BankDetails(user.getName(), ibanInput.getText(), bicInput.getText());
+        BankDetails bankDetails = new BankDetails(
+                user.getName(), ibanInput.getText(), bicInput.getText());
         user.setBankDetails(bankDetails);
         System.out.println(user);
 

@@ -1,9 +1,7 @@
 package client.scenes;
 
-import client.components.ParticipantComponent;
 import client.utils.ServerUtils;
 import commons.Event;
-import commons.Expense;
 import jakarta.inject.Inject;
 import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
