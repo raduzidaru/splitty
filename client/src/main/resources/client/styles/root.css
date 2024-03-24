@@ -12,6 +12,18 @@
     -fx-background-color: #c0c0c0;
 }
 
+.button-blue {
+    -fx-padding: 0;
+    -fx-background-radius: 8;
+    -fx-background-color: #2675BD;
+    -fx-text-fill: white;
+}
+
+.button-blue:hover {
+    -fx-background-color: #1C5488;
+}
+
+
 .tab-button {
     -fx-background-radius: 0;
     -fx-background-color: 0;

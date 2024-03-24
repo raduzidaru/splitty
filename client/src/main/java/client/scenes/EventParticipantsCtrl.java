@@ -1,6 +1,7 @@
 package client.scenes;
 
 import client.components.ParticipantComponent;
+import client.components.ParticipantCreate;
 import client.utils.ServerUtils;
 import commons.Event;
 import commons.User;
@@ -35,11 +36,7 @@ public class EventParticipantsCtrl {
     }
 
     public void addParticipant(){
-        try {
-            mainCtrl.showContactDetails(getEvent());
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        mainCtrl.createPopup(new ParticipantCreate(this.mainCtrl, this));
     }
 
     public void loadContents() {

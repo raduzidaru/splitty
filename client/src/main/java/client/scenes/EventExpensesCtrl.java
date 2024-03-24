@@ -3,6 +3,7 @@ package client.scenes;
 import client.components.ParticipantComponent;
 import client.utils.ServerUtils;
 import commons.Event;
+import commons.Expense;
 import jakarta.inject.Inject;
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
@@ -27,7 +28,19 @@ public class EventExpensesCtrl {
     }
 
     public void addExpense(){
-        // TODO
+        try {
+            mainCtrl.showExpenseOverview(getEvent());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void editExpense(Expense expense){
+        try {
+            mainCtrl.showExpenseOverviewWithData(getEvent(), expense);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public void loadContents() {

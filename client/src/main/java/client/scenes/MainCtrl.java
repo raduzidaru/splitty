@@ -18,12 +18,22 @@ package client.scenes;
 import client.MyFXML;
 import commons.Event;
 import commons.Expense;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.stage.Popup;
 import javafx.stage.Stage;
 
 public class MainCtrl {
     private Stage primaryStage;
     private MyFXML loader;
+
+    private PopupWindowCtrl popupWindowCtrl;
+    private Scene popupWindow;
+    private Parent activePopup;
 
     private StartScreenCtrl startScreenCtrl;
     private Scene startScreen;
@@ -44,6 +54,11 @@ public class MainCtrl {
     public void initialize(Stage primaryStage, MyFXML fxml) {
         this.primaryStage = primaryStage;
         this.loader = fxml;
+
+        var popupWindow = fxml.loadPair(PopupWindowCtrl.class,
+                "client", "scenes", "PopupWindow.fxml");
+        this.popupWindowCtrl = popupWindow.getKey();
+        this.popupWindow = new Scene(popupWindow.getValue());
 
         var eventOverview = fxml.loadPair(EventOverviewCtrl.class,
                 "client", "scenes", "EventOverview.fxml");
@@ -70,6 +85,15 @@ public class MainCtrl {
         this.contactDetailsCtrl = contactDetails.getKey();
         this.contactDetails = new Scene(contactDetails.getValue());
 
+        // Close popups by pressing ESC
+        primaryStage.addEventFilter(KeyEvent.KEY_PRESSED, (KeyEvent event) -> {
+            if (event.getCode() == KeyCode.ESCAPE) {
+                boolean closed = closePopup();
+                // Only stop further event propagation when a popup was closed
+                if (closed) event.consume();
+            }
+        });
+
         showStartScreen();
         primaryStage.show();
     }
@@ -78,41 +102,63 @@ public class MainCtrl {
         return loader;
     }
 
+    public void createPopup(AnchorPane component) {
+        closePopup();
+
+        popupWindowCtrl.setBody(component);
+        activePopup = popupWindow.getRoot();
+
+        AnchorPane root = (AnchorPane) primaryStage.getScene().getRoot();
+        root.getChildren().add(activePopup);
+    }
+
+    public boolean closePopup() {
+        if (activePopup == null) return false;
+        AnchorPane root = (AnchorPane) primaryStage.getScene().getRoot();
+        boolean result = root.getChildren().remove(activePopup);
+        activePopup = null;
+        return result;
+    }
+
+    public void setScene(Scene scene) {
+        closePopup();
+        primaryStage.setScene(scene);
+    }
+
+    public void setScene(Scene scene, String title) {
+        setScene(scene);
+        primaryStage.setTitle(title);
+    }
+
     public void showContactDetails(Event event) {
-        primaryStage.setTitle("Contact: Details");
         contactDetailsCtrl.setEventData(event);
-        primaryStage.setScene(contactDetails);
+        setScene(contactDetails, "Contact: Details");
     }
 
     //TODO: include Event event as parameter that will come
     // from the starter screen when we have it
     public void showEventOverview(Event event){
-        primaryStage.setTitle("Event: Showing Event Details");
         eventOverviewCtrl.getData(event);
-        primaryStage.setScene(eventOverview);
+        setScene(eventOverview, "Event: Showing Event Details");
     }
 
     public void showOpenDebts() {
-        primaryStage.setTitle("Event: Showing Open Debts");
         // TODO: Load data into scene
-        primaryStage.setScene(openDebts);
+        setScene(openDebts, "Event: Showing Open Debts");
     }
 
     public void showExpenseOverview(Event event){
-        primaryStage.setTitle("Expense: Adding Expense");
         expenseOverviewCtrl.setEventData(event, null);
-        primaryStage.setScene(expenseOverview);
+        setScene(expenseOverview, "Expense: Adding Expense");
     }
 
     public void showExpenseOverviewWithData(Event event, Expense expense){
-        primaryStage.setTitle("Expense: Editing Expense");
         expenseOverviewCtrl.setEventData(event, expense);
-        primaryStage.setScene(expenseOverview);
+        setScene(expenseOverview, "Expense: Editing Expense");
     }
 
     public void showStartScreen(){
-        primaryStage.setTitle("Start Screen: Overview");
         startScreenCtrl.displayInViewList();
-        primaryStage.setScene(startScreen);
+        setScene(startScreen, "Start Screen: Overview");
     }
 }

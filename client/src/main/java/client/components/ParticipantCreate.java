@@ -1,0 +1,52 @@
+package client.components;
+
+import client.scenes.EventParticipantsCtrl;
+import client.scenes.MainCtrl;
+import commons.BankDetails;
+import commons.User;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
+
+import java.io.IOException;
+
+public class ParticipantCreate extends AnchorPane {
+    private final MainCtrl mainCtrl;
+    private final EventParticipantsCtrl eventCtrl;
+
+    @FXML
+    private TextField nameInput;
+    @FXML
+    private TextField mailInput;
+    @FXML
+    private TextField ibanInput;
+    @FXML
+    private TextField bicInput;
+
+    public ParticipantCreate(MainCtrl mainctrl, EventParticipantsCtrl eventCtrl) {
+        this.mainCtrl = mainctrl;
+        this.eventCtrl = eventCtrl;
+
+        FXMLLoader fxmlLoader = new FXMLLoader(
+                getClass().getResource("/client/components/ParticipantCreate.fxml"));
+        fxmlLoader.setRoot(this);
+        fxmlLoader.setController(this);
+
+        try {
+            fxmlLoader.load();
+        } catch (IOException exception) {
+            throw new RuntimeException(exception);
+        }
+    }
+
+    public void submit() {
+        // TODO: Add participant
+        User user = new User(nameInput.getText(), mailInput.getText());
+        BankDetails bankDetails = new BankDetails(user.getName(), ibanInput.getText(), bicInput.getText());
+        user.setBankDetails(bankDetails);
+        System.out.println(user);
+
+        this.mainCtrl.closePopup();
+    }
+}

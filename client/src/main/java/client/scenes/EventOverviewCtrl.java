@@ -1,5 +1,6 @@
 package client.scenes;
 
+import client.components.ParticipantComponent;
 import client.utils.ServerUtils;
 import commons.Event;
 import commons.Expense;
@@ -104,29 +105,6 @@ public class EventOverviewCtrl implements Initializable {
 
     public void sendInvites(){
         //TODO: will open the invitation screen
-    }
-    public void addExpense(){
-        try {
-            mainCtrl.showExpenseOverview(event);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    public void editExpense(Expense expense){
-        try {
-            mainCtrl.showExpenseOverviewWithData(event, expense);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    public void addParticipant(){
-        try {
-            mainCtrl.showContactDetails(event);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
 
     public void getData(Event event){
