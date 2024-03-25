@@ -94,6 +94,10 @@ public class EventOverviewCtrl implements Initializable {
         return expenses;
     }
 
+    public void addExpense(Expense e){
+        expenses.add(e);
+    }
+
     public void back(){
         try {
             mainCtrl.showStartScreen();
@@ -170,13 +174,7 @@ public class EventOverviewCtrl implements Initializable {
 
     public void setup(){
         if (!this.initializedEvents.contains(event.getId())) {
-            server.registerForMessage("/topic/" + event.getId() + "/expenses", Expense.class, e -> {
-                Platform.runLater(() -> {
-                    if (!expenses.contains(e)) {
-                        expenses.add(e);
-                    }
-                });
-            });
+            expensesCtrl.expenseSetup();
             this.initializedEvents.add(event.getId());
         }
     }

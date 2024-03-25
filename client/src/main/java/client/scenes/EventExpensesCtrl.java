@@ -5,6 +5,7 @@ import client.utils.ServerUtils;
 import commons.Event;
 import commons.Expense;
 import jakarta.inject.Inject;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
 
@@ -60,5 +61,19 @@ public class EventExpensesCtrl {
             expenses.add(item);
         }
         container.getChildren().setAll(expenses);
+    }
+
+    public void expenseSetup() {
+        server.registerForMessage("/topic/" + this.getEvent().getId() + "/expenses", Expense.class, e -> {
+            Platform.runLater(() -> {
+                if (!this.getExpenses().contains(e)) {
+                    ParticipantComponent item = new ParticipantComponent();
+                    item.setPrimaryText(e.getTitle());
+                    item.setSecondaryText("Paid by " + e.getPayer().getName());
+                    item.setValue(e.getAmount());
+                    container.getChildren().add(item);
+                }
+            });
+        });
     }
 }
