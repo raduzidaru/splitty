@@ -4,6 +4,7 @@ import client.utils.ServerUtils;
 import commons.Event;
 import commons.Expense;
 import jakarta.inject.Inject;
+import javafx.application.Platform;
 import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -18,8 +19,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 import java.net.URL;
-import java.util.List;
-import java.util.ResourceBundle;
+import java.util.*;
 
 public class EventOverviewCtrl implements Initializable {
     private final ServerUtils server;
@@ -27,6 +27,8 @@ public class EventOverviewCtrl implements Initializable {
 
     private static final PseudoClass SELECTED_PSEUDO_CLASS =
             PseudoClass.getPseudoClass("selected");
+
+    private Set<Long> initializedEvents;
 
     private Event event;
     private List<Expense> expenses;
@@ -52,6 +54,7 @@ public class EventOverviewCtrl implements Initializable {
     public EventOverviewCtrl(ServerUtils server, MainCtrl mainCtrl) {
         this.server = server;
         this.mainCtrl = mainCtrl;
+        this.initializedEvents = new HashSet<>();
     }
 
     @Override
@@ -163,5 +166,18 @@ public class EventOverviewCtrl implements Initializable {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+    public void setup(){
+        if (!this.initializedEvents.contains(event.getId())) {
+            server.registerForMessage("/topic/" + event.getId() + "/expenses", Expense.class, e -> {
+                Platform.runLater(() -> {
+                    if (!expenses.contains(e)) {
+                        expenses.add(e);
+                    }
+                });
+            });
+            this.initializedEvents.add(event.getId());
+        }
     }
 }

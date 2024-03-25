@@ -99,6 +99,7 @@ public class ExpenseOverviewCtrl implements Initializable{
             newExpense.setOwingParticipants(event.getUsers());
         }
         Expense e = server.addExpense(event.getId(), newExpense);
+        server.send("/app/" + event.getId() + "/expenses", e);
         event.addExpense(e);
 
     }

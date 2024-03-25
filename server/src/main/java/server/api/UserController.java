@@ -40,14 +40,14 @@ public class UserController {
 
     @GetMapping("/{id}")
     public User getUserById(
-            @PathVariable("id") long userId
+            @PathVariable("id") Long userId
     ) {
         return userService.getUserById(userId);
     }
 
     @PutMapping("/{id}")
     public User updateUser(
-            @PathVariable("id") long userId,
+            @PathVariable("id") Long userId,
             @RequestBody(required = true) User user
     ) {
         return userService.updateUser(userId, user);
@@ -55,7 +55,7 @@ public class UserController {
 
     @DeleteMapping("/{id}")
     public boolean deleteUser(
-            @PathVariable("id") long userId
+            @PathVariable("id") Long userId
     ) {
         return userService.deleteUser(userId);
     }

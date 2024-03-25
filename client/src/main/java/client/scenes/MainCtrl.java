@@ -201,10 +201,9 @@ public class MainCtrl {
         setScene(contactDetails, "Contact: Details");
     }
 
-    //TODO: include Event event as parameter that will come
-    // from the starter screen when we have it
     public void showEventOverview(Event event){
         eventOverviewCtrl.getData(event);
+        eventOverviewCtrl.setup();
         setScene(eventOverview, "Event: Showing Event Details");
     }
 
