@@ -64,16 +64,17 @@ public class EventExpensesCtrl {
     }
 
     public void expenseSetup() {
-        server.registerForMessage("/topic/" + this.getEvent().getId() + "/expenses", Expense.class, e -> {
-            Platform.runLater(() -> {
-                if (!this.getExpenses().contains(e)) {
-                    ParticipantComponent item = new ParticipantComponent();
-                    item.setPrimaryText(e.getTitle());
-                    item.setSecondaryText("Paid by " + e.getPayer().getName());
-                    item.setValue(e.getAmount());
-                    container.getChildren().add(item);
-                }
+        server.registerForMessage("/topic/" + this.getEvent().getId() + "/expenses", Expense.class,
+                e -> {
+                Platform.runLater(() -> {
+                    if (!this.getExpenses().contains(e)) {
+                        ParticipantComponent item = new ParticipantComponent();
+                        item.setPrimaryText(e.getTitle());
+                        item.setSecondaryText("Paid by " + e.getPayer().getName());
+                        item.setValue(e.getAmount());
+                        container.getChildren().add(item);
+                    }
+                });
             });
-        });
     }
 }
