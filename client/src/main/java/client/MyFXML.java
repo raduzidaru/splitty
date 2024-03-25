@@ -40,13 +40,24 @@ public class MyFXML {
         return injector;
     }
 
-    public <T> Pair<T, Parent> load(Class<T> c, String... parts) {
+    public <T> Pair<T, Parent> loadPair(Class<T> c, String... parts) {
         try {
             var loader = new FXMLLoader(getLocation(parts), null, null,
                     new MyFactory(), StandardCharsets.UTF_8);
             Parent parent = loader.load();
             T ctrl = loader.getController();
             return new Pair<>(ctrl, parent);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public <T extends Parent> T loadComponent(T component, String... parts) {
+        try {
+            var loader = new FXMLLoader(getLocation(parts));
+            loader.setRoot(component);
+            loader.setController(component);
+            return loader.load();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

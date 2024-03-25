@@ -20,6 +20,7 @@ import java.util.Set;
 public class ExpenseOverviewCtrl implements Initializable{
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
+    private final EventOverviewCtrl eventCtrl;
 
     @FXML
     private ComboBox<User> whoPaidComboBox;
@@ -47,9 +48,10 @@ public class ExpenseOverviewCtrl implements Initializable{
 
 
     @Inject
-    public ExpenseOverviewCtrl(ServerUtils server, MainCtrl mainCtrl) {
+    public ExpenseOverviewCtrl(ServerUtils server, MainCtrl mainCtrl, EventOverviewCtrl eventCtrl) {
         this.server = server;
         this.mainCtrl = mainCtrl;
+        this.eventCtrl = eventCtrl;
     }
 
     public void addExpense() {
@@ -101,7 +103,7 @@ public class ExpenseOverviewCtrl implements Initializable{
         Expense e = server.addExpense(event.getId(), newExpense);
         server.send("/app/" + event.getId() + "/expenses", e);
         event.addExpense(e);
-
+        eventCtrl.addExpense(e);
     }
 
     public void editExpense(String expenseTitle, double expenseAmount, User payer) {

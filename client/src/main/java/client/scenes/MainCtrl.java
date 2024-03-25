@@ -18,17 +18,23 @@ package client.scenes;
 import client.MyFXML;
 import commons.Event;
 import commons.Expense;
-import javafx.event.EventHandler;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.event.EventHandler;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
-import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 
 public class MainCtrl {
-
     private Stage primaryStage;
+    private MyFXML loader;
+
+    private ModalWindowCtrl popupWindowCtrl;
+    private Scene popupWindow;
+    private Parent activeModal;
 
     private StartScreenCtrl startScreenCtrl;
     private Scene startScreen;
@@ -50,41 +56,88 @@ public class MainCtrl {
 
     public void initialize(Stage primaryStage, MyFXML fxml) {
         this.primaryStage = primaryStage;
+        this.loader = fxml;
 
-        var eventOverview = fxml.load(EventOverviewCtrl.class,
+        var popupWindow = fxml.loadPair(ModalWindowCtrl.class,
+                "client", "scenes", "ModalWindow.fxml");
+        this.popupWindowCtrl = popupWindow.getKey();
+        this.popupWindow = new Scene(popupWindow.getValue());
+
+        var eventOverview = fxml.loadPair(EventOverviewCtrl.class,
                 "client", "scenes", "EventOverview.fxml");
         this.eventOverviewCtrl = eventOverview.getKey();
         this.eventOverview = new Scene(eventOverview.getValue());
 
-        var startScreen = fxml.load(StartScreenCtrl.class,
+        var startScreen = fxml.loadPair(StartScreenCtrl.class,
                 "client", "scenes", "StartScreen.fxml");
         this.startScreenCtrl = startScreen.getKey();
         this.startScreen = new Scene(startScreen.getValue());
 
-        var openDebts = fxml.load(OpenDebtsCtrl.class,
+        var openDebts = fxml.loadPair(OpenDebtsCtrl.class,
                 "client", "scenes", "OpenDebts.fxml");
         this.openDebtsCtrl = openDebts.getKey();
         this.openDebts = new Scene(openDebts.getValue());
 
-        var expenseOverview = fxml.load(ExpenseOverviewCtrl.class,
+        var expenseOverview = fxml.loadPair(ExpenseOverviewCtrl.class,
                 "client", "scenes", "ExpenseOverview.fxml");
         this.expenseOverviewCtrl = expenseOverview.getKey();
         this.expenseOverview = new Scene(expenseOverview.getValue());
 
-        var contactDetails = fxml.load(ContactDetailsCtrl.class,
+        var contactDetails = fxml.loadPair(ContactDetailsCtrl.class,
                 "client", "scenes", "ContactDetails.fxml");
         this.contactDetailsCtrl = contactDetails.getKey();
         this.contactDetails = new Scene(contactDetails.getValue());
 
-        var invitation = fxml.load(InvitationCtrl.class,
+        var invitation = fxml.loadPair(InvitationCtrl.class,
                 "client", "scenes", "Invitation.fxml");
         this.invitationCtrl = invitation.getKey();
         this.invitation = new Scene(invitation.getValue());
+
+        // Close popups by pressing ESC
+        primaryStage.addEventFilter(KeyEvent.KEY_PRESSED, (KeyEvent event) -> {
+            if (event.getCode() == KeyCode.ESCAPE) {
+                boolean closed = closeModal();
+                // Only stop further event propagation when a popup was closed
+                if (closed) event.consume();
+            }
+        });
 
         keyboardNavigation();
 
         showStartScreen();
         primaryStage.show();
+    }
+
+    public MyFXML getLoader() {
+        return loader;
+    }
+
+    public void createModal(AnchorPane component) {
+        closeModal();
+
+        popupWindowCtrl.setBody(component);
+        activeModal = popupWindow.getRoot();
+
+        AnchorPane root = (AnchorPane) primaryStage.getScene().getRoot();
+        root.getChildren().add(activeModal);
+    }
+
+    public boolean closeModal() {
+        if (activeModal == null) return false;
+        AnchorPane root = (AnchorPane) primaryStage.getScene().getRoot();
+        boolean result = root.getChildren().remove(activeModal);
+        activeModal = null;
+        return result;
+    }
+
+    public void setScene(Scene scene) {
+        closeModal();
+        primaryStage.setScene(scene);
+    }
+
+    public void setScene(Scene scene, String title) {
+        setScene(scene);
+        primaryStage.setTitle(title);
     }
 
     // TODO expand
@@ -144,42 +197,34 @@ public class MainCtrl {
     }
 
     public void showContactDetails(Event event) {
-        primaryStage.setTitle("Contact: Details");
         contactDetailsCtrl.setEventData(event);
-        primaryStage.setScene(contactDetails);
+        setScene(contactDetails, "Contact: Details");
     }
 
-    //TODO: include Event event as parameter that will come
-    // from the starter screen when we have it
     public void showEventOverview(Event event){
-        primaryStage.setTitle("Event: Showing Event Details");
         eventOverviewCtrl.getData(event);
         eventOverviewCtrl.setup();
-        primaryStage.setScene(eventOverview);
+        setScene(eventOverview, "Event: Showing Event Details");
     }
 
     public void showOpenDebts() {
-        primaryStage.setTitle("Event: Showing Open Debts");
         // TODO: Load data into scene
-        primaryStage.setScene(openDebts);
+        setScene(openDebts, "Event: Showing Open Debts");
     }
 
     public void showExpenseOverview(Event event){
-        primaryStage.setTitle("Expense: Adding Expense");
         expenseOverviewCtrl.setEventData(event, null);
-        primaryStage.setScene(expenseOverview);
+        setScene(expenseOverview, "Expense: Adding Expense");
     }
 
     public void showExpenseOverviewWithData(Event event, Expense expense){
-        primaryStage.setTitle("Expense: Editing Expense");
         expenseOverviewCtrl.setEventData(event, expense);
-        primaryStage.setScene(expenseOverview);
+        setScene(expenseOverview, "Expense: Editing Expense");
     }
 
     public void showStartScreen(){
-        primaryStage.setTitle("Start Screen: Overview");
         startScreenCtrl.displayInViewList();
-        primaryStage.setScene(startScreen);
+        setScene(startScreen, "Start Screen: Overview");
     }
 
     public void showInvitationScreen(Event event){

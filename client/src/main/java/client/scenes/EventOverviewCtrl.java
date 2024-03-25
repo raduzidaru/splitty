@@ -3,17 +3,19 @@ package client.scenes;
 import client.utils.ServerUtils;
 import commons.Event;
 import commons.Expense;
-import commons.User;
 import jakarta.inject.Inject;
-import javafx.application.Platform;
+import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 
 import java.net.URL;
 import java.util.*;
@@ -21,18 +23,31 @@ import java.util.*;
 public class EventOverviewCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
+
+    private static final PseudoClass SELECTED_PSEUDO_CLASS =
+            PseudoClass.getPseudoClass("selected");
+
     private Set<Long> initializedEvents;
-    @FXML
+
     private Event event;
-    @FXML
-    private List<Expense> expenseList;
+    private List<Expense> expenses;
+
     @FXML
     private Label title;
     @FXML
-    private ListView<User> participants;
+    private HBox tabList;
     @FXML
-    private ListView<Expense> expenses;
+    private Button participantsButton;
+    @FXML
+    private Button expensesButton;
+    @FXML
+    private AnchorPane embeddedView;
 
+    private EventParticipantsCtrl participantsCtrl;
+    private AnchorPane participantsPane;
+
+    private EventExpensesCtrl expensesCtrl;
+    private AnchorPane expensesPane;
 
     @Inject
     public EventOverviewCtrl(ServerUtils server, MainCtrl mainCtrl) {
@@ -43,19 +58,43 @@ public class EventOverviewCtrl implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        expenses.setOnMouseClicked(event -> {
-            if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
-                Expense selectedExpense = expenses.getSelectionModel().getSelectedItem();
+//        expenses.setOnMouseClicked(event -> {
+//            if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
+//                Expense selectedExpense = expenses.getSelectionModel().getSelectedItem();
+//
+//                editExpense(selectedExpense);
+//
+//            }
+//        });
+        var participants = mainCtrl.getLoader().loadPair(EventParticipantsCtrl.class,
+                "client", "scenes", "EventParticipants.fxml");
+        this.participantsCtrl = participants.getKey();
+        this.participantsPane = (AnchorPane) participants.getValue();
 
-                editExpense(selectedExpense);
+        var expenses = mainCtrl.getLoader().loadPair(EventExpensesCtrl.class,
+                "client", "scenes", "EventExpenses.fxml");
+        this.expensesCtrl = expenses.getKey();
+        this.expensesPane = (AnchorPane) expenses.getValue();
 
-            }
-        });
         title.setOnMouseClicked(event1 -> {
             if (event1.getButton() == MouseButton.PRIMARY && event1.getClickCount() == 2) {
                 editTitle();
             }
         });
+
+        showParticipants();
+    }
+
+    public Event getEvent() {
+        return event;
+    }
+
+    public List<Expense> getExpenses() {
+        return expenses;
+    }
+
+    public void addExpense(Expense e){
+        expenses.add(e);
     }
 
     public void back(){
@@ -65,6 +104,26 @@ public class EventOverviewCtrl implements Initializable {
             e.printStackTrace();
         }
     }
+
+    public void showParticipants() {
+        embeddedView.getChildren().setAll(participantsPane);
+
+        for (Node node : tabList.getChildren()) {
+            node.pseudoClassStateChanged(SELECTED_PSEUDO_CLASS, false);
+        }
+        participantsButton.pseudoClassStateChanged(SELECTED_PSEUDO_CLASS, true);
+    }
+
+    public void showExpenses() {
+        embeddedView.getChildren().setAll(expensesPane);
+
+        for (Node node : tabList.getChildren()) {
+            node.pseudoClassStateChanged(SELECTED_PSEUDO_CLASS, false);
+        }
+        expensesButton.pseudoClassStateChanged(SELECTED_PSEUDO_CLASS, true);
+    }
+
+
     public void sendInvites(){
         try {
             mainCtrl.showInvitationScreen(event);
@@ -72,38 +131,13 @@ public class EventOverviewCtrl implements Initializable {
             e.printStackTrace();
         }
     }
-    public void addExpense(){
-        try {
-            mainCtrl.showExpenseOverview(event);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    public void editExpense(Expense expense){
-        try {
-            mainCtrl.showExpenseOverviewWithData(event, expense);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    public void addParticipant(){
-        try {
-            mainCtrl.showContactDetails(event);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
 
     public void getData(Event event){
         this.event = server.getEventById(event.getId());
+        this.expenses = server.getExpenses(event.getId());
         title.setText(this.event.getTitle());
-        participants.getItems().clear();
-        participants.getItems().addAll(this.event.getUsers());
-        this.expenseList = server.getExpenses(event.getId());
-        expenses.getItems().clear();
-        expenses.getItems().addAll(this.expenseList);
+        participantsCtrl.loadContents();
+        expensesCtrl.loadContents();
     }
 
     public void editTitle(){
@@ -118,12 +152,12 @@ public class EventOverviewCtrl implements Initializable {
             } catch (Exception ex){
                 ex.printStackTrace();
             }
-            AnchorPane parent = (AnchorPane) textField.getParent();
+            VBox parent = (VBox) textField.getParent();
             parent.getChildren().remove(textField);
             parent.getChildren().add(title);
             server.editEventTitle(this.event.getId(), title.getText());
         });
-        AnchorPane parent = (AnchorPane) title.getParent();
+        VBox parent = (VBox) title.getParent();
         parent.getChildren().remove(title);
         parent.getChildren().add(textField);
         textField.requestFocus();
@@ -139,13 +173,7 @@ public class EventOverviewCtrl implements Initializable {
 
     public void setup(){
         if (!this.initializedEvents.contains(event.getId())) {
-            server.registerForMessage("/topic/" + event.getId() + "/expenses", Expense.class, e -> {
-                Platform.runLater(() -> {
-                    if (!expenses.getItems().contains(e)) {
-                        expenses.getItems().add(e);
-                    }
-                });
-            });
+            expensesCtrl.expenseSetup();
             this.initializedEvents.add(event.getId());
         }
     }
