@@ -9,7 +9,7 @@
          <children>
             <HBox alignment="CENTER" prefHeight="1000.0" prefWidth="1000.0">
                <children>
-                  <AnchorPane fx:id="body" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="200.0" minWidth="300.0" prefHeight="500.0" prefWidth="700.0" style="-fx-background-color: D9D9D9; -fx-background-radius: 10;" />
+                  <AnchorPane fx:id="body" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="200.0" minWidth="300.0" prefHeight="500.0" prefWidth="700.0" style="-fx-background-color: e8e8e8; -fx-background-radius: 10;" />
                </children>
             </HBox>
          </children>
