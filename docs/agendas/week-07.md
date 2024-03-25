@@ -27,12 +27,13 @@ Attendees:      6
 - If anyone has any questions for the TA, they can be asked now. (0-2 min)
 - Show the TA a demo of our application. (1-5 min)
 
-# Main Agenda Points (~30 min)
+# Main Agenda Points (~35 min)
 - Design review & discussion (5 min)
 - Websocket instruction (5 min)
 - Long-polling instruction (5 min)
 - User integration/config (10 min)
 - Admin integration/config (5 min)
+- Product pitch (5 min)
 
 # Feedback and Question round (~3 min)
 - What went well and/or wrong this meeting and how could we improve the next one? (2 min)
