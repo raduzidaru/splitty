@@ -7,7 +7,7 @@ This is the week 7 agenda for group 3.
 Date:           26-03-2024
 Time:           15:45
 Location:       DW PC1 Cubicle 1
-Main focus:     
+Main focus:     Websocket/long-polling & user integration
 Chair:          Pelle van der Knaap
 Minute Man:     Tudor Petcu
 Attendees:      6
