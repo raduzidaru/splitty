@@ -1,6 +1,5 @@
 package client.scenes;
 
-import client.components.ExpenseComponent;
 import client.components.ParticipantComponent;
 import client.utils.ServerUtils;
 import commons.Event;
@@ -53,14 +52,12 @@ public class EventExpensesCtrl {
     }
 
     public void loadContents() {
-        LinkedList<ExpenseComponent> expenses = new LinkedList<>();
+        LinkedList<ParticipantComponent> expenses = new LinkedList<>();
         for (Expense expense : getExpenses()) {
-            ExpenseComponent item = new ExpenseComponent();
+            ParticipantComponent item = new ParticipantComponent();
             item.setPrimaryText(expense.getTitle());
             item.setSecondaryText("Paid by " + expense.getPayer().getName());
             item.setValue(expense.getAmount());
-            // TODO: Make not random :)
-            if (Math.random() > 0.5) item.setSubValue((Math.random() - 0.5) * expense.getAmount());
             expenses.add(item);
         }
         container.getChildren().setAll(expenses);
@@ -71,7 +68,7 @@ public class EventExpensesCtrl {
                 e -> {
                 Platform.runLater(() -> {
                     if (!this.getExpenses().contains(e)) {
-                        ExpenseComponent item = new ExpenseComponent();
+                        ParticipantComponent item = new ParticipantComponent();
                         item.setPrimaryText(e.getTitle());
                         item.setSecondaryText("Paid by " + e.getPayer().getName());
                         item.setValue(e.getAmount());
