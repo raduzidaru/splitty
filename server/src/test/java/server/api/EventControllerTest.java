@@ -24,7 +24,6 @@ public class EventControllerTest {
     private Event event2;
 
     private User user1;
-    private User user2;
 
     @BeforeEach
     public void setUp() {
@@ -32,7 +31,7 @@ public class EventControllerTest {
         eventController = new EventController(eventService);
 
         user1 = new User("test user 1", "mail1");
-        user2 = new User("test user 2", "mail2");
+        User user2 = new User("test user 2", "mail2");
         event1 = new Event("event 1", user1);
         event2 = new Event("event 2", user2);
     }
