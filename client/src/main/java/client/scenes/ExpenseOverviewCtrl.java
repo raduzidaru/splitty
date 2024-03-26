@@ -12,10 +12,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 
 import java.net.URL;
-import java.util.Collections;
-import java.util.Optional;
-import java.util.ResourceBundle;
-import java.util.Set;
+import java.util.*;
 
 public class ExpenseOverviewCtrl implements Initializable{
     private final ServerUtils server;
@@ -118,7 +115,7 @@ public class ExpenseOverviewCtrl implements Initializable{
             expense.setAmount(expenseAmount);
             expense.setPayer(payer);
             expense.setOwingParticipants(isSplitEqualChecked ?
-                    event.getUsers() : Collections.emptySet());
+                    event.getUsers() : Collections.emptyList());
             server.editExpense(event.getId(), expense.getId(), expense);
         } else {
             mainCtrl.showEventOverview(event);
@@ -160,7 +157,7 @@ public class ExpenseOverviewCtrl implements Initializable{
 
     private void populateWhoPaidComboBox() {
         if (event != null) {
-            Set<User> users = event.getUsers();
+            List<User> users = event.getUsers();
             ObservableList<User> userList = FXCollections.observableArrayList(users);
             whoPaidComboBox.setItems(userList);
         }

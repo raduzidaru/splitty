@@ -1,17 +1,9 @@
 package commons;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.LinkedList;
+import java.util.List;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.Table;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.JoinColumn;
+import jakarta.persistence.*;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -29,7 +21,11 @@ public class Expense {
     @ManyToOne(cascade = CascadeType.MERGE)
     private User payer;
     @ManyToMany(cascade = CascadeType.MERGE)
-    private Set<User> owingUsers;
+    @JoinTable(name = "expenses_users",
+            joinColumns = @JoinColumn(name = "expense_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id"))
+    private List<User> owingUsers = new LinkedList<>();
+
     @ManyToOne
     @JoinColumn(name = "event_id")
     private Event event;
@@ -44,7 +40,6 @@ public class Expense {
         this.title = title;
         this.amount = amount;
         this.payer = payer;
-        this.owingUsers = new HashSet<>();
     }
 
     // no-arg constructor for entity mapping
@@ -85,11 +80,11 @@ public class Expense {
         this.payer = payer;
     }
 
-    public Set<User> getOwingParticipants() {
+    public List<User> getOwingParticipants() {
         return owingUsers;
     }
 
-    public void setOwingParticipants(Set<User> owingUsers) {
+    public void setOwingParticipants(List<User> owingUsers) {
         this.owingUsers = owingUsers;
     }
 

@@ -2,8 +2,8 @@ package commons;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.LinkedList;
+import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -58,13 +58,13 @@ class ExpenseTest {
 
     @Test
     void getOwingParticipants() {
-        Set<User> owingUsers = new HashSet<>();
+        List<User> owingUsers = new LinkedList<>();
         assertEquals(owingUsers, expense.getOwingParticipants());
     }
 
     @Test
     void setOwingParticipants() {
-        Set<User> owingUsers = new HashSet<>();
+        List<User> owingUsers = new LinkedList<>();
 
         User p2 = new User();
         User p3 = new User();
@@ -92,7 +92,7 @@ class ExpenseTest {
 
     @Test
     void testToString() { //TODO fix this when participant class has been added
-        Set<User> owingUsers = new HashSet<>();
+        List<User> owingUsers = new LinkedList<>();
 
         User p2 = new User();
         User p3 = new User();
@@ -111,7 +111,7 @@ class ExpenseTest {
 
     @Test
     void equalSplit() {
-        Set<User> owingUsers = new HashSet<>();
+        List<User> owingUsers = new LinkedList<>();
 
         User thirdUser = new User("User 3", "mail3");
         User p2 = ANOTHER_USER;
