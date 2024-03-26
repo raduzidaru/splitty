@@ -6,7 +6,6 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -32,9 +31,8 @@ public class Event {
     @OneToMany(cascade = CascadeType.ALL,
                 mappedBy = "event",
                 fetch = FetchType.EAGER)
-    @JsonIgnore
     private Set<Expense> expenses;
-    @ManyToMany(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+    @ManyToMany(cascade = CascadeType.PERSIST)
     private Set<User> users;
 
     public Event(String title, User creator) {
