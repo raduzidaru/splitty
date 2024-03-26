@@ -8,12 +8,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import commons.Event;
 import commons.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
@@ -67,11 +67,13 @@ class EventJsonRestTest {
         File tempFile = File.createTempFile("test", ".json");
         when(resource.getFile()).thenReturn(tempFile);
 
-        this.mockMvc.perform(get("/api/v1/eventjson")).andDo(print()).andExpect(status().isOk()).andExpect(
+        this.mockMvc.perform(get("/api/v1/eventjson"))
+                .andDo(print())
+                .andExpect(status().isOk()).andExpect(
                 result -> {
                     // Assert the actual returned JSON
                     String content = result.getResponse().getContentAsString();
-                    List<Event> events = new ObjectMapper().readValue(content, new ObjectMapper().getTypeFactory().constructCollectionType(List.class, Event.class));
+                    List<Event> events = new ObjectMapper().readValue(content, new TypeReference<List<Event>>(){});
                     assertEquals(2, events.size());
                     assertTrue(events.contains(event1));
                     assertTrue(events.contains(event2));
