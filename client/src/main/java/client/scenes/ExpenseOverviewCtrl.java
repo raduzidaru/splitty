@@ -81,6 +81,7 @@ public class ExpenseOverviewCtrl implements Initializable{
             User payer = whoPaidComboBox.getValue();
             if (payer == null) {
                 newExpenseAlert("Please select a payer!");
+                return;
             }
 
             if (event != null && expense != null) {
@@ -100,10 +101,9 @@ public class ExpenseOverviewCtrl implements Initializable{
         if (isSplitEqualChecked) {
             newExpense.setOwingParticipants(event.getUsers());
         }
-        Expense e = server.addExpense(event.getId(), newExpense);
-        server.send("/app/" + event.getId() + "/expenses", e);
-        event.addExpense(e);
-        eventCtrl.addExpense(e);
+        newExpense.setEvent(event);
+        server.send("/app/" + event.getId() + "/expenses", newExpense);
+        eventCtrl.addExpense(newExpense);
     }
 
     public void editExpense(String expenseTitle, double expenseAmount, User payer) {
