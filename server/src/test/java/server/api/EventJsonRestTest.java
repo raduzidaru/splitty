@@ -70,15 +70,15 @@ class EventJsonRestTest {
         this.mockMvc.perform(get("/api/v1/eventjson"))
                 .andDo(print())
                 .andExpect(status().isOk()).andExpect(
-                result -> {
-                    // Assert the actual returned JSON
-                    String content = result.getResponse().getContentAsString();
-                    List<Event> events = new ObjectMapper().readValue(content, new TypeReference<List<Event>>(){});
-                    assertEquals(2, events.size());
-                    assertTrue(events.contains(event1));
-                    assertTrue(events.contains(event2));
-                }
-        );
+                    result -> {
+                        // Assert the actual returned JSON
+                        String content = result.getResponse().getContentAsString();
+                        List<Event> events = new ObjectMapper()
+                                .readValue(content, new TypeReference<List<Event>>(){});
+                        assertEquals(2, events.size());
+                        assertTrue(events.contains(event1));
+                        assertTrue(events.contains(event2));
+                    });
 
         tempFile.delete();
     }
