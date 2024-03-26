@@ -1,17 +1,16 @@
-package server.service;
+package server.api;
 
 import commons.Event;
-import commons.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import server.database.EventRepository;
 import server.database.UserRepository;
+import server.service.EventService;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
