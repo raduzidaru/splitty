@@ -4,33 +4,32 @@ import commons.Event;
 import commons.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 import server.service.EventService;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
+import static org.mockito.Mockito.*;
 
 public class EventControllerTest {
 
-    public Event event1;
-    public Event event2;
-    public User user1;
-    public User user2;
+    @Mock
+    private EventService eventService;
 
-    private TestEventRepository repo;
+    private EventController eventController;
 
-    private EventService service;
+    private Event event1;
+    private Event event2;
 
-    private EventController sut;
+    private User user1;
+    private User user2;
 
     @BeforeEach
-    public void setup() {
-        repo = new TestEventRepository();
-        service = new EventService(repo, null);
-        sut = new EventController(service);
+    public void setUp() {
+        MockitoAnnotations.openMocks(this);
+        eventController = new EventController(eventService);
 
         user1 = new User("test user 1", "mail1");
         user2 = new User("test user 2", "mail2");
@@ -39,55 +38,65 @@ public class EventControllerTest {
     }
 
     @Test
-    public void getEvents() {
-        List<Event> inputEvents = List.of(event1, event2);
-        repo.saveAll(inputEvents);
-        List<Event> events = sut.getEvents();
-        assertEquals(inputEvents, events);
-        assertTrue(repo.calledMethods.contains("findAll"));
+    public void testGetEvents() {
+        List<Event> events = Arrays.asList(event1, event2);
+
+        when(eventService.getEvents()).thenReturn(events);
+
+        List<Event> result = eventController.getEvents();
+
+        assertEquals(events, result);
+        verify(eventService, times(1)).getEvents();
     }
 
     @Test
-    public void addEvent() {
-        List<Event> inputEvents = List.of(event1, event2);
-        sut.addEvent(event1);
-        assertTrue(repo.calledMethods.contains("save"));
-        sut.addEvent(event2);
-        assertEquals(inputEvents, repo.findAll());
+    public void testAddEvent() {
+        when(eventService.addEvent(event1)).thenReturn(event1);
+
+        Event result = eventController.addEvent(event1).getBody();
+
+        assertEquals(event1, result);
+        verify(eventService, times(1)).addEvent(event1);
     }
 
     @Test
-    public void getById() {
-        sut.addEvent(event1);
-        Event e = sut.getById(event1.getId()).getBody();
-        assertTrue(repo.calledMethods.contains("findById"));
-        assertEquals(e,event1);
+    public void testGetById() {
+        when(eventService.getById(event1.getId())).thenReturn(event1);
+
+        Event result = eventController.getById(event1.getId()).getBody();
+
+        assertEquals(event1, result);
+        verify(eventService, times(1)).getById(event1.getId());
     }
 
     @Test
-    public void deleteEvent(){
-        sut.addEvent(event1);
-        List<Event> inputEvents = new ArrayList<>(List.of(event1));
-        assertEquals(inputEvents, repo.findAll());
-        sut.deleteEvent(event1.getId());
-        assertTrue(repo.calledMethods.contains("existsById"));
-        assertTrue(repo.calledMethods.contains("deleteById"));
-        inputEvents.remove(event1);
-        assertEquals(inputEvents,sut.getEvents());
+    public void testDeleteEvent() {
+        doNothing().when(eventService).deleteEvent(event1.getId());
+
+        eventController.deleteEvent(event1.getId());
+
+        verify(eventService, times(1)).deleteEvent(event1.getId());
     }
 
     @Test
-    public void getParticipants(){
-        sut.addEvent(event1);
-        List<User> inputUsers = new ArrayList<>(List.of(user1));
-        assertEquals(inputUsers,sut.getParticipants(event1.getId()));
+    public void testGetParticipants() {
+        List<User> users = new ArrayList<>(List.of(user1));
+
+        when(eventService.getParticipants(event1.getId())).thenReturn(users);
+
+        List<User> result = eventController.getParticipants(event1.getId());
+
+        assertEquals(users, result);
+        verify(eventService, times(1)).getParticipants(event1.getId());
     }
 
     @Test
-    public void updateEvent(){
-        sut.addEvent(event1);
-        sut.updateEvent(event1.getId(),"changed title");
-        assertEquals("changed title",sut.getById(event1.getId()).getBody().getTitle());
-    }
+    public void testUpdateEvent() {
+        when(eventService.updateEvent(event1.getId(), "changed title")).thenReturn(event1);
 
+        Event result = eventController.updateEvent(event1.getId(), "changed title").getBody();
+
+        assertEquals(event1, result);
+        verify(eventService, times(1)).updateEvent(event1.getId(), "changed title");
+    }
 }
