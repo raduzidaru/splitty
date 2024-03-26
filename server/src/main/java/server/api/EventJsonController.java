@@ -6,12 +6,11 @@ import commons.Event;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
+import org.springframework.core.io.ResourceLoader;
 import org.springframework.web.bind.annotation.*;
 import server.service.EventService;
 
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.util.List;
 
 @RestController
@@ -37,9 +36,9 @@ public class EventJsonController {
         List<Event> events = eventService.getEvents();
         String json = mapper.writeValueAsString(events);
 
-        try (FileWriter writer = new FileWriter(resourceFile.getFile())) {
-            writer.write(json);
-            writer.close();
+        try (OutputStream outputStream = new FileOutputStream(resourceFile.getFile())) {
+            outputStream.write(json.getBytes());
+            outputStream.close();
             System.out.println("JSON written to: " + resourceFile.getFile().getPath());
         } catch (IOException e) {
             System.err.println("Error writing JSON data to file: " + e.getMessage());
