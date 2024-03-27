@@ -124,7 +124,7 @@ public class ExpenseService {
         oldExpense.setAmount(newExpense.getAmount());
         oldExpense.setPayer(newExpense.getPayer());
         oldExpense.setTitle(newExpense.getTitle());
-        oldExpense.setOwingParticipants(newExpense.getOwingParticipants());
+        oldExpense.setDebts(newExpense.getDebts());
         return oldExpense;
     }
 

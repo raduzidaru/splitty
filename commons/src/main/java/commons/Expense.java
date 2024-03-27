@@ -20,14 +20,11 @@ public class Expense {
     private double amount;
     @ManyToOne(cascade = CascadeType.MERGE)
     private User payer;
-    @ManyToMany(cascade = CascadeType.MERGE)
-    @JoinTable(name = "expenses_users",
-            joinColumns = @JoinColumn(name = "expense_id"),
-            inverseJoinColumns = @JoinColumn(name = "user_id"))
-    private List<User> owingUsers = new LinkedList<>();
-
-    @ManyToOne
-    @JoinColumn(name = "event_id")
+    @OneToMany(cascade = CascadeType.ALL,
+            fetch = FetchType.EAGER)
+    private List<Debt> debts = new LinkedList<>();
+    @ManyToOne(cascade = CascadeType.MERGE)
+    @JoinColumn(name = "event_id", nullable = false)
     private Event event;
 
     /**
@@ -36,10 +33,11 @@ public class Expense {
      * @param amount    Amount of the expense
      * @param payer     The participant that paid for the expense
      */
-    public Expense(String title, double amount, User payer) {
+    public Expense(String title, double amount, User payer, Event event) {
         this.title = title;
         this.amount = amount;
         this.payer = payer;
+        this.event = event;
     }
 
     // no-arg constructor for entity mapping
@@ -80,12 +78,20 @@ public class Expense {
         this.payer = payer;
     }
 
-    public List<User> getOwingParticipants() {
-        return owingUsers;
+    public List<Debt> getDebts() {
+        return debts;
     }
 
-    public void setOwingParticipants(List<User> owingUsers) {
-        this.owingUsers = owingUsers;
+    public void setDebts(List<Debt> debts) {
+        this.debts = debts;
+    }
+
+    public void setOwingUsers(List<User> users) {
+        List<Debt> debts = new LinkedList<>();
+        for (User user : users) {
+            debts.add(new Debt(user));
+        }
+        this.debts = debts;
     }
 
     public Long getId() {
@@ -102,7 +108,7 @@ public class Expense {
      * @return the split amount as a double
      */
     public double equalSplit() {
-        int participantsSize = owingUsers.size();
+        int participantsSize = debts.size();
         return (amount / (participantsSize + 1));
     }
 
@@ -121,6 +127,6 @@ public class Expense {
         return  "title: " + title  +
                 ", amount: " + amount +
                 ", payer: " + payer +
-                ", owingParticipants: " + owingUsers;
+                ", owingParticipants: " + debts;
     }
 }

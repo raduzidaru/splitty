@@ -94,11 +94,10 @@ public class ExpenseOverviewCtrl implements Initializable{
 
     public void createNewExpense(String expenseTitle, double expenseAmount, User payer) {
         // Creating new expense
-        Expense newExpense = new Expense(expenseTitle, expenseAmount, payer);
+        Expense newExpense = new Expense(expenseTitle, expenseAmount, payer, event);
         if (isSplitEqualChecked) {
-            newExpense.setOwingParticipants(event.getUsers());
+            newExpense.setOwingUsers(event.getUsers());
         }
-        newExpense.setEvent(event);
         server.send("/app/" + event.getId() + "/expenses", newExpense);
         eventCtrl.addExpense(newExpense);
     }
@@ -114,7 +113,7 @@ public class ExpenseOverviewCtrl implements Initializable{
             expense.setTitle(expenseTitle);
             expense.setAmount(expenseAmount);
             expense.setPayer(payer);
-            expense.setOwingParticipants(isSplitEqualChecked ?
+            expense.setOwingUsers(isSplitEqualChecked ?
                     event.getUsers() : Collections.emptyList());
             server.editExpense(event.getId(), expense.getId(), expense);
         } else {
@@ -135,8 +134,8 @@ public class ExpenseOverviewCtrl implements Initializable{
             titleTextBox.setText(expense.getTitle());
             amountTextBox.setText(String.valueOf(expense.getAmount()));
             whoPaidComboBox.setValue(expense.getPayer());
-            if (expense.getOwingParticipants() != null
-                    && !expense.getOwingParticipants().isEmpty()) {
+            if (expense.getDebts() != null
+                    && !expense.getDebts().isEmpty()) {
                 splitEqualBox.setSelected(true);
                 isSplitEqualChecked = true;
             } else {

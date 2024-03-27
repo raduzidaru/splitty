@@ -19,10 +19,6 @@ public class Event {
 
     private String title;
     private String inviteCode;
-    @OneToMany(cascade = CascadeType.ALL,
-                mappedBy = "event",
-                fetch = FetchType.EAGER)
-    private List<Expense> expenses = new LinkedList<>();
     @ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @JoinTable(name = "participants",
             joinColumns = @JoinColumn(name = "event_id"),
@@ -31,8 +27,6 @@ public class Event {
 
     public Event(String title, User creator) {
         this.title = title;
-        expenses = new LinkedList<>();
-        users = new LinkedList<>();
         this.generateNewInviteCode(8);
         this.addParticipant(creator);
     }
@@ -85,14 +79,6 @@ public class Event {
 
     public String getInviteCode() {
         return inviteCode;
-    }
-
-    public List<Expense> getExpenses() {
-        return expenses;
-    }
-
-    public void addExpense(Expense expense){
-        this.expenses.add(expense);
     }
 
     public List<User> getUsers() {

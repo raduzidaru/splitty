@@ -20,7 +20,6 @@ class EventTest {
     void constructorTest(){
         Event event = new Event("Trip", SOME_USER);
         Optional<User> participant = event.addParticipant(ANOTHER_USER);
-        event.addExpense(new Expense("Fuel", 99.30d, participant.get()));
         assertNotNull(event);
     }
 
@@ -66,25 +65,6 @@ class EventTest {
     void getInviteCode() {
         Event event = new Event("Trip",SOME_USER);
         System.out.println(event.getInviteCode());
-    }
-
-    @Test
-    void addExpenses() {
-        Event event = new Event("Trip", SOME_USER);
-        Expense expense = new Expense("Fuel", 95.50d, SOME_USER);
-        event.addExpense(expense);
-
-        LinkedList<Expense> expenses = new LinkedList<>();
-        expenses.add(expense);
-
-        assertEquals(expenses, event.getExpenses());
-    }
-
-    @Test
-    void getExpense() {
-        Event event = new Event("Trip", SOME_USER);
-        LinkedList<Object> expenses = new LinkedList<>();
-        assertEquals(expenses, event.getExpenses());
     }
 
 //    @Test

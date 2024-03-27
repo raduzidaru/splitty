@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 
 class ExpenseTest {
     private Expense expense;
+    private Event event;
     private User p1;
     private static final User SOME_USER = new User("User 1", "mail1");
     private static final User ANOTHER_USER = new User("User 2", "mail2");
@@ -18,8 +19,8 @@ class ExpenseTest {
     @BeforeEach
     void setUp() {
         p1 = SOME_USER;
-        Event event = new Event("Trip", SOME_USER);
-        this.expense = new Expense("activity", 100.00, p1);
+        this.event = new Event("Trip", SOME_USER);
+        this.expense = new Expense("activity", 100.00, p1, event);
     }
 
     @Test
@@ -57,50 +58,89 @@ class ExpenseTest {
     }
 
     @Test
-    void getOwingParticipants() {
-        List<User> owingUsers = new LinkedList<>();
-        assertEquals(owingUsers, expense.getOwingParticipants());
+    void getEvent() {
+        assertEquals(event, expense.getEvent());
     }
 
     @Test
-    void setOwingParticipants() {
-        List<User> owingUsers = new LinkedList<>();
+    void setEvent() {
+        Event e1 = new Event("New event", new User("New user", "New mail"));
+        expense.setEvent(e1);
+        assertEquals(expense.getEvent(), e1);
+    }
 
-        User p2 = new User();
-        User p3 = new User();
+    @Test
+    void getOwingParticipants() {
+        List<Debt> owingUsers = new LinkedList<>();
+        assertEquals(owingUsers, expense.getDebts());
+    }
+
+    @Test
+    void setDebts() {
+        List<Debt> owingUsers = new LinkedList<>();
+
+        User p2 = new User("p2", "mail2");
+        User p3 = new User("p3", "mail3");
+
+        Debt d2 = new Debt(p2);
+        Debt d3 = new Debt(p3);
+
+        owingUsers.add(d2);
+        owingUsers.add(d3);
+
+        expense.setDebts(owingUsers);
+        assertEquals(owingUsers, expense.getDebts());
+
+    }
+
+    @Test
+    void setOwingUsers() {
+        List<User> owingUsers = new LinkedList<>();
+        List<Debt> debts = new LinkedList<>();
+
+        User p2 = new User("p2", "mail2");
+        User p3 = new User("p3", "mail3");
 
         owingUsers.add(p2);
         owingUsers.add(p3);
 
-        expense.setOwingParticipants(owingUsers);
-        assertEquals(owingUsers, expense.getOwingParticipants());
+        Debt d2 = new Debt(p2);
+        Debt d3 = new Debt(p3);
+        debts.add(d2);
+        debts.add(d3);
+
+        expense.setOwingUsers(owingUsers);
+        assertEquals(debts, expense.getDebts());
 
     }
 
     @Test
     void testEquals() {
-        Expense expense2 = new Expense("activity", 100.00, p1);
+        Expense expense2 = new Expense("activity", 100.00, p1, expense.getEvent());
         assertEquals(expense, expense2);
     }
 
     @Test
     void testHashCode() {
-        Expense expense2 = new Expense("activity", 100.00, p1);
+        Expense expense2 = new Expense("activity", 100.00, p1, expense.getEvent());
         assertEquals(expense.hashCode(), expense2.hashCode());
     }
 
 
     @Test
-    void testToString() { //TODO fix this when participant class has been added
-        List<User> owingUsers = new LinkedList<>();
+    void testToString() {
+        List<Debt> owingUsers = new LinkedList<>();
 
         User p2 = new User();
         User p3 = new User();
 
-        owingUsers.add(p2);
-        owingUsers.add(p3);
+        Debt d2 = new Debt(p2);
+        Debt d3 = new Debt(p3);
 
-        expense.setOwingParticipants(owingUsers);
+        owingUsers.add(d2);
+        owingUsers.add(d3);
+
+        expense.setDebts(owingUsers);
 
         String expectedString = "title: activity" +
                 ", amount: 100.0" +
@@ -111,16 +151,16 @@ class ExpenseTest {
 
     @Test
     void equalSplit() {
-        List<User> owingUsers = new LinkedList<>();
+        List<Debt> owingUsers = new LinkedList<>();
 
         User thirdUser = new User("User 3", "mail3");
-        User p2 = ANOTHER_USER;
-        User p3 = thirdUser;
+        Debt d2 = new Debt(ANOTHER_USER);
+        Debt d3 = new Debt(thirdUser);
 
-        owingUsers.add(p2);
-        owingUsers.add(p3);
+        owingUsers.add(d2);
+        owingUsers.add(d3);
 
-        expense.setOwingParticipants(owingUsers);
+        expense.setDebts(owingUsers);
 
         assertEquals((double) 100 / 3, expense.equalSplit());
     }

@@ -10,7 +10,6 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 @Entity
 @Table(name = "appuser")
-@JsonIgnoreProperties({ "owingExpenses", "paidExpenses", "events" })
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -22,22 +21,6 @@ public class User {
 
     @Column(nullable = true)
     private BankDetails bankDetails;
-
-    @ManyToMany(cascade = CascadeType.MERGE)
-    @JoinTable(name = "expenses_users",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "expense_id"))
-    private List<Expense> owingExpenses = new LinkedList<>();
-
-    @OneToMany(cascade = CascadeType.MERGE,
-            mappedBy = "payer")
-    private List<Expense> paidExpenses = new LinkedList<>();
-
-    @ManyToMany(cascade = CascadeType.MERGE)
-    @JoinTable(name = "participants",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "event_id"))
-    private List<Event> events = new LinkedList<>();
 
     @SuppressWarnings("unused")
     public User() {}
@@ -80,18 +63,6 @@ public class User {
      */
     public void removeBankDetails() {
         this.bankDetails = null;
-    }
-
-    public List<Event> getEvents() {
-        return events;
-    }
-
-    public List<Expense> getOwingExpenses() {
-        return owingExpenses;
-    }
-
-    public List<Expense> getPaidExpenses() {
-        return paidExpenses;
     }
 
     @Override
