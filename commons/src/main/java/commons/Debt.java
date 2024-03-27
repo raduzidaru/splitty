@@ -5,7 +5,7 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 @Entity
-@Table(name="debt")
+@Table(name = "debt")
 public class Debt {
     @Id
     @ManyToOne(cascade = CascadeType.MERGE)
