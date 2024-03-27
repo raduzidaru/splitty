@@ -7,6 +7,9 @@ import commons.User;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.messaging.handler.annotation.DestinationVariable;
+import org.springframework.messaging.handler.annotation.MessageMapping;
+import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -89,7 +92,7 @@ public class EventController {
     }
 
     @PostMapping("/{id}/users/{userId}")
-    public Event addParticipant(
+    public User addParticipant(
             @PathVariable("id") Long eventId,
             @PathVariable("userId") Long userId
     ) {
@@ -117,5 +120,11 @@ public class EventController {
             @RequestParam(value = "length", required = false, defaultValue = "8") int length
     ) {
         return eventService.resetInviteCode(eventId, length);
+    }
+
+    @MessageMapping("/{event_id}/addUser") // app/{event1_id}/expenses
+    @SendTo("/topic/{event_id}/addUser")
+    public User addMessage(@DestinationVariable("event_id")Long eventId, Long userId){
+        return addParticipant(eventId,userId);
     }
 }

@@ -2,8 +2,10 @@ package client.components;
 
 import client.scenes.EventParticipantsCtrl;
 import client.scenes.MainCtrl;
+import client.utils.ServerUtils;
 import commons.BankDetails;
 import commons.User;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.TextField;
@@ -12,6 +14,7 @@ import javafx.scene.layout.AnchorPane;
 import java.io.IOException;
 
 public class ParticipantCreateModal extends AnchorPane {
+    private final ServerUtils server;
     private final MainCtrl mainCtrl;
     private final EventParticipantsCtrl eventCtrl;
 
@@ -24,14 +27,23 @@ public class ParticipantCreateModal extends AnchorPane {
     @FXML
     private TextField bicInput;
 
-    public ParticipantCreateModal(MainCtrl mainctrl, EventParticipantsCtrl eventCtrl) {
+    public ParticipantCreateModal(MainCtrl mainctrl, EventParticipantsCtrl eventCtrl,
+                                  ServerUtils server) {
         this.mainCtrl = mainctrl;
         this.eventCtrl = eventCtrl;
+        this.server = server;
 
         FXMLLoader fxmlLoader = new FXMLLoader(
                 getClass().getResource("/client/components/ParticipantCreateModal.fxml"));
         fxmlLoader.setRoot(this);
         fxmlLoader.setController(this);
+
+        server.registerForMessage("/topic/newUser", User.class,
+                u -> {
+                    Platform.runLater(() -> {
+                        server.send("/app" + this.eventCtrl.getEvent().getId() + "/addUser",u.getId());
+                    });
+                });
 
         try {
             fxmlLoader.load();
@@ -47,7 +59,7 @@ public class ParticipantCreateModal extends AnchorPane {
                 user.getName(), ibanInput.getText(), bicInput.getText());
         user.setBankDetails(bankDetails);
         System.out.println(user);
-
+        server.send("app/newUser",user);
         this.mainCtrl.closeModal();
     }
 }

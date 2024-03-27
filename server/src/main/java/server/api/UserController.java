@@ -3,6 +3,8 @@ package server.api;
 
 import commons.User;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.messaging.handler.annotation.MessageMapping;
+import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -58,6 +60,13 @@ public class UserController {
             @PathVariable("id") Long userId
     ) {
         return userService.deleteUser(userId);
+    }
+
+    @MessageMapping("/newUser") // app/newUser
+    @SendTo("/topic/newUser")
+    public User addMessage(User u){
+        createUser(u);
+        return u;
     }
 
 }
