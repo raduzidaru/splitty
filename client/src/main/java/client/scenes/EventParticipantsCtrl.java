@@ -42,9 +42,11 @@ public class EventParticipantsCtrl {
     public void loadContents() {
         LinkedList<ParticipantComponent> participants = new LinkedList<>();
         for (User user : getEvent().getUsers()) {
-            ParticipantComponent item = new ParticipantComponent();
+            ParticipantComponent item = new ParticipantComponent(mainCtrl);
             item.setPrimaryText(user.getName());
             item.setSecondaryText(user.getEmail());
+            item.setBankDetails(user.getBankDetails());
+            item.setEvent(eventCtrl.getEvent());
             // TODO: Make not random
             item.setValue((Math.random() - 0.5) * 2000);
             participants.add(item);
