@@ -2,7 +2,6 @@ package client.components;
 
 import client.scenes.EventExpensesCtrl;
 import client.utils.ValueColor;
-import commons.Event;
 import commons.Expense;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
