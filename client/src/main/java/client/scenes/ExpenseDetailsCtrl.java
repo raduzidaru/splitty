@@ -63,7 +63,7 @@ public class ExpenseDetailsCtrl implements Initializable {
         expenseTitle.setText(expense.getTitle());
         expenseAmount.setText(df.format(expense.getAmount()) + " EUR");
         if (expense.getDebts().isEmpty()) {
-            wayOfSplit.setText("No users are set to pay for expense");
+            wayOfSplit.setText("No users are set to pay for this expense");
         } else {
             wayOfSplit.setText("Equally between everybody");
         }
