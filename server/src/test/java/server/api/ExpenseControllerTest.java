@@ -43,9 +43,9 @@ public class ExpenseControllerTest {
         event2 = new Event("event_2");
 
         expense1 = new Expense("expense_1", 15.5,
-                new User("Dwayne", "dwayne@gmail.com"));
+                new User("Dwayne", "dwayne@gmail.com"), event1);
         expense2 = new Expense("expense_2", 0.55,
-                new User("Rock", "rock@gmail.ro"));
+                new User("Rock", "rock@gmail.ro"), event1);
 
         eventController.addEvent(event1);
         eventController.addEvent(event2);
@@ -72,7 +72,7 @@ public class ExpenseControllerTest {
         sut.createExpense(event1.getId(), expense1);
 
         User u = expense1.getPayer();
-        Expense e = new Expense("new_title", 13.7, u);
+        Expense e = new Expense("new_title", 13.7, u, event1);
         sut.editExpense(event1.getId(), expense1.getId(), e);
 
         assertEquals("new_title", expense1.getTitle());
