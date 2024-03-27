@@ -54,6 +54,9 @@ public class MainCtrl {
     private InvitationCtrl invitationCtrl;
     private Scene invitation;
 
+    private ExpenseDetailsCtrl expenseDetailsCtrl;
+    private Scene expenseDetails;
+
     public void initialize(Stage primaryStage, MyFXML fxml) {
         this.primaryStage = primaryStage;
         this.loader = fxml;
@@ -92,6 +95,11 @@ public class MainCtrl {
                 "client", "scenes", "Invitation.fxml");
         this.invitationCtrl = invitation.getKey();
         this.invitation = new Scene(invitation.getValue());
+
+        var expenseDetails = fxml.loadPair(ExpenseDetailsCtrl.class,
+                "client", "scenes", "ExpenseDetails.fxml");
+        this.expenseDetailsCtrl = expenseDetails.getKey();
+        this.expenseDetails = new Scene(expenseDetails.getValue());
 
         // Close popups by pressing ESC
         primaryStage.addEventFilter(KeyEvent.KEY_PRESSED, (KeyEvent event) -> {
@@ -220,6 +228,11 @@ public class MainCtrl {
     public void showExpenseOverviewWithData(Event event, Expense expense){
         expenseOverviewCtrl.setEventData(event, expense);
         setScene(expenseOverview, "Expense: Editing Expense");
+    }
+
+    public void showExpenseDetails(Expense expense){
+        expenseDetailsCtrl.setData(expense);
+        setScene(expenseDetails, "Expense: Showing Details");
     }
 
     public void showStartScreen(){

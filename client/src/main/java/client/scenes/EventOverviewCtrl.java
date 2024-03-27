@@ -76,6 +76,8 @@ public class EventOverviewCtrl implements Initializable {
         this.expensesCtrl = expenses.getKey();
         this.expensesPane = (AnchorPane) expenses.getValue();
 
+
+
         title.setOnMouseClicked(event1 -> {
             if (event1.getButton() == MouseButton.PRIMARY && event1.getClickCount() == 2) {
                 editTitle();
