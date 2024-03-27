@@ -1,3 +1,7 @@
+@font-face {
+    src: url("fa-solid-900.ttf");
+}
+
 .root {
     -fx-font-family: Inter;
 }
@@ -45,4 +49,8 @@
 
 .participant-button:hover {
     -fx-background-color: #c0c0c0;
+}
+
+.icon {
+    -fx-font-family: "Font Awesome 6 Free Solid";
 }

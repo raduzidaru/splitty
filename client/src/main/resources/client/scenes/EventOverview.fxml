@@ -2,7 +2,6 @@
 
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
@@ -19,20 +18,23 @@
                   </Label>
                </children>
             </VBox>
-            <Button accessibleText="Back to all events" layoutX="14.0" layoutY="11.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#back" prefHeight="30.0" prefWidth="111.0" text="Back" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="15.0" AnchorPane.topAnchor="10.0">
-               <graphic>
-                  <ImageView fitHeight="20.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@/client/images/back.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
+            <Button accessibleText="Back to all events" layoutX="23.0" layoutY="11.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#back" prefHeight="30.0" prefWidth="98.0" text="Back " AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="15.0" AnchorPane.topAnchor="10.0">
                <font>
                   <Font name="System Bold" size="20.0" />
                </font>
                <padding>
                   <Insets top="-2.0" />
-               </padding></Button>
+               </padding>
+               <graphic>
+                  <Label alignment="TOP_CENTER" prefHeight="26.0" prefWidth="25.0" style="-fx-font-size: 20;" styleClass="icon" text="">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="2.0" />
+                     </padding>
+                  </Label>
+               </graphic></Button>
          </children>
       </AnchorPane>
       <AnchorPane layoutY="50.0" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="35.0" prefWidth="700.0" style="-fx-background-color: #f2f2f2;" styleClass="navbar" stylesheets="@/client/styles/styles.css" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="50.0">
