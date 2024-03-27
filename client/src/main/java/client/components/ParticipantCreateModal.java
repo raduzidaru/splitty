@@ -41,7 +41,8 @@ public class ParticipantCreateModal extends AnchorPane {
         server.registerForMessage("/topic/newUser", User.class,
                 u -> {
                     Platform.runLater(() -> {
-                        server.send("/app" + this.eventCtrl.getEvent().getId() + "/addUser",u.getId());
+                        server.send("/app" + this.eventCtrl.getEvent().getId() +
+                                "/addUser",u.getId());
                     });
                 });
 
