@@ -144,4 +144,8 @@ public class StartScreenCtrl implements Initializable {
         joinEventLabel.setText(bundle.getString("start.screen.joinEventLabel"));
     }
 
+    public void translate(){
+        mainCtrl.translateToDutch();
+    }
+
 }

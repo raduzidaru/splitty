@@ -7,10 +7,14 @@ import commons.Event;
 import commons.User;
 import jakarta.inject.Inject;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
 import java.util.Collections;
 import java.util.LinkedList;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 public class EventParticipantsCtrl {
     private final ServerUtils server;
@@ -19,6 +23,12 @@ public class EventParticipantsCtrl {
 
     @FXML
     private VBox container;
+
+    @FXML
+    private Button addEditParticipantButton;
+
+    @FXML
+    private TextField searchBar;
 
     @Inject
     public EventParticipantsCtrl(
@@ -53,5 +63,12 @@ public class EventParticipantsCtrl {
         Collections.sort(participants);
         Collections.reverse(participants);
         container.getChildren().setAll(participants);
+    }
+
+    public void translatePageToDutch(){
+        ResourceBundle bundle = ResourceBundle.getBundle("messages", new Locale("nl", "NL"));
+
+        addEditParticipantButton.setText(bundle.getString("add.edit.participant.button.text"));
+        searchBar.setPromptText(bundle.getString("event.participants.search.placeholder"));
     }
 }

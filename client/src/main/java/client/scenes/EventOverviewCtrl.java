@@ -42,6 +42,8 @@ public class EventOverviewCtrl implements Initializable {
     private Button expensesButton;
     @FXML
     private AnchorPane embeddedView;
+    @FXML
+    private Button backButton;
 
     private EventParticipantsCtrl participantsCtrl;
     private AnchorPane participantsPane;
@@ -176,5 +178,17 @@ public class EventOverviewCtrl implements Initializable {
             expensesCtrl.expenseSetup();
             this.initializedEvents.add(event.getId());
         }
+    }
+
+    public void translatePageToDutch(){
+        ResourceBundle bundle = ResourceBundle.getBundle("messages", new Locale("nl", "NL"));
+
+        participantsButton.setText(bundle.getString("participants.tab.button.text"));
+        expensesButton.setText(bundle.getString("expenses.tab.button.text"));
+        backButton.setText(bundle.getString("back.button.text"));
+    }
+
+    public void translate(){
+        mainCtrl.translateToDutch();
     }
 }

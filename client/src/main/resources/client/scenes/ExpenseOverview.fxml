@@ -14,19 +14,19 @@
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: e8e8e8;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.ExpenseOverviewCtrl">
    <children>
-      <Label layoutX="95.0" layoutY="105.0" text="Who Paid?">
+      <Label fx:id="whoPaidLabel" layoutX="95.0" layoutY="105.0" text="Who Paid?">
          <font>
             <Font name="Gill Sans MT" size="18.0" />
          </font></Label>
-      <Label layoutX="94.0" layoutY="154.0" text="What for?">
+      <Label fx:id="whatForLabel" layoutX="94.0" layoutY="154.0" text="What for?">
          <font>
             <Font name="Gill Sans MT" size="18.0" />
          </font></Label>
-      <Label layoutX="96.0" layoutY="204.0" text="How much?">
+      <Label fx:id="howMuchLabel" layoutX="96.0" layoutY="204.0" text="How much?">
          <font>
             <Font name="Gill Sans MT" size="18.0" />
          </font></Label>
-      <Label layoutX="96.0" layoutY="245.0" text="How to Split?">
+      <Label fx:id="howToSplitLabel" layoutX="96.0" layoutY="245.0" text="How to Split?">
          <font>
             <Font name="Gill Sans MT" size="18.0" />
          </font></Label>
@@ -64,7 +64,7 @@
             <Insets left="10.0" right="10.0" />
          </padding>
          <children>
-            <Label layoutX="264.0" layoutY="10.0" text="Add/Edit Expense">
+            <Label fx:id="addEditExpenseLabel" layoutX="264.0" layoutY="10.0" text="Add/Edit Expense">
                <font>
                   <Font name="Gill Sans MT Bold" size="24.0" />
                </font>

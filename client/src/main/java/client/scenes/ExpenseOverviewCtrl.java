@@ -12,10 +12,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 
 import java.net.URL;
-import java.util.Collections;
-import java.util.Optional;
-import java.util.ResourceBundle;
-import java.util.Set;
+import java.util.*;
 
 public class ExpenseOverviewCtrl implements Initializable{
     private final ServerUtils server;
@@ -39,6 +36,21 @@ public class ExpenseOverviewCtrl implements Initializable{
 
     @FXML
     private Button splitEqualButton;
+
+    @FXML
+    private Label addEditExpenseLabel;
+
+    @FXML
+    private Label whoPaidLabel;
+
+    @FXML
+    private Label whatForLabel;
+
+    @FXML
+    private Label howMuchLabel;
+
+    @FXML
+    private Label howToSplitLabel;
 
     @FXML
     private CheckBox splitEqualBox;
@@ -182,5 +194,21 @@ public class ExpenseOverviewCtrl implements Initializable{
         alert.showAndWait();
     }
 
+    public void translatePageToDutch() {
+        ResourceBundle bundle = ResourceBundle.getBundle("messages", new Locale("nl", "NL"));
+
+        whoPaidComboBox.setPromptText(bundle.getString("expense.who.paid.combobox.prompt"));
+        addButton.setText(bundle.getString("expense.add.button.text"));
+        abortButton.setText(bundle.getString("expense.cancel.button.text"));
+        splitEqualBox.setText(bundle.getString("expense.split.equal.checkbox.text"));
+        titleTextBox.setPromptText(bundle.getString("expense.title.textfield.prompt"));
+        amountTextBox.setPromptText(bundle.getString("expense.amount.textfield.prompt"));
+        addEditExpenseLabel.setText(bundle.getString("expense.add.edit.label"));
+        whoPaidLabel.setText(bundle.getString("expense.who.paid.label"));
+        whatForLabel.setText(bundle.getString("expense.what.for.label"));
+        howMuchLabel.setText(bundle.getString("expense.how.much.label"));
+        howToSplitLabel.setText(bundle.getString("expense.how.to.split.label"));
+
+    }
 
 }
