@@ -31,5 +31,6 @@ public class MyModule implements Module {
         binder.bind(OpenDebtsCtrl.class).in(Scopes.SINGLETON);
         binder.bind(StartScreenCtrl.class).in(Scopes.SINGLETON);
         binder.bind(InvitationCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(ExpenseDetailsCtrl.class).in(Scopes.SINGLETON);
     }
 }
