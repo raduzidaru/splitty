@@ -44,22 +44,10 @@ public class EventParticipantsCtrl {
     public void loadContents() {
         LinkedList<ParticipantComponent> participants = new LinkedList<>();
         for (User user : getEvent().getUsers()) {
-            ParticipantComponent item = new ParticipantComponent();
+            ParticipantComponent item = new ParticipantComponent(eventCtrl);
             item.setPrimaryText(user.getName());
             item.setSecondaryText(user.getEmail());
-            double totalDebt = 0.0;
-            for (Expense expense : eventCtrl.getExpenses()) {
-                for (Debt debt : expense.getDebts()) {
-                    if (debt.getUser().equals(user) && user.equals(expense.getPayer())) {
-                        totalDebt += expense.equalSplit();
-                    } else if (debt.getUser().equals(user)
-                            && !user.equals(expense.getPayer())
-                            && !debt.getPaid()) {
-                        totalDebt -= expense.equalSplit();
-                    }
-                }
-            }
-            item.setValue(totalDebt);
+            item.setValue(item.setBalance(user));
             participants.add(item);
         }
         // Sort according to their value, highest first
