@@ -4,6 +4,7 @@ import client.utils.ServerUtils;
 import commons.Event;
 import commons.Expense;
 import jakarta.inject.Inject;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
@@ -11,6 +12,7 @@ public class StatisticsCtrl {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
     private final EventOverviewCtrl eventCtrl;
+    double totalCostDouble;
 
     @FXML
     private Label totalCost;
@@ -31,10 +33,19 @@ public class StatisticsCtrl {
     }
 
     public void loadContents() {
-        double totalCostDouble = 0;
+        totalCostDouble = 0;
         for (Expense e : eventCtrl.getExpenses()){
             totalCostDouble += e.getAmount();
         }
         totalCost.setText(String.valueOf(totalCostDouble));
+        server.registerForMessage("/topic/" + this.getEvent().getId() + "/expenses", Expense.class,
+                e -> {
+                    Platform.runLater(() -> {
+                        if (!this.eventCtrl.getExpenses().contains(e)) {
+                            totalCostDouble += e.getAmount();
+                            totalCost.setText(String.valueOf(totalCostDouble));
+                        }
+                    });
+                });
     }
 }
