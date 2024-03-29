@@ -1,8 +1,12 @@
 package client.components;
 
 import client.scenes.EventOverviewCtrl;
+import client.scenes.MainCtrl;
+
 import commons.Debt;
 import commons.Expense;
+import commons.BankDetails;
+import commons.Event;
 import commons.User;
 import javafx.fxml.FXMLLoader;
 
@@ -14,10 +18,13 @@ public class ParticipantComponent extends BasicComponent
     private static final DecimalFormat df = new DecimalFormat("0.00");
     private final EventOverviewCtrl eventCtrl;
     private int payCount = 0;
+    private BankDetails bankDetails;
+    private Event event;
+    private final MainCtrl mainCtrl;
 
-    public ParticipantComponent(EventOverviewCtrl eventCtrl) {
+    public ParticipantComponent(MainCtrl mainCtrl, EventOverviewCtrl eventCtrl) {
+        this.mainCtrl = mainCtrl;
         this.eventCtrl = eventCtrl;
-
         FXMLLoader fxmlLoader = new FXMLLoader(
                 getClass().getResource("/client/components/ParticipantComponent.fxml"));
         fxmlLoader.setRoot(this);
@@ -32,8 +39,34 @@ public class ParticipantComponent extends BasicComponent
         initialize();
     }
 
+    public BankDetails getBankDetails() {
+        return bankDetails;
+    }
+
+    public void setBankDetails(BankDetails bankDetails) {
+        this.bankDetails = bankDetails;
+    }
+
+    public Event getEvent() {
+        return event;
+    }
+
+    public void setEvent(Event event) {
+        this.event = event;
+    }
+
     public void onClick() {
-        System.out.println("Clicked on " + getPrimaryText());
+        try {
+            mainCtrl.showParticipantDetails(getUser(),event);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public User getUser(){
+        User u = new User(this.getPrimaryText(), this.getSecondaryText());
+        u.setBankDetails(this.bankDetails);
+        return u;
     }
 
     @Override

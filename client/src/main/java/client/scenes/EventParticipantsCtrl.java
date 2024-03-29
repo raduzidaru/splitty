@@ -42,9 +42,11 @@ public class EventParticipantsCtrl {
     public void loadContents() {
         LinkedList<ParticipantComponent> participants = new LinkedList<>();
         for (User user : getEvent().getUsers()) {
-            ParticipantComponent item = new ParticipantComponent(eventCtrl);
+            ParticipantComponent item = new ParticipantComponent(mainCtrl, eventCtrl);
             item.setPrimaryText(user.getName());
             item.setSecondaryText(user.getEmail());
+            item.setBankDetails(user.getBankDetails());
+            item.setEvent(eventCtrl.getEvent());
             item.setValue(item.setBalance(user));
             participants.add(item);
         }
