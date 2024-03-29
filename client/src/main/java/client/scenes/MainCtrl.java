@@ -269,6 +269,7 @@ public class MainCtrl {
         expenseOverviewCtrl.setChildrenLanguage(locale);
         contactDetailsCtrl.setChildrenLanguage(locale);
         eventExpensesCtrl.setChildrenLanguage(locale);
+    }
 
     public void showParticipantDetails(User user, Event event){
         participantDetailsCtrl.loadContents(user, event);
