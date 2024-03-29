@@ -1,15 +1,6 @@
 package commons;
 
-import java.util.*;
-
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -27,11 +18,6 @@ public class User {
 
     @Column(nullable = true)
     private BankDetails bankDetails;
-
-    @ManyToMany(cascade = CascadeType.PERSIST)
-    private Set<Expense> expenses = new HashSet<>();
-    @ManyToMany(cascade = CascadeType.PERSIST)
-    private Set<Event> events = new HashSet<>();
 
     @SuppressWarnings("unused")
     public User() {}

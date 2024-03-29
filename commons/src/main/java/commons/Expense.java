@@ -1,17 +1,9 @@
 package commons;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.LinkedList;
+import java.util.List;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.Table;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.JoinColumn;
+import jakarta.persistence.*;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -28,10 +20,11 @@ public class Expense {
     private double amount;
     @ManyToOne(cascade = CascadeType.MERGE)
     private User payer;
-    @ManyToMany(cascade = CascadeType.MERGE)
-    private Set<User> owingUsers;
-    @ManyToOne
-    @JoinColumn(name = "event_id")
+    @OneToMany(cascade = CascadeType.ALL,
+            fetch = FetchType.EAGER)
+    private List<Debt> debts = new LinkedList<>();
+    @ManyToOne(cascade = CascadeType.MERGE)
+    @JoinColumn(name = "event_id", nullable = false)
     private Event event;
 
     /**
@@ -40,11 +33,11 @@ public class Expense {
      * @param amount    Amount of the expense
      * @param payer     The participant that paid for the expense
      */
-    public Expense(String title, double amount, User payer) {
+    public Expense(String title, double amount, User payer, Event event) {
         this.title = title;
         this.amount = amount;
         this.payer = payer;
-        this.owingUsers = new HashSet<>();
+        this.event = event;
     }
 
     // no-arg constructor for entity mapping
@@ -85,12 +78,20 @@ public class Expense {
         this.payer = payer;
     }
 
-    public Set<User> getOwingParticipants() {
-        return owingUsers;
+    public List<Debt> getDebts() {
+        return debts;
     }
 
-    public void setOwingParticipants(Set<User> owingUsers) {
-        this.owingUsers = owingUsers;
+    public void setDebts(List<Debt> debts) {
+        this.debts = debts;
+    }
+
+    public void setOwingUsers(List<User> users) {
+        List<Debt> debts = new LinkedList<>();
+        for (User user : users) {
+            debts.add(new Debt(user));
+        }
+        this.debts = debts;
     }
 
     public Long getId() {
@@ -107,7 +108,7 @@ public class Expense {
      * @return the split amount as a double
      */
     public double equalSplit() {
-        int participantsSize = owingUsers.size();
+        int participantsSize = debts.size();
         return (amount / (participantsSize + 1));
     }
 
@@ -126,6 +127,6 @@ public class Expense {
         return  "title: " + title  +
                 ", amount: " + amount +
                 ", payer: " + payer +
-                ", owingParticipants: " + owingUsers;
+                ", owingParticipants: " + debts;
     }
 }

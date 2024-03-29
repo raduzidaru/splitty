@@ -1,26 +1,17 @@
 package commons;
 
 import java.security.SecureRandom;
-import java.util.HashSet;
-import java.util.Optional;
-import java.util.Random;
-import java.util.Set;
+import java.util.*;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
-import jakarta.persistence.FetchType;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.persistence.*;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 @Entity
 @Table(name = "event")
+@JsonIgnoreProperties({ "expenses" })
 public class Event {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -28,17 +19,14 @@ public class Event {
 
     private String title;
     private String inviteCode;
-    @OneToMany(cascade = CascadeType.ALL,
-                mappedBy = "event",
-                fetch = FetchType.EAGER)
-    private Set<Expense> expenses;
-    @ManyToMany(cascade = CascadeType.PERSIST)
-    private Set<User> users;
+    @ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @JoinTable(name = "participants",
+            joinColumns = @JoinColumn(name = "event_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id"))
+    private List<User> users = new LinkedList<>();
 
     public Event(String title, User creator) {
         this.title = title;
-        expenses = new HashSet<>();
-        users = new HashSet<>();
         this.generateNewInviteCode(8);
         this.addParticipant(creator);
     }
@@ -51,8 +39,6 @@ public class Event {
 
     public Event(String title){
         this.title = title;
-        expenses = new HashSet<>();
-        users = new HashSet<>();
         this.generateNewInviteCode(8);
     }
 
@@ -80,7 +66,11 @@ public class Event {
     }
 
     public Optional<User> addParticipant(User user) {
-        return this.users.add(user) ? Optional.of(user) : Optional.empty();
+        if (this.users.contains(user)) {
+            return Optional.empty();
+        }
+        this.users.add(user);
+        return Optional.of(user);
     }
 
     public boolean removeParticipant(User user) {
@@ -91,15 +81,7 @@ public class Event {
         return inviteCode;
     }
 
-    public Set<Expense> getExpenses() {
-        return expenses;
-    }
-
-    public void addExpense(Expense expense){
-        this.expenses.add(expense);
-    }
-
-    public Set<User> getUsers() {
+    public List<User> getUsers() {
         return users;
     }
 
