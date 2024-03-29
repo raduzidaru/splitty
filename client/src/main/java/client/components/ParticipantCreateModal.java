@@ -41,7 +41,7 @@ public class ParticipantCreateModal extends AnchorPane {
         server.registerForMessage("/topic/newUser", User.class,
                 u -> {
                     Platform.runLater(() -> {
-                        server.send("/app" + this.eventCtrl.getEvent().getId() +
+                        server.send("/app/" + this.eventCtrl.getEvent().getId() +
                                 "/addUser",u.getId());
                     });
                 });
@@ -60,7 +60,7 @@ public class ParticipantCreateModal extends AnchorPane {
                 user.getName(), ibanInput.getText(), bicInput.getText());
         user.setBankDetails(bankDetails);
         System.out.println(user);
-        server.send("app/newUser",user);
+        server.send("/app/newUser",user);
         this.mainCtrl.closeModal();
     }
 }
