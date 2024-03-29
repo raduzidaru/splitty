@@ -41,6 +41,8 @@ public class EventOverviewCtrl implements Initializable {
     @FXML
     private Button expensesButton;
     @FXML
+    private Button statisticsButton;
+    @FXML
     private AnchorPane embeddedView;
     @FXML
     private Button backButton;
@@ -50,6 +52,9 @@ public class EventOverviewCtrl implements Initializable {
 
     private EventExpensesCtrl expensesCtrl;
     private AnchorPane expensesPane;
+
+    private StatisticsCtrl statisticsCtrl;
+    private AnchorPane statisticsPane;
 
     @Inject
     public EventOverviewCtrl(ServerUtils server, MainCtrl mainCtrl) {
@@ -77,6 +82,11 @@ public class EventOverviewCtrl implements Initializable {
                 "client", "scenes", "EventExpenses.fxml");
         this.expensesCtrl = expenses.getKey();
         this.expensesPane = (AnchorPane) expenses.getValue();
+
+        var statistics = mainCtrl.getLoader().loadPair(StatisticsCtrl.class,
+                "client", "scenes", "Statistics.fxml");
+        this.statisticsCtrl = statistics.getKey();
+        this.statisticsPane = (AnchorPane) statistics.getValue();
 
         title.setOnMouseClicked(event1 -> {
             if (event1.getButton() == MouseButton.PRIMARY && event1.getClickCount() == 2) {
@@ -125,6 +135,15 @@ public class EventOverviewCtrl implements Initializable {
         expensesButton.pseudoClassStateChanged(SELECTED_PSEUDO_CLASS, true);
     }
 
+    public void showStatistics() {
+        embeddedView.getChildren().setAll(statisticsPane);
+
+        for (Node node : tabList.getChildren()) {
+            node.pseudoClassStateChanged(SELECTED_PSEUDO_CLASS, false);
+        }
+        statisticsButton.pseudoClassStateChanged(SELECTED_PSEUDO_CLASS, true);
+    }
+
 
     public void sendInvites(){
         try {
@@ -140,6 +159,7 @@ public class EventOverviewCtrl implements Initializable {
         title.setText(this.event.getTitle());
         participantsCtrl.loadContents();
         expensesCtrl.loadContents();
+        statisticsCtrl.loadContents();
     }
 
     public void editTitle(){

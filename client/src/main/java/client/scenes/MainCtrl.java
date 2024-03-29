@@ -18,6 +18,7 @@ package client.scenes;
 import client.MyFXML;
 import commons.Event;
 import commons.Expense;
+import commons.User;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -61,6 +62,9 @@ public class MainCtrl {
 
     private InvitationCtrl invitationCtrl;
     private Scene invitation;
+
+    private ParticipantDetailsCtrl participantDetailsCtrl;
+    private Scene participantDetails;
 
     public void initialize(Stage primaryStage, MyFXML fxml) {
         this.primaryStage = primaryStage;
@@ -110,6 +114,11 @@ public class MainCtrl {
                 "client", "scenes", "EventExpenses.fxml");
         this.eventExpensesCtrl = eventExpenses.getKey();
         this.eventExpenses = new Scene(eventExpenses.getValue());
+
+        var participantDetails = fxml.loadPair(ParticipantDetailsCtrl.class,
+                "client", "scenes", "ParticipantDetails.fxml");
+        this.participantDetailsCtrl = participantDetails.getKey();
+        this.participantDetails = new Scene(participantDetails.getValue());
 
         // Close popups by pressing ESC
         primaryStage.addEventFilter(KeyEvent.KEY_PRESSED, (KeyEvent event) -> {
@@ -261,5 +270,8 @@ public class MainCtrl {
         contactDetailsCtrl.setChildrenLanguage(locale);
         eventExpensesCtrl.setChildrenLanguage(locale);
 
+    public void showParticipantDetails(User user, Event event){
+        participantDetailsCtrl.loadContents(user, event);
+        setScene(participantDetails, "Participant: Details");
     }
 }
