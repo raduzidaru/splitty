@@ -38,7 +38,8 @@ public class ParticipantCreateModal extends AnchorPane {
         fxmlLoader.setRoot(this);
         fxmlLoader.setController(this);
 
-        server.registerForMessage("/topic/newUser", User.class,
+        server.registerForMessage("/topic/" + this.eventCtrl.getEvent().getId() + "/newUser",
+                User.class,
                 u -> {
                     Platform.runLater(() -> {
                         server.send("/app/" + this.eventCtrl.getEvent().getId() +
@@ -54,13 +55,12 @@ public class ParticipantCreateModal extends AnchorPane {
     }
 
     public void submit() {
-        // TODO: Add participant
         User user = new User(nameInput.getText(), mailInput.getText());
         BankDetails bankDetails = new BankDetails(
                 user.getName(), ibanInput.getText(), bicInput.getText());
         user.setBankDetails(bankDetails);
         System.out.println(user);
-        server.send("/app/newUser",user);
+        server.send("/app/" + this.eventCtrl.getEvent().getId() + "/newUser",user);
         this.mainCtrl.closeModal();
     }
 }

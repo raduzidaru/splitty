@@ -37,12 +37,13 @@ public class EventParticipantsCtrl {
                         "/addUser", User.class,
                 u -> {
                     Platform.runLater(() -> {
-                        if (!this.container.getChildren().contains(u)){
+                        if (!this.eventCtrl.getUsers().contains(u)){
                             ParticipantComponent item = new ParticipantComponent();
                             item.setPrimaryText(u.getName());
                             item.setSecondaryText(u.getEmail());
                             item.setValue((Math.random() - 0.5) * 2000);
                             container.getChildren().add(item);
+                            this.eventCtrl.addUser(u);
                         }
                     });
                 });

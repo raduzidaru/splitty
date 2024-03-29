@@ -25,6 +25,7 @@ import java.util.function.Consumer;
 
 import commons.Event;
 import commons.Expense;
+import commons.User;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.GenericType;
@@ -55,6 +56,14 @@ public class ServerUtils {
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.get(new GenericType<List<Expense>>() {});
+	}
+
+	public List<User> getUsers(long id){
+		return ClientBuilder.newClient(new ClientConfig()) //
+				.target(SERVER).path("/api/v1/events/" + id + "/users") //
+				.request(APPLICATION_JSON) //
+				.accept(APPLICATION_JSON) //
+				.get(new GenericType<List<User>>() {});
 	}
 
 	public Expense addExpense(long eventId, Expense expense) {

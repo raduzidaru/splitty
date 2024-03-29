@@ -62,8 +62,8 @@ public class UserController {
         return userService.deleteUser(userId);
     }
 
-    @MessageMapping("/newUser") // app/newUser
-    @SendTo("/topic/newUser")
+    @MessageMapping("{event_id}/newUser") // app/newUser
+    @SendTo("/topic/{event_id}/newUser")
     public User addMessage(User u){
         createUser(u);
         return u;
