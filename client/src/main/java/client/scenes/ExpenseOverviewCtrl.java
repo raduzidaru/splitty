@@ -1,6 +1,7 @@
 package client.scenes;
 
 import client.utils.ServerUtils;
+import commons.Debt;
 import commons.Event;
 import commons.Expense;
 import commons.User;
@@ -97,6 +98,12 @@ public class ExpenseOverviewCtrl implements Initializable{
         Expense newExpense = new Expense(expenseTitle, expenseAmount, payer, event);
         if (isSplitEqualChecked) {
             newExpense.setOwingUsers(event.getUsers());
+            for (Debt debt: newExpense.getDebts()) {
+                if (debt.getUser().equals(payer)) {
+                    debt.setPaid(true);
+                    break;
+                }
+            }
         }
         server.send("/app/" + event.getId() + "/expenses", newExpense);
         eventCtrl.addExpense(newExpense);
@@ -113,8 +120,14 @@ public class ExpenseOverviewCtrl implements Initializable{
             expense.setTitle(expenseTitle);
             expense.setAmount(expenseAmount);
             expense.setPayer(payer);
-            expense.setOwingUsers(isSplitEqualChecked ?
-                    event.getUsers() : Collections.emptyList());
+            if (isSplitEqualChecked) {
+                expense.setOwingUsers(event.getUsers());
+                for (Debt debt: expense.getDebts()) {
+                    debt.setPaid(debt.getUser().equals(payer));
+                }
+            } else {
+                expense.setOwingUsers(Collections.emptyList());
+            }
             server.editExpense(event.getId(), expense.getId(), expense);
         } else {
             mainCtrl.showEventOverview(event);
