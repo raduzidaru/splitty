@@ -131,21 +131,26 @@ public class StartScreenCtrl implements Initializable {
         alert.showAndWait();
     }
 
-    public void translatePageToDutch() {
-        ResourceBundle bundle = ResourceBundle.getBundle("messages", new Locale("nl", "NL"));
+    public void setChildrenLanguage(Locale locale) {
+        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
 
         createButton.setText(bundle.getString("start.screen.createButtonLabel"));
         createTextBox.setPromptText(bundle.getString("start.screen.createTextBoxPrompt"));
         joinButton.setText(bundle.getString("start.screen.joinButtonLabel"));
         joinTextBox.setPromptText(bundle.getString("start.screen.joinTextBoxPrompt"));
-        recentlyViewedEventsLabel.setText(bundle.getString("start.screen.recentlyViewedEventsLabel"));
+        recentlyViewedEventsLabel.setText(
+                bundle.getString("start.screen.recentlyViewedEventsLabel"));
         allEventsLabel.setText(bundle.getString("start.screen.allEventsLabel"));
         createNewLabel.setText(bundle.getString("start.screen.createNewLabel"));
         joinEventLabel.setText(bundle.getString("start.screen.joinEventLabel"));
     }
 
-    public void translate(){
-        mainCtrl.translateToDutch();
+    public void translateToDutch(){
+        mainCtrl.translateAll(new Locale("nl", "NL"));
+    }
+
+    public void translateToEnglish(){
+        mainCtrl.translateAll(Locale.ENGLISH);
     }
 
 }

@@ -28,6 +28,8 @@ import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
 
+import java.util.Locale;
+
 public class MainCtrl {
     private Stage primaryStage;
     private MyFXML loader;
@@ -249,13 +251,15 @@ public class MainCtrl {
         primaryStage.setScene(invitation);
     }
 
-    public void translateToDutch(){
-        startScreenCtrl.translatePageToDutch();
-        eventOverviewCtrl.translatePageToDutch();
-        eventParticipantsCtrl.translatePageToDutch();
-        invitationCtrl.translatePageToDutch();
-        expenseOverviewCtrl.translatePageToDutch();
-        contactDetailsCtrl.translatePageToDutch();
+    public void translateAll(Locale locale){
+
+        startScreenCtrl.setChildrenLanguage(locale);
+        eventOverviewCtrl.setChildrenLanguage(locale);
+        eventParticipantsCtrl.setChildrenLanguage(locale);
+        invitationCtrl.setChildrenLanguage(locale);
+        expenseOverviewCtrl.setChildrenLanguage(locale);
+        contactDetailsCtrl.setChildrenLanguage(locale);
+        eventExpensesCtrl.setChildrenLanguage(locale);
 
     }
 }

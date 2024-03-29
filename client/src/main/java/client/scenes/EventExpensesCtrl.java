@@ -86,8 +86,8 @@ public class EventExpensesCtrl {
             });
     }
 
-    public void translatePageToDutch(){
-        ResourceBundle bundle = ResourceBundle.getBundle("messages", new Locale("nl", "NL"));
+    public void setChildrenLanguage(Locale locale){
+        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
 
         addExpenseButton.setText(bundle.getString("add.expense.button.text"));
         searchBar.setPromptText(bundle.getString("event.expenses.search.prompt"));

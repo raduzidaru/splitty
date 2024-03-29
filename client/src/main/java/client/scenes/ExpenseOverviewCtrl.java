@@ -194,8 +194,8 @@ public class ExpenseOverviewCtrl implements Initializable{
         alert.showAndWait();
     }
 
-    public void translatePageToDutch() {
-        ResourceBundle bundle = ResourceBundle.getBundle("messages", new Locale("nl", "NL"));
+    public void setChildrenLanguage(Locale locale) {
+        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
 
         whoPaidComboBox.setPromptText(bundle.getString("expense.who.paid.combobox.prompt"));
         addButton.setText(bundle.getString("expense.add.button.text"));

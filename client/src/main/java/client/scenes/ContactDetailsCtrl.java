@@ -65,8 +65,8 @@ public class ContactDetailsCtrl {
         this.event = event;
     }
 
-    public void translatePageToDutch(){
-        ResourceBundle bundle = ResourceBundle.getBundle("messages", new Locale("nl", "NL"));
+    public void setChildrenLanguage(Locale locale){
+        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
 
         createNewParticipantLabel.setText(bundle.getString("create.participant.label"));
         nameLabel.setText(bundle.getString("contact.details.name.label"));

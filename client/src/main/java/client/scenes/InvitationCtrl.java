@@ -95,12 +95,13 @@ public class InvitationCtrl implements Initializable {
         inviteCodeField.setText(event.getInviteCode());
     }
 
-    public void translatePageToDutch(){
-        ResourceBundle bundle = ResourceBundle.getBundle("messages", new Locale("nl", "NL"));
+    public void setChildrenLanguage(Locale locale){
+        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
 
         // Set text for buttons and labels
         backButton.setText(bundle.getString("invite.back.button"));
-        generateNewInviteCodeButton.setText(bundle.getString("invite.generateNewInviteCode.button"));
+        generateNewInviteCodeButton.setText(
+                bundle.getString("invite.generateNewInviteCode.button"));
         copyButton.setText(bundle.getString("invite.copy.button"));
         sendInviteCodeButton.setText(bundle.getString("invite.sendInviteCode.button"));
         inviteCodeLabel.setText(bundle.getString("invite.inviteCode.label"));

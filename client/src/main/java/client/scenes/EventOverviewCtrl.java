@@ -180,15 +180,19 @@ public class EventOverviewCtrl implements Initializable {
         }
     }
 
-    public void translatePageToDutch(){
-        ResourceBundle bundle = ResourceBundle.getBundle("messages", new Locale("nl", "NL"));
+    public void setChildrenLanguage(Locale locale){
+        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
 
         participantsButton.setText(bundle.getString("participants.tab.button.text"));
         expensesButton.setText(bundle.getString("expenses.tab.button.text"));
         backButton.setText(bundle.getString("back.button.text"));
     }
 
-    public void translate(){
-        mainCtrl.translateToDutch();
+    public void translateToDutch(){
+        mainCtrl.translateAll(new Locale("nl", "NL"));
+    }
+
+    public void translateToEnglish(){
+        mainCtrl.translateAll(Locale.ENGLISH);
     }
 }

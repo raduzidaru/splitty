@@ -65,8 +65,8 @@ public class EventParticipantsCtrl {
         container.getChildren().setAll(participants);
     }
 
-    public void translatePageToDutch(){
-        ResourceBundle bundle = ResourceBundle.getBundle("messages", new Locale("nl", "NL"));
+    public void setChildrenLanguage(Locale locale){
+        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
 
         addEditParticipantButton.setText(bundle.getString("add.edit.participant.button.text"));
         searchBar.setPromptText(bundle.getString("event.participants.search.placeholder"));
