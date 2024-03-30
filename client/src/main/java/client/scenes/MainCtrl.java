@@ -51,12 +51,6 @@ public class MainCtrl {
     private ExpenseOverviewCtrl expenseOverviewCtrl;
     private Scene expenseOverview;
 
-    private EventParticipantsCtrl eventParticipantsCtrl;
-    private Scene eventParticipants;
-
-    private EventExpensesCtrl eventExpensesCtrl;
-    private Scene eventExpenses;
-
     private ContactDetailsCtrl contactDetailsCtrl;
     private Scene contactDetails;
 
@@ -104,16 +98,6 @@ public class MainCtrl {
                 "client", "scenes", "Invitation.fxml");
         this.invitationCtrl = invitation.getKey();
         this.invitation = new Scene(invitation.getValue());
-
-        var eventParticipants = fxml.loadPair(EventParticipantsCtrl.class,
-                "client", "scenes", "EventParticipants.fxml");
-        this.eventParticipantsCtrl = eventParticipants.getKey();
-        this.eventParticipants = new Scene(eventParticipants.getValue());
-
-        var eventExpenses = fxml.loadPair(EventExpensesCtrl.class,
-                "client", "scenes", "EventExpenses.fxml");
-        this.eventExpensesCtrl = eventExpenses.getKey();
-        this.eventExpenses = new Scene(eventExpenses.getValue());
 
         var participantDetails = fxml.loadPair(ParticipantDetailsCtrl.class,
                 "client", "scenes", "ParticipantDetails.fxml");
