@@ -12,18 +12,17 @@ import org.springframework.stereotype.Service;
 
 import org.springframework.web.server.ResponseStatusException;
 import server.database.EventRepository;
-import server.database.UserRepository;
 
 @Service
 public class EventService {
     private final EventRepository repo;
 
-    private final UserRepository userRepository;
+    private final UserService userService;
 
     @Autowired
-    public EventService(EventRepository repo, UserRepository userRepository) {
+    public EventService(EventRepository repo, UserService userService) {
         this.repo = repo;
-        this.userRepository = userRepository;
+        this.userService = userService;
     }
 
     public List<Event> getEvents(){
@@ -74,23 +73,6 @@ public class EventService {
         return event.get();
     }
 
-    public User getUserById(long userId){
-        if (userId < 0) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "Invalid ID"
-            );
-        }
-        Optional<User> user = userRepository.findById(userId);
-        if (user.isEmpty()) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "No user exists with ID " + userId
-            );
-        }
-        return user.get();
-    }
-
     @Transactional
     public Event updateEvent(long eventId, String title){
         Event event = getById(eventId);
@@ -112,7 +94,7 @@ public class EventService {
     @Transactional
     public Event addParticipant(long eventId, long userId){
         Event event = getById(eventId);
-        User user = getUserById(userId);
+        User user = userService.getUserById(userId);
         boolean success = event.addParticipant(user).isPresent();
         if (!success) {
             throw new ResponseStatusException(
@@ -126,7 +108,7 @@ public class EventService {
     @Transactional
     public Event removeParticipant(long eventId, long userId){
         Event event = getById(eventId);
-        User user = getUserById(userId);
+        User user = userService.getUserById(userId);
 
         boolean success = event.removeParticipant(user);
         if (!success) {
