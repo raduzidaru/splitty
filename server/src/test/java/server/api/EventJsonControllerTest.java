@@ -31,6 +31,8 @@ class EventJsonControllerTest {
     private EventService service;
 
     private EventJsonController sut;
+
+    @Mock
     private Resource resource;
 
     private String json;
@@ -38,7 +40,6 @@ class EventJsonControllerTest {
     @BeforeEach
     void setUp() throws JsonProcessingException {
         MockitoAnnotations.openMocks(this);
-        resource = mock(Resource.class);
         sut = new EventJsonController(service, resource);
 
         User user1 = new User("user1", "mail1");
