@@ -5,23 +5,19 @@ import commons.Expense;
 import commons.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import server.database.EventRepository;
-import server.database.ExpenseRepository;
-import server.service.EventService;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 import server.service.ExpenseService;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.*;
 
 public class ExpenseControllerTest {
 
-    private ExpenseController sut;
+    @Mock
     private ExpenseService expenseService;
-    private ExpenseRepository expenseRepository;
 
-    private EventController eventController;
-    private EventService eventService;
-    private EventRepository eventRepository;
+    private ExpenseController expenseController;
 
     private Event event1;
     private Event event2;
@@ -29,65 +25,46 @@ public class ExpenseControllerTest {
     private Expense expense2;
 
     @BeforeEach
-    public void setup(){
-        expenseRepository = new TestExpenseRepository();
-        eventRepository = new TestEventRepository();
+    public void setUp() {
+        MockitoAnnotations.openMocks(this);
+        expenseController = new ExpenseController(expenseService);
 
-        expenseService = new ExpenseService(expenseRepository, eventRepository);
-        eventService = new EventService(eventRepository, null);
-
-        sut = new ExpenseController(expenseService);
-        eventController = new EventController(eventService);
-
+        User user1 = new User("Dwayne", "dwayne@gmail.com");
+        User user2 = new User("Rock", "rock@gmail.ro");
         event1 = new Event("event_1");
         event2 = new Event("event_2");
 
-        expense1 = new Expense("expense_1", 15.5,
-                new User("Dwayne", "dwayne@gmail.com"), event1);
-        expense2 = new Expense("expense_2", 0.55,
-                new User("Rock", "rock@gmail.ro"), event1);
-
-        eventController.addEvent(event1);
-        eventController.addEvent(event2);
+        expense1 = new Expense("expense_1", 15.5, user1, event1);
+        expense2 = new Expense("expense_2", 0.55, user2, event1);
     }
 
-    // create expense
     @Test
     public void createExpense(){
-        expense1.setEvent(event1);
-        expense2.setEvent(event2);
+        Long id1 = event1.getId();
+        Long id2 = event2.getId();
+        when(expenseService.createExpense(id1, expense1)).thenReturn(expense1);
+        when(expenseService.createExpense(id2, expense2)).thenReturn(expense2);
 
-        sut.createExpense(event1.getId(), expense1);
-        sut.createExpense(event2.getId(), expense2);
+        Expense result1 = expenseController.createExpense(id1, expense1);
+        Expense result2 = expenseController.createExpense(id2, expense2);
 
-        assertEquals(1, expense1.getId());
-        assertEquals(2, expense2.getId());
-        assertTrue(((TestExpenseRepository)expenseRepository).calledMethods.contains("save"));
+        assertEquals(expense1, result1);
+        assertEquals(expense2, result2);
+        verify(expenseService, times(1)).createExpense(id1, expense1);
+        verify(expenseService, times(1)).createExpense(id2, expense2);
     }
 
-    // modify expense
     @Test
     public void modifyExpense(){
-        expense1.setEvent(event1);
-        sut.createExpense(event1.getId(), expense1);
+        Long id1 = event1.getId();
+        Expense newExpense = new Expense("new_title", 13.7, expense1.getPayer(), event1);
+        when(expenseService.editExpense(id1, expense1.getId(), newExpense)).thenReturn(newExpense);
 
-        User u = expense1.getPayer();
-        Expense e = new Expense("new_title", 13.7, u, event1);
-        sut.editExpense(event1.getId(), expense1.getId(), e);
+        Expense result = expenseController.editExpense(id1, expense1.getId(), newExpense);
 
-        assertEquals("new_title", expense1.getTitle());
-        assertEquals(13.7, expense1.getAmount());
-        assertEquals(u, expense1.getPayer()); // payer doesn't actually change
-        assertTrue(((TestExpenseRepository)expenseRepository).calledMethods.contains("findById"));
+        assertEquals(newExpense, result);
+        verify(expenseService, times(1)).editExpense(id1, expense1.getId(), newExpense);
     }
 
-    // delete expense
-
-    // get expenses without tag
-
-    // get expenses with empty tag
-
-    // TODO get expenses by tag
-
-    // get expense by id
+    // Add more tests for other methods in the ExpenseController class
 }
