@@ -264,11 +264,9 @@ public class MainCtrl {
 
         startScreenCtrl.setChildrenLanguage(locale);
         eventOverviewCtrl.setChildrenLanguage(locale);
-        eventParticipantsCtrl.setChildrenLanguage(locale);
         invitationCtrl.setChildrenLanguage(locale);
         expenseOverviewCtrl.setChildrenLanguage(locale);
         contactDetailsCtrl.setChildrenLanguage(locale);
-        eventExpensesCtrl.setChildrenLanguage(locale);
     }
 
     public void showParticipantDetails(User user, Event event){

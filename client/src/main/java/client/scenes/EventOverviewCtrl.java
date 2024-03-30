@@ -203,6 +203,9 @@ public class EventOverviewCtrl implements Initializable {
     public void setChildrenLanguage(Locale locale){
         ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
 
+        participantsCtrl.setChildrenLanguage(locale);
+        expensesCtrl.setChildrenLanguage(locale);
+
         participantsButton.setText(bundle.getString("participants.tab.button.text"));
         expensesButton.setText(bundle.getString("expenses.tab.button.text"));
         backButton.setText(bundle.getString("back.button.text"));
