@@ -86,6 +86,7 @@ public class EventOverviewCtrl implements Initializable {
         this.statisticsCtrl = statistics.getKey();
         this.statisticsPane = (AnchorPane) statistics.getValue();
 
+
         title.setOnMouseClicked(event1 -> {
             if (event1.getButton() == MouseButton.PRIMARY && event1.getClickCount() == 2) {
                 editTitle();

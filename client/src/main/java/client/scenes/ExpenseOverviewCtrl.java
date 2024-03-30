@@ -87,7 +87,6 @@ public class ExpenseOverviewCtrl implements Initializable{
             } else {
                 createNewExpense(expenseTitle, expenseAmount, payer);
             }
-            mainCtrl.showEventOverview(event);
         } catch (Exception e){
             e.printStackTrace();
         }
@@ -107,6 +106,7 @@ public class ExpenseOverviewCtrl implements Initializable{
         }
         server.send("/app/" + event.getId() + "/expenses", newExpense);
         eventCtrl.addExpense(newExpense);
+        mainCtrl.showEventOverview(event);
     }
 
     public void editExpense(String expenseTitle, double expenseAmount, User payer) {
@@ -129,8 +129,9 @@ public class ExpenseOverviewCtrl implements Initializable{
                 expense.setOwingUsers(Collections.emptyList());
             }
             server.editExpense(event.getId(), expense.getId(), expense);
-        } else {
             mainCtrl.showEventOverview(event);
+        } else {
+            mainCtrl.showExpenseDetails(expense);
         }
     }
 
@@ -144,6 +145,7 @@ public class ExpenseOverviewCtrl implements Initializable{
         populateWhoPaidComboBox();
 
         if (expense != null) {
+            addButton.setText("Edit");
             titleTextBox.setText(expense.getTitle());
             amountTextBox.setText(String.valueOf(expense.getAmount()));
             whoPaidComboBox.setValue(expense.getPayer());
@@ -158,6 +160,7 @@ public class ExpenseOverviewCtrl implements Initializable{
 
             this.expense = expense;
         } else {
+            addButton.setText("Add");
             titleTextBox.setText("");
             amountTextBox.setText("");
             whoPaidComboBox.setValue(null);
@@ -176,7 +179,11 @@ public class ExpenseOverviewCtrl implements Initializable{
     }
 
     public void abortButtonClicked() {
-        mainCtrl.showEventOverview(event);
+        if (expense != null) {
+            mainCtrl.showExpenseDetails(expense);
+        } else {
+            mainCtrl.showEventOverview(event);
+        }
     }
 
     public void splitEqualChecked() {
