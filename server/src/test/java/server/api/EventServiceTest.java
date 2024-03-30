@@ -1,13 +1,10 @@
 package server.api;
 
 import commons.Event;
-import commons.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.server.ResponseStatusException;
 import server.database.EventRepository;
 import server.database.UserRepository;
 import server.service.EventService;
@@ -18,7 +15,6 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
 public class EventServiceTest {
@@ -69,7 +65,8 @@ public class EventServiceTest {
     @Test
     public void testGetByCode() {
         Event event1 = new Event("event1");
-        when(eventRepository.findByInviteCode(event1.getInviteCode())).thenReturn(Optional.of(event1));
+        when(eventRepository.findByInviteCode(event1.getInviteCode()))
+                .thenReturn(Optional.of(event1));
 
         Event result = eventService.getByInviteCode(event1.getInviteCode());
 
