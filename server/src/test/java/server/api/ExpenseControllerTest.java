@@ -7,7 +7,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import server.service.ExpenseService;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
@@ -66,5 +70,53 @@ public class ExpenseControllerTest {
         verify(expenseService, times(1)).editExpense(id1, expense1.getId(), newExpense);
     }
 
-    // Add more tests for other methods in the ExpenseController class
+    @Test
+    public void testGetExpenses(){
+        Long id1 = event1.getId();
+        List<Expense> expenses = List.of(expense1,expense2);
+        ResponseEntity<List<Expense>> re = new ResponseEntity<>(expenses, HttpStatus.OK);
+        when(expenseService.getExpenses(id1, "")).thenReturn(re);
+
+        List<Expense> result = expenseController.getExpenses(id1, "").getBody();
+
+        assertEquals(expenses, result);
+        verify(expenseService, times(1)).getExpenses(id1,"");
+    }
+
+    @Test
+    public void testGetExpenses2(){
+        Long id1 = event1.getId();
+        List<Expense> expenses = List.of(expense1,expense2);
+        ResponseEntity<List<Expense>> re = new ResponseEntity<>(expenses, HttpStatus.OK);
+        when(expenseService.getExpenses(id1, "")).thenReturn(re);
+
+        List<Expense> result = expenseController.getExpenses(id1).getBody();
+
+        assertEquals(expenses, result);
+        verify(expenseService, times(1)).getExpenses(id1,"");
+    }
+
+    @Test
+    public void testGetExpenseById(){
+        Long id1 = event1.getId();
+        ResponseEntity<Expense> re = new ResponseEntity<>(expense1, HttpStatus.OK);
+        when(expenseService.getExpense(id1, expense1.getId())).thenReturn(re);
+
+        Expense result = expenseController.getExpenseById(id1, expense1.getId()).getBody();
+
+        assertEquals(expense1, result);
+        verify(expenseService, times(1)).getExpense(id1,expense1.getId());
+    }
+
+    @Test
+    public void testDeleteExpense(){
+        Long id1 = event1.getId();
+        ResponseEntity<Boolean> re = new ResponseEntity<>(true, HttpStatus.OK);
+        when(expenseService.deleteExpense(id1, expense1.getId())).thenReturn(re);
+
+        Boolean result = expenseController.deleteExpense(id1, expense1.getId()).getBody();
+
+        assertEquals(true, result);
+        verify(expenseService, times(1)).deleteExpense(id1,expense1.getId());
+    }
 }
