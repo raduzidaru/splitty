@@ -40,27 +40,30 @@ public class ExpenseControllerTest {
 
     @Test
     public void createExpense(){
-        when(expenseService.createExpense(event1.getId(), expense1)).thenReturn(expense1);
-        when(expenseService.createExpense(event2.getId(), expense2)).thenReturn(expense2);
+        Long id1 = event1.getId();
+        Long id2 = event2.getId();
+        when(expenseService.createExpense(id1, expense1)).thenReturn(expense1);
+        when(expenseService.createExpense(id2, expense2)).thenReturn(expense2);
 
-        Expense result1 = expenseController.createExpense(event1.getId(), expense1);
-        Expense result2 = expenseController.createExpense(event2.getId(), expense2);
+        Expense result1 = expenseController.createExpense(id1, expense1);
+        Expense result2 = expenseController.createExpense(id2, expense2);
 
         assertEquals(expense1, result1);
         assertEquals(expense2, result2);
-        verify(expenseService, times(1)).createExpense(event1.getId(), expense1);
-        verify(expenseService, times(1)).createExpense(event2.getId(), expense2);
+        verify(expenseService, times(1)).createExpense(id1, expense1);
+        verify(expenseService, times(1)).createExpense(id2, expense2);
     }
 
     @Test
     public void modifyExpense(){
+        Long id1 = event1.getId();
         Expense newExpense = new Expense("new_title", 13.7, expense1.getPayer(), event1);
-        when(expenseService.editExpense(event1.getId(), expense1.getId(), newExpense)).thenReturn(newExpense);
+        when(expenseService.editExpense(id1, expense1.getId(), newExpense)).thenReturn(newExpense);
 
-        Expense result = expenseController.editExpense(event1.getId(), expense1.getId(), newExpense);
+        Expense result = expenseController.editExpense(id1, expense1.getId(), newExpense);
 
         assertEquals(newExpense, result);
-        verify(expenseService, times(1)).editExpense(event1.getId(), expense1.getId(), newExpense);
+        verify(expenseService, times(1)).editExpense(id1, expense1.getId(), newExpense);
     }
 
     // Add more tests for other methods in the ExpenseController class

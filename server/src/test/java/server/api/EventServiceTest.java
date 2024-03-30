@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import server.database.EventRepository;
-import server.database.UserRepository;
 import server.service.EventService;
 import server.service.UserService;
 
