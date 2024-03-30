@@ -66,11 +66,16 @@ public class EventExpensesCtrl {
             item.setPrimaryText(expense.getTitle());
             item.setSecondaryText("Paid by " + expense.getPayer().getName());
             item.setValue(expense.getAmount());
+            item.setOnClickData(expense, this);
             // TODO: Make not random :)
             if (Math.random() > 0.5) item.setSubValue((Math.random() - 0.5) * expense.getAmount());
             expenses.add(item);
         }
         container.getChildren().setAll(expenses);
+    }
+
+    public void showExpenseDetails(Expense expense) {
+        mainCtrl.showExpenseDetails(expense);
     }
 
     public void expenseSetup() {
@@ -82,6 +87,7 @@ public class EventExpensesCtrl {
                         item.setPrimaryText(e.getTitle());
                         item.setSecondaryText("Paid by " + e.getPayer().getName());
                         item.setValue(e.getAmount());
+                        item.setOnClickData(e, this);
                         container.getChildren().add(item);
                     }
                 });

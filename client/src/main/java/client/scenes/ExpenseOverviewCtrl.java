@@ -1,6 +1,7 @@
 package client.scenes;
 
 import client.utils.ServerUtils;
+import commons.Debt;
 import commons.Event;
 import commons.Expense;
 import commons.User;
@@ -101,7 +102,6 @@ public class ExpenseOverviewCtrl implements Initializable{
             } else {
                 createNewExpense(expenseTitle, expenseAmount, payer);
             }
-            mainCtrl.showEventOverview(event);
         } catch (Exception e){
             e.printStackTrace();
         }
@@ -112,9 +112,16 @@ public class ExpenseOverviewCtrl implements Initializable{
         Expense newExpense = new Expense(expenseTitle, expenseAmount, payer, event);
         if (isSplitEqualChecked) {
             newExpense.setOwingUsers(event.getUsers());
+            for (Debt debt: newExpense.getDebts()) {
+                if (debt.getUser().equals(payer)) {
+                    debt.setPaid(true);
+                    break;
+                }
+            }
         }
         server.send("/app/" + event.getId() + "/expenses", newExpense);
         eventCtrl.addExpense(newExpense);
+        mainCtrl.showEventOverview(event);
     }
 
     public void editExpense(String expenseTitle, double expenseAmount, User payer) {
@@ -128,11 +135,18 @@ public class ExpenseOverviewCtrl implements Initializable{
             expense.setTitle(expenseTitle);
             expense.setAmount(expenseAmount);
             expense.setPayer(payer);
-            expense.setOwingUsers(isSplitEqualChecked ?
-                    event.getUsers() : Collections.emptyList());
+            if (isSplitEqualChecked) {
+                expense.setOwingUsers(event.getUsers());
+                for (Debt debt: expense.getDebts()) {
+                    debt.setPaid(debt.getUser().equals(payer));
+                }
+            } else {
+                expense.setOwingUsers(Collections.emptyList());
+            }
             server.editExpense(event.getId(), expense.getId(), expense);
-        } else {
             mainCtrl.showEventOverview(event);
+        } else {
+            mainCtrl.showExpenseDetails(expense);
         }
     }
 
@@ -146,6 +160,7 @@ public class ExpenseOverviewCtrl implements Initializable{
         populateWhoPaidComboBox();
 
         if (expense != null) {
+            addButton.setText("Edit");
             titleTextBox.setText(expense.getTitle());
             amountTextBox.setText(String.valueOf(expense.getAmount()));
             whoPaidComboBox.setValue(expense.getPayer());
@@ -160,6 +175,7 @@ public class ExpenseOverviewCtrl implements Initializable{
 
             this.expense = expense;
         } else {
+            addButton.setText("Add");
             titleTextBox.setText("");
             amountTextBox.setText("");
             whoPaidComboBox.setValue(null);
@@ -178,7 +194,11 @@ public class ExpenseOverviewCtrl implements Initializable{
     }
 
     public void abortButtonClicked() {
-        mainCtrl.showEventOverview(event);
+        if (expense != null) {
+            mainCtrl.showExpenseDetails(expense);
+        } else {
+            mainCtrl.showEventOverview(event);
+        }
     }
 
     public void splitEqualChecked() {

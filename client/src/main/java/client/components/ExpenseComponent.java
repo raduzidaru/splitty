@@ -1,6 +1,8 @@
 package client.components;
 
+import client.scenes.EventExpensesCtrl;
 import client.utils.ValueColor;
+import commons.Expense;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
@@ -20,6 +22,14 @@ public class ExpenseComponent extends BasicComponent {
     private double value;
     private Optional<Double> subValue;
 
+    private EventExpensesCtrl controller;
+    private Expense expense;
+
+    public void setOnClickData(Expense expense, EventExpensesCtrl controller) {
+        this.expense = expense;
+        this.controller = controller;
+    }
+
     public ExpenseComponent() {
         FXMLLoader fxmlLoader = new FXMLLoader(
                 getClass().getResource("/client/components/ExpenseComponent.fxml"));
@@ -37,7 +47,7 @@ public class ExpenseComponent extends BasicComponent {
     }
 
     public void onClick() {
-        System.out.println("Clicked on " + getPrimaryText());
+        controller.showExpenseDetails(expense);
     }
 
     public Optional<Double> getSubValue() {

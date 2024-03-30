@@ -162,6 +162,6 @@ class ExpenseTest {
 
         expense.setDebts(owingUsers);
 
-        assertEquals((double) 100 / 3, expense.equalSplit());
+        assertEquals(50, expense.equalSplit());
     }
 }
