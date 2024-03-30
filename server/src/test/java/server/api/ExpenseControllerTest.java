@@ -7,11 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import server.service.EventService;
 import server.service.ExpenseService;
-
-import java.util.Arrays;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
@@ -37,12 +33,13 @@ public class ExpenseControllerTest {
         User user2 = new User("Rock", "rock@gmail.ro");
         event1 = new Event("event_1");
         event2 = new Event("event_2");
-        expense1 = new Expense("expense_1", 15.5, user1);
-        expense2 = new Expense("expense_2", 0.55, user2);
+
+        expense1 = new Expense("expense_1", 15.5, user1, event1);
+        expense2 = new Expense("expense_2", 0.55, user2, event1);
     }
 
     @Test
-    public void testCreateExpense() {
+    public void createExpense(){
         when(expenseService.createExpense(event1.getId(), expense1)).thenReturn(expense1);
         when(expenseService.createExpense(event2.getId(), expense2)).thenReturn(expense2);
 
@@ -56,8 +53,8 @@ public class ExpenseControllerTest {
     }
 
     @Test
-    public void testEditExpense() {
-        Expense newExpense = new Expense("new_title", 13.7, expense1.getPayer());
+    public void modifyExpense(){
+        Expense newExpense = new Expense("new_title", 13.7, expense1.getPayer(), event1);
         when(expenseService.editExpense(event1.getId(), expense1.getId(), newExpense)).thenReturn(newExpense);
 
         Expense result = expenseController.editExpense(event1.getId(), expense1.getId(), newExpense);
@@ -66,5 +63,5 @@ public class ExpenseControllerTest {
         verify(expenseService, times(1)).editExpense(event1.getId(), expense1.getId(), newExpense);
     }
 
-    // Todo: add more tests for other methods in the ExpenseController class
+    // Add more tests for other methods in the ExpenseController class
 }

@@ -33,7 +33,9 @@ public class EventControllerTest {
         user1 = new User("test user 1", "mail1");
         User user2 = new User("test user 2", "mail2");
         event1 = new Event("event 1", user1);
+        event1.setId(1L);
         event2 = new Event("event 2", user2);
+        event2.setId(2L);
     }
 
     @Test
@@ -60,42 +62,46 @@ public class EventControllerTest {
 
     @Test
     public void testGetById() {
-        when(eventService.getById(event1.getId())).thenReturn(event1);
+        Long id = event1.getId();
+        when(eventService.getById(id)).thenReturn(event1);
 
-        Event result = eventController.getById(event1.getId()).getBody();
+        Event result = eventController.getById(id).getBody();
 
         assertEquals(event1, result);
-        verify(eventService, times(1)).getById(event1.getId());
+        verify(eventService, times(1)).getById(id);
     }
 
     @Test
     public void testDeleteEvent() {
-        doNothing().when(eventService).deleteEvent(event1.getId());
+        Long id = event1.getId();
+        doNothing().when(eventService).deleteEvent(id);
 
-        eventController.deleteEvent(event1.getId());
+        eventController.deleteEvent(id);
 
-        verify(eventService, times(1)).deleteEvent(event1.getId());
+        verify(eventService, times(1)).deleteEvent(id);
     }
 
     @Test
     public void testGetParticipants() {
+        Long id = event1.getId();
         List<User> users = new ArrayList<>(List.of(user1));
 
-        when(eventService.getParticipants(event1.getId())).thenReturn(users);
+        when(eventService.getParticipants(id)).thenReturn(users);
 
-        List<User> result = eventController.getParticipants(event1.getId());
+        List<User> result = eventController.getParticipants(id);
 
         assertEquals(users, result);
-        verify(eventService, times(1)).getParticipants(event1.getId());
+        verify(eventService, times(1)).getParticipants(id);
     }
 
     @Test
     public void testUpdateEvent() {
-        when(eventService.updateEvent(event1.getId(), "changed title")).thenReturn(event1);
+        Long id = event1.getId();
+        when(eventService.updateEvent(id, "changed title")).thenReturn(event1);
 
-        Event result = eventController.updateEvent(event1.getId(), "changed title").getBody();
+        Event result = eventController.updateEvent(id, "changed title").getBody();
 
         assertEquals(event1, result);
-        verify(eventService, times(1)).updateEvent(event1.getId(), "changed title");
+        verify(eventService, times(1)).updateEvent(id, "changed title");
     }
 }

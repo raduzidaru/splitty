@@ -8,6 +8,7 @@ import org.mockito.MockitoAnnotations;
 import server.database.EventRepository;
 import server.database.UserRepository;
 import server.service.EventService;
+import server.service.UserService;
 
 import java.util.Arrays;
 import java.util.List;
@@ -21,14 +22,14 @@ public class EventServiceTest {
     private EventRepository eventRepository;
 
     @Mock
-    private UserRepository userRepository;
+    private UserService userService;
 
     private EventService eventService;
 
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.openMocks(this);
-        eventService = new EventService(eventRepository, userRepository);
+        eventService = new EventService(eventRepository, userService);
     }
 
     @Test
