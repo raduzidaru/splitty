@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
@@ -20,7 +20,6 @@ class EventTest {
     void constructorTest(){
         Event event = new Event("Trip", SOME_USER);
         Optional<User> participant = event.addParticipant(ANOTHER_USER);
-        event.addExpense(new Expense("Fuel", 99.30d, participant.get()));
         assertNotNull(event);
     }
 
@@ -41,7 +40,7 @@ class EventTest {
     void addParticipants() {
         Event event = new Event("Trip",SOME_USER);
         event.addParticipant(ANOTHER_USER);
-        HashSet<User> participants = new HashSet<>();
+        LinkedList<User> participants = new LinkedList<>();
         participants.add(SOME_USER);
         participants.add(ANOTHER_USER);
         assertEquals(participants, event.getUsers());
@@ -54,7 +53,7 @@ class EventTest {
 
         assertTrue(event.removeParticipant(ANOTHER_USER));
 
-        HashSet<Object> participants = new HashSet<>();
+        LinkedList<Object> participants = new LinkedList<>();
         participants.add(SOME_USER);
 
         assertEquals(participants, event.getUsers());
@@ -68,25 +67,6 @@ class EventTest {
         System.out.println(event.getInviteCode());
     }
 
-    @Test
-    void addExpenses() {
-        Event event = new Event("Trip", SOME_USER);
-        Expense expense = new Expense("Fuel", 95.50d, SOME_USER);
-        event.addExpense(expense);
-
-        HashSet<Expense> expenses = new HashSet<>();
-        expenses.add(expense);
-
-        assertEquals(expenses, event.getExpenses());
-    }
-
-    @Test
-    void getExpense() {
-        Event event = new Event("Trip", SOME_USER);
-        HashSet<Object> expenses = new HashSet<>();
-        assertEquals(expenses, event.getExpenses());
-    }
-
 //    @Test
 //    void getAdmin() {
 //        Event event = new Event("Trip","John Smith");
@@ -97,7 +77,7 @@ class EventTest {
     void joinEvent() {
         Event event = new Event("Trip",SOME_USER);
 
-        HashSet<Object> participants = new HashSet<>();
+        LinkedList<Object> participants = new LinkedList<>();
         participants.add(SOME_USER);
 
         String correctCode = event.getInviteCode();
