@@ -9,6 +9,11 @@
   - client/src/main/java/client/Main.java
 
 
+- At the moment you cannot create users yet. Instead, every time the application is started an event
+is created with some participants in it. To join it, [retrieve the invite code from the API](http://localhost:8080/api/v1/events/1)
+and use it to join the event.
+
+
 ## How to use Splitty
 - On the starter page you have the option to either create a new event
 or join an already existing one with its respective invite code. On this same page
