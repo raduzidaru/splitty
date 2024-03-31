@@ -29,6 +29,8 @@ import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
 
+import java.util.Locale;
+
 public class MainCtrl {
     private Stage primaryStage;
     private MyFXML loader;
@@ -255,6 +257,15 @@ public class MainCtrl {
         primaryStage.setTitle("Event: Invitation Screen");
         invitationCtrl.setEvent(event);
         primaryStage.setScene(invitation);
+    }
+
+    public void translateAll(Locale locale){
+
+        startScreenCtrl.setChildrenLanguage(locale);
+        eventOverviewCtrl.setChildrenLanguage(locale);
+        invitationCtrl.setChildrenLanguage(locale);
+        expenseOverviewCtrl.setChildrenLanguage(locale);
+        contactDetailsCtrl.setChildrenLanguage(locale);
     }
 
     public void showParticipantDetails(User user, Event event){

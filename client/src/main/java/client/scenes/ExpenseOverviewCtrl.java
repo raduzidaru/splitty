@@ -39,6 +39,21 @@ public class ExpenseOverviewCtrl implements Initializable{
     private Button splitEqualButton;
 
     @FXML
+    private Label addEditExpenseLabel;
+
+    @FXML
+    private Label whoPaidLabel;
+
+    @FXML
+    private Label whatForLabel;
+
+    @FXML
+    private Label howMuchLabel;
+
+    @FXML
+    private Label howToSplitLabel;
+
+    @FXML
     private CheckBox splitEqualBox;
     private Event event;
     private boolean isSplitEqualChecked;
@@ -198,5 +213,21 @@ public class ExpenseOverviewCtrl implements Initializable{
         alert.showAndWait();
     }
 
+    public void setChildrenLanguage(Locale locale) {
+        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
+
+        whoPaidComboBox.setPromptText(bundle.getString("expense.who.paid.combobox.prompt"));
+        addButton.setText(bundle.getString("expense.add.button.text"));
+        abortButton.setText(bundle.getString("expense.cancel.button.text"));
+        splitEqualBox.setText(bundle.getString("expense.split.equal.checkbox.text"));
+        titleTextBox.setPromptText(bundle.getString("expense.title.textfield.prompt"));
+        amountTextBox.setPromptText(bundle.getString("expense.amount.textfield.prompt"));
+        addEditExpenseLabel.setText(bundle.getString("expense.add.edit.label"));
+        whoPaidLabel.setText(bundle.getString("expense.who.paid.label"));
+        whatForLabel.setText(bundle.getString("expense.what.for.label"));
+        howMuchLabel.setText(bundle.getString("expense.how.much.label"));
+        howToSplitLabel.setText(bundle.getString("expense.how.to.split.label"));
+
+    }
 
 }

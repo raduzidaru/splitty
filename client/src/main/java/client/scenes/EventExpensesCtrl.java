@@ -7,10 +7,14 @@ import commons.Expense;
 import jakarta.inject.Inject;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 public class EventExpensesCtrl {
     private final ServerUtils server;
@@ -19,6 +23,10 @@ public class EventExpensesCtrl {
 
     @FXML
     private VBox container;
+    @FXML
+    private Button addExpenseButton;
+    @FXML
+    private TextField searchBar;
 
     @Inject
     public EventExpensesCtrl(ServerUtils server, MainCtrl mainCtrl, EventOverviewCtrl eventCtrl) {
@@ -84,5 +92,12 @@ public class EventExpensesCtrl {
                     }
                 });
             });
+    }
+
+    public void setChildrenLanguage(Locale locale){
+        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
+
+        addExpenseButton.setText(bundle.getString("add.expense.button.text"));
+        searchBar.setPromptText(bundle.getString("event.expenses.search.prompt"));
     }
 }

@@ -7,13 +7,12 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+
 import java.net.URL;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class StartScreenCtrl implements Initializable {
@@ -35,6 +34,18 @@ public class StartScreenCtrl implements Initializable {
 
     @FXML
     private ListView<String> eventList;
+
+    @FXML
+    private Label allEventsLabel;
+
+    @FXML
+    private Label createNewLabel;
+
+    @FXML
+    private Label joinEventLabel;
+
+    @FXML
+    private Label recentlyViewedEventsLabel;
 
     private List<Event> recentlyViewed = new LinkedList<>();
 
@@ -118,6 +129,28 @@ public class StartScreenCtrl implements Initializable {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+    public void setChildrenLanguage(Locale locale) {
+        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
+
+        createButton.setText(bundle.getString("start.screen.createButtonLabel"));
+        createTextBox.setPromptText(bundle.getString("start.screen.createTextBoxPrompt"));
+        joinButton.setText(bundle.getString("start.screen.joinButtonLabel"));
+        joinTextBox.setPromptText(bundle.getString("start.screen.joinTextBoxPrompt"));
+        recentlyViewedEventsLabel.setText(
+                bundle.getString("start.screen.recentlyViewedEventsLabel"));
+        allEventsLabel.setText(bundle.getString("start.screen.allEventsLabel"));
+        createNewLabel.setText(bundle.getString("start.screen.createNewLabel"));
+        joinEventLabel.setText(bundle.getString("start.screen.joinEventLabel"));
+    }
+
+    public void translateToDutch(){
+        mainCtrl.translateAll(new Locale("nl", "NL"));
+    }
+
+    public void translateToEnglish(){
+        mainCtrl.translateAll(Locale.ENGLISH);
     }
 
 }

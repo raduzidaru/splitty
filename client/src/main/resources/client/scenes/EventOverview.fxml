@@ -21,7 +21,7 @@
                   </Label>
                </children>
             </VBox>
-            <Button accessibleText="Back to all events" layoutX="23.0" layoutY="11.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#back" prefHeight="30.0" prefWidth="98.0" text="Back " AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="15.0" AnchorPane.topAnchor="10.0">
+            <Button fx:id="backButton" accessibleText="Back to all events" layoutX="23.0" layoutY="11.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#back" prefHeight="30.0" prefWidth="98.0" text="Back " AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="15.0" AnchorPane.topAnchor="10.0">
                <font>
                   <Font name="System Bold" size="20.0" />
                </font>
@@ -38,6 +38,8 @@
                      </padding>
                   </Label>
                </graphic></Button>
+               <Button layoutX="634.0" layoutY="13.0" mnemonicParsing="false" onAction="#translateToDutch" text="NL" />
+               <Button layoutX="590.0" layoutY="13.0" mnemonicParsing="false" onAction="#translateToEnglish" text="EN" />
          </children>
       </AnchorPane>
       <AnchorPane layoutY="50.0" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="35.0" prefWidth="700.0" style="-fx-background-color: #f2f2f2;" styleClass="navbar" stylesheets="@/client/styles/styles.css" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="50.0">
