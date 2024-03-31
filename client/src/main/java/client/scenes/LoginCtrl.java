@@ -1,6 +1,7 @@
 package client.scenes;
 
 import client.utils.ServerUtils;
+import commons.User;
 import jakarta.inject.Inject;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -26,7 +27,9 @@ public class LoginCtrl {
     public void login(){
         String username = usernameField.getText();
         String password = passwordField.getText();
+
         // no username entered
+        // (error)
         if(username.isEmpty()){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error with input");
@@ -37,11 +40,18 @@ public class LoginCtrl {
         }
 
         // normal non-admin user
+        // (good to go)
         if(password.isEmpty()){
+            // if there is no user with the given name, create a new one
+            User user = serverUtils.getUserByName(username);
+            if(user == null){
+                serverUtils.createUser(new User(username, ""));
+            }
             mainCtrl.showStartScreen();
             return;
         }
 
+        // (error)
         if(!serverUtils.validatePassword(password)){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error with input");

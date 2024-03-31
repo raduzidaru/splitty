@@ -25,6 +25,7 @@ import java.util.function.Consumer;
 
 import commons.Event;
 import commons.Expense;
+import commons.User;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.Form;
@@ -167,5 +168,30 @@ public class ServerUtils {
 			System.err.println("Error: " + res.getStatus());
 			throw new RuntimeException("Authentication response failure");
 		}
+	}
+
+	public User getUserByName(String username){
+		List<User> users =  ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/v1/users")
+				.request()
+				.get(new GenericType<List<User>>() {});
+
+		if(users != null){
+			for(User u: users){
+				if(u != null && u.getName().equals(username)){
+					return u;
+				}
+			}
+		}
+
+		return null;
+	}
+
+	public void createUser(User user){
+		ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/v1/users")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.post(Entity.entity(user, APPLICATION_JSON_TYPE), User.class);
 	}
 }
