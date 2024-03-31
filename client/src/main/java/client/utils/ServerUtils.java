@@ -28,7 +28,9 @@ import commons.Expense;
 import commons.User;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
+import jakarta.ws.rs.core.Form;
 import jakarta.ws.rs.core.GenericType;
+import jakarta.ws.rs.core.Response;
 import org.glassfish.jersey.client.ClientConfig;
 import org.springframework.messaging.converter.MappingJackson2MessageConverter;
 import org.springframework.messaging.simp.stomp.StompFrameHandler;
@@ -154,5 +156,50 @@ public class ServerUtils {
 
 	public void send(String dest, Object o){
 		session.send(dest, o);
+	}
+
+	public boolean validatePassword(String password){
+		Form form = new Form();
+		form.param("input", password);
+
+		Response res =  ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/v1/auth")
+				.request()
+				.post(Entity.form(form));
+
+		// Process the response
+		if (res.getStatus() == 200) {
+			// Successful response, handle accordingly
+			return res.readEntity(Boolean.class);
+		} else {
+			// Error handling
+			System.err.println("Error: " + res.getStatus());
+			throw new RuntimeException("Authentication response failure");
+		}
+	}
+
+	public User getUserByName(String username){
+		List<User> users =  ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/v1/users")
+				.request()
+				.get(new GenericType<List<User>>() {});
+
+		if (users != null){
+			for (User u: users){
+				if (u != null && u.getName().equals(username)){
+					return u;
+				}
+			}
+		}
+
+		return null;
+	}
+
+	public void createUser(User user){
+		ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/v1/users")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.post(Entity.entity(user, APPLICATION_JSON_TYPE), User.class);
 	}
 }

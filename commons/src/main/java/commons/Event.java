@@ -42,11 +42,7 @@ public class Event {
         this.generateNewInviteCode(8);
     }
 
-    /**
-     * Generates a length-digit random code each time
-     * @return the length-digit code
-     */
-    public void generateNewInviteCode(int length) {
+    public static String generateRandomCode(int length) {
         char[] chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
                 .toCharArray();
         StringBuilder result = new StringBuilder();
@@ -54,7 +50,15 @@ public class Event {
         for (int i = 0; i < length; i++){
             result.append(chars[random.nextInt(chars.length)]);
         }
-        this.inviteCode = result.toString();
+        return result.toString();
+    }
+
+    /**
+     * Generates a length-digit random code each time
+     * @return the length-digit code
+     */
+    public void generateNewInviteCode(int length) {
+        this.inviteCode = generateRandomCode(length);
     }
 
     public String getTitle() {
