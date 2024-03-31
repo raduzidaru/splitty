@@ -4,8 +4,6 @@ import client.components.EventComponent;
 import client.utils.ServerUtils;
 import commons.Event;
 import jakarta.inject.Inject;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
