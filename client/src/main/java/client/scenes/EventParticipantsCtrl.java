@@ -48,7 +48,7 @@ public class EventParticipantsCtrl {
                 u -> {
                     Platform.runLater(() -> {
                         if (!this.eventCtrl.getUsers().contains(u)){
-                            ParticipantComponent item = new ParticipantComponent();
+                            ParticipantComponent item = new ParticipantComponent(mainCtrl,eventCtrl);
                             item.setPrimaryText(u.getName());
                             item.setSecondaryText(u.getEmail());
                             item.setValue((Math.random() - 0.5) * 2000);
