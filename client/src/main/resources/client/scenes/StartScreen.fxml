@@ -96,6 +96,9 @@
                            <font>
                               <Font name="System Bold" size="24.0" />
                            </font>
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
                         </Label>
                         <Label fx:id="createEventLabel" prefWidth="1000.0" text="Create a new event...">
                            <font>
