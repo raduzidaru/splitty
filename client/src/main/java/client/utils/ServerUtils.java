@@ -27,7 +27,9 @@ import commons.Event;
 import commons.Expense;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
+import jakarta.ws.rs.core.Form;
 import jakarta.ws.rs.core.GenericType;
+import jakarta.ws.rs.core.Response;
 import org.glassfish.jersey.client.ClientConfig;
 import org.springframework.messaging.converter.MappingJackson2MessageConverter;
 import org.springframework.messaging.simp.stomp.StompFrameHandler;
@@ -145,5 +147,25 @@ public class ServerUtils {
 
 	public void send(String dest, Object o){
 		session.send(dest, o);
+	}
+
+	public boolean validatePassword(String password){
+		Form form = new Form();
+		form.param("input", password);
+
+		Response res =  ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/v1/auth")
+				.request()
+				.post(Entity.form(form));
+
+		// Process the response
+		if (res.getStatus() == 200) {
+			// Successful response, handle accordingly
+			return res.readEntity(Boolean.class);
+		} else {
+			// Error handling
+			System.err.println("Error: " + res.getStatus());
+			throw new RuntimeException("Authentication response failure");
+		}
 	}
 }

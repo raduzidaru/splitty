@@ -37,6 +37,9 @@ public class MainCtrl {
     private Scene popupWindow;
     private Parent activeModal;
 
+    private LoginCtrl loginCtrl;
+    private Scene loginScreen;
+
     private StartScreenCtrl startScreenCtrl;
     private Scene startScreen;
 
@@ -71,6 +74,11 @@ public class MainCtrl {
                 "client", "scenes", "EventOverview.fxml");
         this.eventOverviewCtrl = eventOverview.getKey();
         this.eventOverview = new Scene(eventOverview.getValue());
+
+        var loginCtrlParentPair = fxml.loadPair(LoginCtrl.class,
+                "client", "scenes", "Login.fxml");
+        this.loginCtrl = loginCtrlParentPair.getKey();
+        this.loginScreen = new Scene(loginCtrlParentPair.getValue());
 
         var startScreen = fxml.loadPair(StartScreenCtrl.class,
                 "client", "scenes", "StartScreen.fxml");
@@ -113,7 +121,7 @@ public class MainCtrl {
 
         keyboardNavigation();
 
-        showStartScreen();
+        showLoginScene();
         primaryStage.show();
     }
 
@@ -245,5 +253,9 @@ public class MainCtrl {
     public void showParticipantDetails(User user, Event event){
         participantDetailsCtrl.loadContents(user, event);
         setScene(participantDetails, "Participant: Details");
+    }
+
+    public void showLoginScene(){
+        setScene(loginScreen, "Login");
     }
 }
