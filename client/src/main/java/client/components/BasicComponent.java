@@ -6,7 +6,10 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.effect.Reflection;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.shape.Rectangle;
 
 import java.io.IOException;
 import java.text.DecimalFormat;
@@ -24,6 +27,8 @@ public class BasicComponent extends AnchorPane {
     private AnchorPane rectangle;
     @FXML
     private Button button;
+    @FXML
+    private ImageView image;
 
     private String primaryText;
     private String secondaryText;
@@ -52,6 +57,13 @@ public class BasicComponent extends AnchorPane {
             rectangle.pseudoClassStateChanged(PseudoClass.getPseudoClass("hover"), false);
         });
         button.setOnAction((event) -> onClick());
+
+        // Add circular image mask to icon
+        Rectangle mask = new Rectangle(image.getFitWidth(), image.getFitHeight());
+        mask.setArcHeight(100);
+        mask.setArcWidth(100);
+        mask.setEffect(new Reflection());
+        image.setClip(mask);
     }
 
     public void onClick() {
