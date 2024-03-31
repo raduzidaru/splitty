@@ -1,76 +1,168 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ListView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="524.0" prefWidth="676.0" style="-fx-background-color: e8e8e8;" stylesheets="@/client/styles/root.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.StartScreenCtrl">
+<AnchorPane minHeight="300.0" minWidth="400.0" prefHeight="550.0" prefWidth="700.0" style="-fx-background-color: e8e8e8;" stylesheets="@/client/styles/root.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.StartScreenCtrl">
     <children>
-        <Label fx:id="createNewLabel" layoutX="96.0" layoutY="81.0" text="Create New Event">
-            <font>
-                <Font name="Gill Sans MT Bold" size="18.0" />
-            </font>
-        </Label>
-        <TextField fx:id="createTextBox" accessibleText="Give a title to your new event" layoutX="92.0" layoutY="119.0" onAction="#createEvent" prefHeight="26.0" prefWidth="317.0" promptText="Title" />
-        <Button fx:id="createButton" accessibleText="Create a new event" layoutX="434.0" layoutY="111.0" mnemonicParsing="false" onAction="#createEvent" prefHeight="41.0" prefWidth="91.0" style="-fx-background-radius: 8;" text="Create">
-         <graphic>
-            <ImageView fitHeight="30.0" fitWidth="31.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@/client/images/add.png" />
-               </image>
-            </ImageView>
-         </graphic>
-         <font>
-            <Font name="Gill Sans MT" size="12.0" />
-         </font></Button>
-        <Label fx:id="joinEventLabel" layoutX="96.0" layoutY="172.0" text="Join Event">
-            <font>
-                <Font name="Gill Sans MT Bold" size="18.0" />
-            </font>
-        </Label>
-        <TextField fx:id="joinTextBox" accessibleText="Paste the ivite code of an event" layoutX="92.0" layoutY="208.0" onAction="#joinEvent" prefHeight="26.0" prefWidth="318.0" promptText="Invite Code" />
-        <Button fx:id="joinButton" accessibleText="Join an event" layoutX="434.0" layoutY="199.0" mnemonicParsing="false" onAction="#joinEvent" prefHeight="44.0" prefWidth="86.0" style="-fx-background-radius: 8;" text="Join">
-         <font>
-            <Font name="Gill Sans MT" size="12.0" />
-         </font>
-         <graphic>
-            <ImageView fitHeight="36.0" fitWidth="41.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@/client/images/cooperate.png" />
-               </image>
-            </ImageView>
-         </graphic></Button>
-        <Label fx:id="recentlyViewedEventsLabel" layoutX="92.0" layoutY="255.0" text="Recently Viewed Events">
-            <font>
-                <Font name="Gill Sans MT Bold" size="18.0" />
-            </font>
-        </Label>
-      <ListView fx:id="eventList" layoutX="92.0" layoutY="282.0" prefHeight="182.0" prefWidth="421.0" />
-      <Pane prefHeight="49.0" prefWidth="676.0" style="-fx-background-color: FFFFFF;">
-         <padding>
-            <Insets left="10.0" right="10.0" />
-         </padding>
+        <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="50.0" prefWidth="676.0" style="-fx-background-color: #f2f2f2; -fx-border-color: d9d9d9;" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <VBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="50.0" prefWidth="480.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="110.0" AnchorPane.rightAnchor="110.0" AnchorPane.topAnchor="0.0">
+                    <children>
+                        <Label fx:id="headerLabel" alignment="CENTER" prefHeight="50.0" prefWidth="287.0" text="Home page">
+                            <font>
+                                <Font name="System Bold" size="34.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+                <Button layoutX="634.0" layoutY="13.0" mnemonicParsing="false" onAction="#translateToDutch" text="NL" />
+                <Button layoutX="590.0" layoutY="13.0" mnemonicParsing="false" onAction="#translateToEnglish" text="EN" />
+            </children>
+        </AnchorPane>
+      <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="50.0">
          <children>
-            <Label fx:id="allEventsLabel" layoutX="281.0" layoutY="10.0" text="All Events">
-               <font>
-                  <Font name="Gill Sans MT Bold" size="24.0" />
-               </font>
-            </Label>
-            <Label layoutX="14.0" layoutY="4.0" text="Splitty">
-               <font>
-                  <Font name="Tw Cen MT" size="36.0" />
-               </font>
-            </Label>
-            <Button layoutX="610.0" layoutY="12.0" mnemonicParsing="false" onAction="#translateToDutch" text="NL" />
-            <Button layoutX="568.0" layoutY="12.0" mnemonicParsing="false" onAction="#translateToEnglish" text="EN" />
+              <AnchorPane maxWidth="1000.0" prefHeight="495.0" prefWidth="640.0">
+                  <children>
+                      <VBox alignment="TOP_CENTER" prefHeight="307.0" prefWidth="640.0" spacing="6.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                          <children>
+                        <Label fx:id="myEventsLabel" maxWidth="-Infinity" prefWidth="1000.0" text="My events">
+                           <font>
+                              <Font name="System Bold" size="24.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </Label>
+                              <VBox fx:id="container" alignment="TOP_CENTER" prefHeight="0.0" prefWidth="640.0">
+                                  <children>
+                                      <AnchorPane maxHeight="-Infinity" maxWidth="1000.0" minHeight="-Infinity" minWidth="300.0" prefHeight="80.0" prefWidth="500.0" style="-fx-background-color: #f2f2f2; -fx-background-radius: 10;">
+                                          <VBox.margin>
+                                              <Insets />
+                                          </VBox.margin>
+                                          <children>
+                                              <Circle fill="#d9d9d9" layoutX="40.0" layoutY="40.0" radius="32.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" AnchorPane.bottomAnchor="8.0" AnchorPane.leftAnchor="8.0" AnchorPane.topAnchor="8.0" />
+                                              <Label layoutX="94.0" layoutY="14.0" prefHeight="35.0" prefWidth="334.0" text="Event 1" AnchorPane.leftAnchor="85.0" AnchorPane.topAnchor="13.0">
+                                                  <font>
+                                                      <Font name="System Bold" size="24.0" />
+                                                  </font>
+                                              </Label>
+                                              <Label layoutX="94.0" layoutY="44.0" text="9 participants" AnchorPane.leftAnchor="85.0">
+                                                  <font>
+                                                      <Font size="16.0" />
+                                                  </font>
+                                              </Label>
+                                          </children>
+                                      </AnchorPane>
+                                      <AnchorPane layoutX="14.0" layoutY="14.0" maxHeight="-Infinity" maxWidth="1000.0" minHeight="-Infinity" minWidth="300.0" prefHeight="80.0" prefWidth="500.0" style="-fx-background-color: #f2f2f2; -fx-background-radius: 10;">
+                                          <children>
+                                              <Circle fill="#d9d9d9" layoutX="40.0" layoutY="40.0" radius="32.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" AnchorPane.bottomAnchor="8.0" AnchorPane.leftAnchor="8.0" AnchorPane.topAnchor="8.0" />
+                                              <Label layoutX="94.0" layoutY="14.0" prefHeight="35.0" prefWidth="334.0" text="Event 2" AnchorPane.leftAnchor="85.0" AnchorPane.topAnchor="13.0">
+                                                  <font>
+                                                      <Font name="System Bold" size="24.0" />
+                                                  </font>
+                                              </Label>
+                                              <Label layoutX="94.0" layoutY="44.0" text="3 participants" AnchorPane.leftAnchor="85.0">
+                                                  <font>
+                                                      <Font size="16.0" />
+                                                  </font>
+                                              </Label>
+                                          </children>
+                                          <VBox.margin>
+                                              <Insets />
+                                          </VBox.margin>
+                                      </AnchorPane>
+                                  </children>
+                              </VBox>
+                                <Button fx:id="showAllEventsButton" accessibleText="Add or edit a participant" graphicTextGap="10.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="1000.0" styleClass="button-red" text="Show all events">
+                                    <graphic>
+                                        <Label styleClass="icon" text="" textFill="WHITE" translateY="-1.0">
+                                            <font>
+                                                <Font size="20.0" />
+                                            </font>
+                              </Label>
+                                    </graphic>
+                                    <font>
+                                        <Font name="System Bold" size="20.0" />
+                                    </font>
+                           <VBox.margin>
+                              <Insets top="6.0" />
+                           </VBox.margin>
+                                </Button>
+                        <Label fx:id="addEventLabel" prefWidth="1000.0" text="Add an event">
+                           <font>
+                              <Font name="System Bold" size="24.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="createEventLabel" prefWidth="1000.0" text="Create a new event...">
+                           <font>
+                              <Font size="20.0" />
+                           </font>
+                        </Label>
+                        <HBox prefHeight="0.0" prefWidth="640.0" spacing="10.0">
+                           <children>
+                              <TextField fx:id="createEventInput" prefHeight="30.0" prefWidth="1000.0" promptText="Title">
+                                  <font>
+                                      <Font size="16.0" />
+                                  </font>
+                              </TextField>
+                               <Button fx:id="createEventButton" accessibleText="Back to all events" graphicTextGap="10.0" layoutX="60.0" layoutY="355.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#createEvent" prefHeight="35.0" prefWidth="180.0" styleClass="button-blue" text="Create" AnchorPane.leftAnchor="60.0" AnchorPane.rightAnchor="60.0">
+                                   <font>
+                                       <Font name="System Bold" size="20.0" />
+                                   </font>
+                                 <graphic>
+                                    <Label styleClass="icon" text="+" textFill="WHITE">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                       <padding>
+                                          <Insets top="-3.0" />
+                                       </padding>
+                                    </Label>
+                                 </graphic>
+                              </Button>
+                           </children>
+                        </HBox>
+                        <Label fx:id="joinEventLabel" prefWidth="1000.0" text="...or join an existing event">
+                           <font>
+                              <Font size="20.0" />
+                           </font>
+                        </Label>
+                        <HBox prefHeight="0.0" prefWidth="640.0" spacing="10.0">
+                           <children>
+                              <TextField fx:id="joinEventInput" prefHeight="30.0" prefWidth="1000.0" promptText="Invite code">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </TextField>
+                              <Button fx:id="joinEventButton" accessibleText="Back to all events" graphicTextGap="10.0" layoutX="60.0" layoutY="355.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#joinEvent" prefHeight="35.0" prefWidth="180.0" styleClass="button-blue" text="Join" AnchorPane.leftAnchor="60.0" AnchorPane.rightAnchor="60.0">
+                                 <font>
+                                    <Font name="System Bold" size="20.0" />
+                                 </font>
+                                 <graphic>
+                                    <Label styleClass="icon" text="" textFill="WHITE">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                       <padding>
+                                          <Insets top="-3.0" />
+                                       </padding>
+                                    </Label>
+                                 </graphic>
+                              </Button>
+                           </children>
+                        </HBox>
+                          </children>
+                      </VBox>
+                  </children>
+              </AnchorPane>
          </children>
-      </Pane>
+         <padding>
+            <Insets bottom="6.0" left="30.0" right="30.0" top="6.0" />
+         </padding>
+      </VBox>
     </children>
 </AnchorPane>
