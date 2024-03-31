@@ -176,9 +176,9 @@ public class ServerUtils {
 				.request()
 				.get(new GenericType<List<User>>() {});
 
-		if(users != null){
-			for(User u: users){
-				if(u != null && u.getName().equals(username)){
+		if (users != null){
+			for (User u: users){
+				if (u != null && u.getName().equals(username)){
 					return u;
 				}
 			}
