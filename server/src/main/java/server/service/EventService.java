@@ -92,7 +92,7 @@ public class EventService {
     }
 
     @Transactional
-    public Event addParticipant(long eventId, long userId){
+    public User addParticipant(long eventId, long userId){
         Event event = getById(eventId);
         User user = userService.getUserById(userId);
         boolean success = event.addParticipant(user).isPresent();
@@ -102,7 +102,7 @@ public class EventService {
                     "User is already participating in this event"
             );
         }
-        return event;
+        return user;
     }
 
     @Transactional

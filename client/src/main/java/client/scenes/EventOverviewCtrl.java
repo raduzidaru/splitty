@@ -3,6 +3,7 @@ package client.scenes;
 import client.utils.ServerUtils;
 import commons.Event;
 import commons.Expense;
+import commons.User;
 import jakarta.inject.Inject;
 import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
@@ -31,6 +32,7 @@ public class EventOverviewCtrl implements Initializable {
 
     private Event event;
     private List<Expense> expenses;
+    private List<User> users;
 
     @FXML
     private Label title;
@@ -98,6 +100,13 @@ public class EventOverviewCtrl implements Initializable {
         showParticipants();
     }
 
+    public List<User> getUsers() {
+        return users;
+    }
+    public void addUser(User u){
+        users.add(u);
+    }
+
     public Event getEvent() {
         return event;
     }
@@ -157,6 +166,7 @@ public class EventOverviewCtrl implements Initializable {
     public void getData(Event event){
         this.event = server.getEventById(event.getId());
         this.expenses = server.getExpenses(event.getId());
+        this.users = server.getUsers(event.getId());
         title.setText(this.event.getTitle());
         participantsCtrl.loadContents();
         expensesCtrl.loadContents();
