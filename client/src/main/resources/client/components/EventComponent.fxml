@@ -6,11 +6,17 @@
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <fx:root maxWidth="1000.0" minWidth="300.0" stylesheets="@/client/styles/root.css" type="AnchorPane" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <AnchorPane fx:id="rectangle" maxHeight="-Infinity" maxWidth="1000.0" minHeight="-Infinity" minWidth="300.0" prefHeight="80.0" prefWidth="500.0" styleClass="participant-button" AnchorPane.bottomAnchor="3.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="3.0">
          <children>
-            <Circle fill="#d9d9d9" layoutX="40.0" layoutY="40.0" radius="32.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" AnchorPane.bottomAnchor="8.0" AnchorPane.leftAnchor="8.0" AnchorPane.topAnchor="8.0" />
+            <ImageView fx:id="image" fitHeight="64.0" fitWidth="64.0" layoutX="-47.0" layoutY="-35.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="8.0" AnchorPane.leftAnchor="8.0" AnchorPane.topAnchor="8.0">
+               <image>
+                  <Image url="@/client/images/default-event-icon.png" />
+               </image>
+            </ImageView>
             <Label fx:id="primaryLabel" layoutX="94.0" layoutY="14.0" prefHeight="35.0" prefWidth="334.0" text="[Primary text]" AnchorPane.leftAnchor="85.0" AnchorPane.topAnchor="13.0">
                <font>
                   <Font name="System Bold" size="24.0" />
