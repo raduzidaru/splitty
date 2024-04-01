@@ -53,6 +53,7 @@ public class EventParticipantsCtrl {
                             item.setPrimaryText(u.getName());
                             item.setSecondaryText(u.getEmail());
                             item.setValue((Math.random() - 0.5) * 2000);
+                            item.setEvent(eventCtrl.getEvent());
                             container.getChildren().add(item);
                             this.eventCtrl.addUser(u);
                         }
