@@ -41,10 +41,6 @@ public class EventService {
         return e;
     }
 
-    public Optional<Event> getByCode(String code){
-        return repo.findByInviteCode(code);
-    }
-
     public Event getById(long id){
         if (id < 0) {
             throw new ResponseStatusException(
