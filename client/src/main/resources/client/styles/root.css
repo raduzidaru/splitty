@@ -27,6 +27,17 @@
     -fx-background-color: #1C5488;
 }
 
+.button-red {
+    -fx-padding: 0;
+    -fx-background-radius: 8;
+    -fx-background-color: #A93131;
+    -fx-text-fill: white;
+}
+
+.button-red:hover {
+    -fx-background-color: #841919;
+}
+
 
 .tab-button {
     -fx-background-radius: 0;

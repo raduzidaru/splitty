@@ -15,7 +15,7 @@
          <children>
             <VBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="50.0" prefWidth="480.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="110.0" AnchorPane.rightAnchor="110.0" AnchorPane.topAnchor="0.0">
                <children>
-                  <Label fx:id="title" alignment="CENTER" prefHeight="50.0" prefWidth="287.0" text="Sign in">
+                  <Label alignment="CENTER" prefHeight="50.0" prefWidth="287.0" text="Sign in">
                      <font>
                         <Font name="System Bold" size="34.0" />
                      </font>
@@ -24,7 +24,7 @@
             </VBox>
          </children>
       </AnchorPane>
-      <AnchorPane fx:id="embeddedView" layoutY="50.0" prefHeight="495.0" prefWidth="700.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="50.0">
+      <AnchorPane layoutY="50.0" prefHeight="495.0" prefWidth="700.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="50.0">
          <children>
             <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                <children>

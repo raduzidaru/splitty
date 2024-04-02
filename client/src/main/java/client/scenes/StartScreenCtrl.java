@@ -1,13 +1,13 @@
 package client.scenes;
 
+import client.components.EventComponent;
 import client.utils.ServerUtils;
 import commons.Event;
 import jakarta.inject.Inject;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
 
 import java.net.URL;
 import java.util.LinkedList;
@@ -21,31 +21,27 @@ public class StartScreenCtrl implements Initializable {
     private final MainCtrl mainCtrl;
 
     @FXML
-    private Button joinButton;
-
+    private Label headerLabel;
     @FXML
-    private Button createButton;
-
+    private Label myEventsLabel;
     @FXML
-    private TextField createTextBox;
-
+    private VBox container;
     @FXML
-    private TextField joinTextBox;
-
+    private Button showAllEventsButton;
     @FXML
-    private ListView<String> eventList;
-
+    private Label addEventLabel;
     @FXML
-    private Label allEventsLabel;
-
+    private Label createEventLabel;
     @FXML
-    private Label createNewLabel;
-
+    private TextField createEventInput;
+    @FXML
+    private Button createEventButton;
     @FXML
     private Label joinEventLabel;
-
     @FXML
-    private Label recentlyViewedEventsLabel;
+    private TextField joinEventInput;
+    @FXML
+    private Button joinEventButton;
 
     private List<Event> recentlyViewed = new LinkedList<>();
 
@@ -57,7 +53,7 @@ public class StartScreenCtrl implements Initializable {
 
     public void createEvent(){
         try {
-            String inputTitle = createTextBox.getText();
+            String inputTitle = createEventInput.getText();
             if (inputTitle.isEmpty()){
                 startScreenAlert("A Title is required!");
                 return;
@@ -66,6 +62,7 @@ public class StartScreenCtrl implements Initializable {
             recentlyViewed.addFirst(event);
             displayInViewList();
             mainCtrl.showEventOverview(event);
+            createEventInput.setText("");
         } catch (Exception e){
             e.printStackTrace();
         }
@@ -74,53 +71,38 @@ public class StartScreenCtrl implements Initializable {
 
     public void joinEvent(){
         try {
-            String inputCode = joinTextBox.getText();
+            String inputCode = joinEventInput.getText();
             Event event = server.getEventByInviteCode(inputCode);
             // TODO make changing the invite code not lead to duplicate entries
             // since the invite code is different, the condition is false
             // so the "duplicate" event doesn't get deleted
             // but all events still point to the same one because the change
             // is persisted to the db
-            if (recentlyViewed.contains(event)){
-                recentlyViewed.remove(event);
-            }
+            recentlyViewed.remove(event);
             recentlyViewed.addFirst(event);
             displayInViewList();
             mainCtrl.showEventOverview(event);
+            joinEventInput.setText("");
         } catch (Exception e){ //This needs to be changed to handle the 404 error
             e.printStackTrace();
         }
     }
 
+    public void showAllEvents() {
+        System.out.println("Show all events");
+    }
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         displayInViewList();
-        eventList.getSelectionModel().
-                selectedItemProperty().addListener(new ChangeListener<String>()
-                {
-                    @Override
-                    public void changed(ObservableValue<? extends String> observable,
-                                        String oldValue, String newValue) {
-                        String targetTitle = eventList.getSelectionModel().getSelectedItem();
-                        Event targetEvent = null;
-                        for (Event event : recentlyViewed){
-                            if (event.getTitle().equals(targetTitle)){
-                                targetEvent = event;
-                            }
-                        }
-                        if (targetEvent != null) {
-                            recentlyViewed.remove(targetEvent);
-                            recentlyViewed.addFirst(targetEvent);
-                            mainCtrl.showEventOverview(targetEvent);
-                        }
-                    }
-                });
     }
 
     public void displayInViewList() {
-        List<String> titles = recentlyViewed.stream().map(event -> event.getTitle()).toList();
-        eventList.getItems().clear();
-        eventList.getItems().addAll(titles);
+        List<EventComponent> components = new LinkedList<>();
+        for (Event event : this.recentlyViewed) {
+            components.add(new EventComponent(mainCtrl).setEvent(event));
+        }
+        container.getChildren().setAll(components);
     }
 
     private void startScreenAlert(String message) {
@@ -134,15 +116,16 @@ public class StartScreenCtrl implements Initializable {
     public void setChildrenLanguage(Locale locale) {
         ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
 
-        createButton.setText(bundle.getString("start.screen.createButtonLabel"));
-        createTextBox.setPromptText(bundle.getString("start.screen.createTextBoxPrompt"));
-        joinButton.setText(bundle.getString("start.screen.joinButtonLabel"));
-        joinTextBox.setPromptText(bundle.getString("start.screen.joinTextBoxPrompt"));
-        recentlyViewedEventsLabel.setText(
-                bundle.getString("start.screen.recentlyViewedEventsLabel"));
-        allEventsLabel.setText(bundle.getString("start.screen.allEventsLabel"));
-        createNewLabel.setText(bundle.getString("start.screen.createNewLabel"));
-        joinEventLabel.setText(bundle.getString("start.screen.joinEventLabel"));
+        headerLabel.setText(bundle.getString("startScreen.headerLabel"));
+        myEventsLabel.setText(bundle.getString("startScreen.myEventsLabel"));
+        showAllEventsButton.setText(bundle.getString("startScreen.showAllEventsButton"));
+        addEventLabel.setText(bundle.getString("startScreen.addEventLabel"));
+        createEventLabel.setText(bundle.getString("startScreen.createEventLabel"));
+        createEventInput.setPromptText(bundle.getString("startScreen.createEventInput"));
+        createEventButton.setText(bundle.getString("startScreen.createEventButton"));
+        joinEventLabel.setText(bundle.getString("startScreen.joinEventLabel"));
+        joinEventInput.setPromptText(bundle.getString("startScreen.joinEventInput"));
+        joinEventButton.setText(bundle.getString("startScreen.joinEventButton"));
     }
 
     public void translateToDutch(){
