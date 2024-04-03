@@ -138,7 +138,7 @@
                 </Label>
             </graphic>
         </Button>
-      <Button accessibleText="Edit expense" layoutX="571.0" layoutY="395.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#deleteExpense" prefHeight="30.0" prefWidth="98.0" text="Delete">
+      <Button accessibleText="Deletes this expense" layoutX="571.0" layoutY="395.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#deleteExpense" prefHeight="30.0" prefWidth="98.0" text="Delete">
          <font>
             <Font name="System Bold" size="20.0" />
          </font>
