@@ -120,7 +120,7 @@
                 </Label>
             </graphic>
         </Button>
-        <Button accessibleText="Edit expense" layoutX="576.0" layoutY="395.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#editExpenseButton" prefHeight="30.0" prefWidth="98.0" text="Edit ">
+        <Button accessibleText="Edit expense" layoutX="434.0" layoutY="395.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#editExpenseButton" prefHeight="30.0" prefWidth="98.0" text="Edit ">
             <font>
                 <Font name="System Bold" size="20.0" />
             </font>
@@ -138,5 +138,23 @@
                 </Label>
             </graphic>
         </Button>
+      <Button accessibleText="Edit expense" layoutX="571.0" layoutY="395.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#deleteExpense" prefHeight="30.0" prefWidth="98.0" text="Delete">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+         <padding>
+            <Insets top="-2.0" />
+         </padding>
+         <graphic>
+            <Label alignment="TOP_CENTER" prefHeight="26.0" prefWidth="25.0" style="-fx-font-size: 20;" styleClass="icon" text="">
+               <font>
+                  <Font size="20.0" />
+               </font>
+               <padding>
+                  <Insets bottom="2.0" />
+               </padding>
+            </Label>
+         </graphic>
+      </Button>
     </children>
 </AnchorPane>
