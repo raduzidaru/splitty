@@ -64,8 +64,8 @@ public class ExpenseController {
 
     // delete expense
     @DeleteMapping("/{id}")
-    public ResponseEntity<Boolean> deleteExpense(@PathVariable("event_id") Long eventId,
-                                                 @PathVariable("id") Long expenseId){
+    public ResponseEntity<Expense> deleteExpense(@PathVariable("event_id") Long eventId,
+                                                  @PathVariable("id") Long expenseId){
         return expenseService.deleteExpense(eventId, expenseId);
     }
 
@@ -78,7 +78,7 @@ public class ExpenseController {
 
     @MessageMapping("/{event2_id}/deleteExpense")
     @SendTo("/topic/{event2_id}/deleteExpense")
-    public Boolean addMessageDelete(@DestinationVariable("event2_id")Long eventId, Long expenseId){
+    public Expense addMessageDelete(@DestinationVariable("event2_id")Long eventId, Long expenseId){
         return deleteExpense(eventId,expenseId).getBody();
     }
 }
