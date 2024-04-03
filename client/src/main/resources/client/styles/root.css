@@ -68,8 +68,9 @@
 
 .combo-box {
     -fx-font-size: 18;
-    -fx-padding: 0 4 0 4;
+    -fx-padding: -4 0 -4 0;
     -fx-background-color: 0;
     -fx-border-color: black;
     -fx-border-radius: 30;
+    -fx-text-fill: black;
 }

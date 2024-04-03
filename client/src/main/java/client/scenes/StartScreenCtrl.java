@@ -142,7 +142,7 @@ public class StartScreenCtrl implements Initializable {
     }
 
     public void openProfile() {
-        mainCtrl.createModal(new ProfileModal(mainCtrl));
+        mainCtrl.createModal(new ProfileModal(mainCtrl, server));
     }
 
     public void translateToDutch(){

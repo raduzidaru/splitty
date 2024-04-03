@@ -195,11 +195,23 @@ public class ServerUtils {
 		return null;
 	}
 
-	public void createUser(User user){
-		ClientBuilder.newClient(new ClientConfig())
+	public User createUser(User user){
+		return ClientBuilder.newClient(new ClientConfig())
 				.target(SERVER).path("api/v1/users")
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.post(Entity.entity(user, APPLICATION_JSON_TYPE), User.class);
+	}
+
+	public void saveUser(User user){
+		if (user == null || user.getId() == null) {
+			throw new IllegalArgumentException("User needs to be created first");
+		}
+
+		ClientBuilder.newClient(new ClientConfig())
+				.target(SERVER).path("api/v1/users/" + user.getId())
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.put(Entity.entity(user, APPLICATION_JSON_TYPE), User.class);
 	}
 }
