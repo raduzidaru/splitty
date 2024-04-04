@@ -86,10 +86,6 @@ public class StartScreenCtrl implements Initializable {
         }
     }
 
-    public void showAllEvents() {
-        System.out.println("Show all events");
-    }
-
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         sortEventsComboBox.setItems(FXCollections.observableArrayList(
