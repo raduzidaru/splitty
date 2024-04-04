@@ -61,7 +61,8 @@ public class EventOverviewCtrl implements Initializable {
     private StartScreenCtrl startScreenCtrl;
 
     @Inject
-    public EventOverviewCtrl(ServerUtils server, MainCtrl mainCtrl, StartScreenCtrl startScreenCtrl) {
+    public EventOverviewCtrl(ServerUtils server, MainCtrl mainCtrl,
+                             StartScreenCtrl startScreenCtrl) {
         this.server = server;
         this.mainCtrl = mainCtrl;
         this.startScreenCtrl = startScreenCtrl;
