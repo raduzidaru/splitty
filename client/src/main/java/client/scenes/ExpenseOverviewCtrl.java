@@ -143,6 +143,7 @@ public class ExpenseOverviewCtrl implements Initializable{
             } else {
                 expense.setOwingUsers(Collections.emptyList());
             }
+            expense.setLastUpdated(new Date());
             server.editExpense(event.getId(), expense.getId(), expense);
             mainCtrl.showEventOverview(event);
         } else {
