@@ -1,5 +1,6 @@
 package client.components;
 
+import client.scenes.EventOverviewCtrl;
 import client.scenes.EventParticipantsCtrl;
 import client.scenes.MainCtrl;
 import client.utils.ServerUtils;
@@ -17,6 +18,7 @@ public class ParticipantCreateModal extends AnchorPane {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
     private final EventParticipantsCtrl eventCtrl;
+    private final EventOverviewCtrl eventOverviewCtrl;
 
     @FXML
     private TextField nameInput;
@@ -28,10 +30,11 @@ public class ParticipantCreateModal extends AnchorPane {
     private TextField bicInput;
 
     public ParticipantCreateModal(MainCtrl mainctrl, EventParticipantsCtrl eventCtrl,
-                                  ServerUtils server) {
+                                  ServerUtils server, EventOverviewCtrl eventOverviewCtrl) {
         this.mainCtrl = mainctrl;
         this.eventCtrl = eventCtrl;
         this.server = server;
+        this.eventOverviewCtrl = eventOverviewCtrl;
 
         FXMLLoader fxmlLoader = new FXMLLoader(
                 getClass().getResource("/client/components/ParticipantCreateModal.fxml"));
@@ -56,6 +59,7 @@ public class ParticipantCreateModal extends AnchorPane {
 
     public void submit() {
         User user = new User(nameInput.getText(), mailInput.getText());
+        eventOverviewCtrl.updateUsers(user);
         BankDetails bankDetails = new BankDetails(
                 user.getName(), ibanInput.getText(), bicInput.getText());
         user.setBankDetails(bankDetails);

@@ -79,9 +79,6 @@ public class StartScreenCtrl implements Initializable {
             // so the "duplicate" event doesn't get deleted
             // but all events still point to the same one because the change
             // is persisted to the db
-            recentlyViewed.remove(event);
-            recentlyViewed.addFirst(event);
-            displayInViewList();
             mainCtrl.showEventOverview(event);
             joinEventInput.setText("");
         } catch (Exception e){ //This needs to be changed to handle the 404 error
@@ -100,6 +97,17 @@ public class StartScreenCtrl implements Initializable {
                 "Creation Date Ascending", "Creation Date Descending",
                 "Last Activity Ascending", "Last Activity Descending"));
         displayInViewList();
+    }
+
+    public void updateEventList(Event event){
+        String inviteCode = event.getInviteCode();
+        for (Event e : recentlyViewed){
+            if (e.getInviteCode().equals(inviteCode)){
+                recentlyViewed.remove(e);
+                break;
+            }
+        }
+        recentlyViewed.addFirst(event);
     }
 
     public void eventSortHandler(){

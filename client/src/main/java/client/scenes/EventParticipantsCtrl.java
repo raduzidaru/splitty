@@ -66,7 +66,7 @@ public class EventParticipantsCtrl {
     }
 
     public void addParticipant(){
-        mainCtrl.createModal(new ParticipantCreateModal(this.mainCtrl, this, server));
+        mainCtrl.createModal(new ParticipantCreateModal(this.mainCtrl, this, server, eventCtrl));
     }
 
     public void loadContents() {
