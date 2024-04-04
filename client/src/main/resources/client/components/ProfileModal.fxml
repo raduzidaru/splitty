@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<fx:root maxHeight="-Infinity" maxWidth="-Infinity" minHeight="200.0" minWidth="300.0" prefHeight="500.0" prefWidth="700.0" stylesheets="@/client/styles/root.css" type="AnchorPane" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox layoutX="300.0" layoutY="150.0" prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+               <VBox.margin>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </VBox.margin>
+               <children>
+                  <Label fx:id="headerLabel" alignment="CENTER" layoutX="60.0" prefHeight="35.0" prefWidth="510.0" text="Your profile" AnchorPane.leftAnchor="60.0" AnchorPane.rightAnchor="60.0" AnchorPane.topAnchor="0.0">
+                     <font>
+                        <Font name="System Bold" size="32.0" />
+                     </font></Label>
+                  <VBox alignment="TOP_CENTER" layoutX="255.0" layoutY="102.0" AnchorPane.leftAnchor="255.0" AnchorPane.rightAnchor="255.0">
+                     <children>
+                        <Button fx:id="logoutButton" accessibleText="Back to all events" graphicTextGap="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#logout" style="-fx-padding: 0 16 0 16;" text="Logout">
+                           <font>
+                              <Font name="System Bold" size="20.0" />
+                           </font>
+                           <graphic>
+                              <Label styleClass="icon" text="">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font>
+                                 <padding>
+                                    <Insets top="-2.0" />
+                                 </padding>
+                              </Label>
+                           </graphic>
+                        </Button>
+                     </children>
+                  </VBox>
+                  <TextFlow layoutX="60.0" layoutY="64.0" textAlignment="CENTER" AnchorPane.leftAnchor="60.0" AnchorPane.rightAnchor="60.0">
+                     <children>
+                        <Label fx:id="loggedInAsLabel" alignment="CENTER" text="You are currently logged in as ">
+                           <font>
+                              <Font size="20.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="loggedInNameLabel" alignment="CENTER" layoutX="25.0" layoutY="10.0" text="Tim">
+                           <font>
+                              <Font name="System Bold" size="20.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </TextFlow>
+                  <Label fx:id="detailsLabel" alignment="TOP_LEFT" contentDisplay="CENTER" layoutX="60.0" layoutY="147.0" prefHeight="35.0" prefWidth="510.0" text="Details" AnchorPane.leftAnchor="60.0" AnchorPane.rightAnchor="60.0">
+                     <font>
+                        <Font name="System Bold" size="24.0" />
+                     </font>
+                  </Label>
+                  <HBox alignment="CENTER_LEFT" layoutX="60.0" layoutY="192.0" spacing="10.0" AnchorPane.leftAnchor="60.0" AnchorPane.rightAnchor="60.0">
+                     <children>
+                        <TextFlow prefWidth="175.0" textAlignment="JUSTIFY">
+                           <children>
+                              <Label alignment="CENTER" styleClass="icon" text=" ">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="usernameLabel" alignment="CENTER" layoutX="10.0" layoutY="10.0" text="Username">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </TextFlow>
+                        <TextField fx:id="usernameInput" prefHeight="30.0" prefWidth="180.0" promptText="Username" style="-fx-padding: 0 4 0 4; -fx-font-size: 18;">
+                           <font>
+                              <Font size="14.0" />
+                           </font></TextField>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" layoutX="60.0" layoutY="230.0" spacing="10.0" AnchorPane.leftAnchor="60.0" AnchorPane.rightAnchor="60.0">
+                     <children>
+                        <TextFlow prefWidth="175.0" textAlignment="JUSTIFY">
+                           <children>
+                              <Label alignment="CENTER" styleClass="icon" text=" ">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="emailLabel" alignment="CENTER" layoutX="10.0" layoutY="10.0" text="Email">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </TextFlow>
+                        <TextField fx:id="emailInput" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="30.0" prefWidth="355.0" promptText="Mail address" style="-fx-padding: 0 4 0 4; -fx-font-size: 18;">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </TextField>
+                     </children>
+                  </HBox>
+                  <Label fx:id="preferencesLabel" alignment="TOP_LEFT" contentDisplay="CENTER" layoutX="60.0" layoutY="273.0" prefHeight="35.0" prefWidth="510.0" text="Preferences" AnchorPane.leftAnchor="60.0" AnchorPane.rightAnchor="60.0">
+                     <font>
+                        <Font name="System Bold" size="24.0" />
+                     </font>
+                  </Label>
+                  <HBox alignment="CENTER_LEFT" layoutX="60.0" layoutY="310.0" spacing="10.0" AnchorPane.leftAnchor="60.0" AnchorPane.rightAnchor="60.0">
+                     <children>
+                        <TextFlow prefWidth="175.0" textAlignment="JUSTIFY">
+                           <children>
+                              <Label alignment="CENTER" styleClass="icon" text=" ">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="languageLabel" alignment="CENTER" layoutX="10.0" layoutY="10.0" text="Language">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </TextFlow>
+                        <ComboBox fx:id="languageBox" onAction="#selectLanguage" prefHeight="30.0" prefWidth="140.0" style="-fx-border-radius: 60; -fx-background-color: 0; -fx-border-color: black;" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" layoutX="60.0" layoutY="348.0" spacing="10.0" AnchorPane.leftAnchor="60.0" AnchorPane.rightAnchor="60.0">
+                     <children>
+                        <TextFlow prefWidth="175.0" textAlignment="JUSTIFY">
+                           <children>
+                              <Label alignment="CENTER" styleClass="icon" text=" ">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="currencyLabel" alignment="CENTER" layoutX="10.0" layoutY="10.0" text="Currency">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </TextFlow>
+                        <ComboBox fx:id="currencyBox" prefHeight="30.0" prefWidth="140.0" style="-fx-border-radius: 60; -fx-background-color: 0; -fx-border-color: black;" />
+                     </children>
+                  </HBox>
+                  <Button fx:id="saveButton" accessibleText="Back to all events" graphicTextGap="10.0" layoutX="60.0" layoutY="411.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#saveAndClose" prefHeight="35.0" prefWidth="111.0" styleClass="button-blue" text="Save and close" AnchorPane.leftAnchor="60.0" AnchorPane.rightAnchor="60.0">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font>
+                     <padding>
+                        <Insets top="-2.0" />
+                     </padding>
+                     <graphic>
+                        <Label styleClass="icon" text="" textFill="WHITE">
+                           <font>
+                              <Font size="20.0" />
+                           </font>
+                           <padding>
+                              <Insets top="-2.0" />
+                           </padding>
+                        </Label>
+                     </graphic></Button>
+               </children>
+            </AnchorPane>
+         </children>
+      </VBox>
+   </children>
+</fx:root>

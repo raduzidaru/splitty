@@ -1,13 +1,17 @@
 package client.scenes;
 
 import client.components.EventComponent;
+import client.components.ProfileModal;
 import client.utils.ServerUtils;
 import commons.Event;
 import jakarta.inject.Inject;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
+import javafx.scene.effect.Reflection;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
 
 import java.net.URL;
 import java.util.LinkedList;
@@ -42,6 +46,8 @@ public class StartScreenCtrl implements Initializable {
     private TextField joinEventInput;
     @FXML
     private Button joinEventButton;
+    @FXML
+    private ImageView profilePicture;
 
     private List<Event> recentlyViewed = new LinkedList<>();
 
@@ -95,6 +101,13 @@ public class StartScreenCtrl implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         displayInViewList();
+
+        // Add circular image mask to icon
+        Rectangle mask = new Rectangle(profilePicture.getFitWidth(), profilePicture.getFitHeight());
+        mask.setArcHeight(100);
+        mask.setArcWidth(100);
+        mask.setEffect(new Reflection());
+        profilePicture.setClip(mask);
     }
 
     public void displayInViewList() {
@@ -126,6 +139,10 @@ public class StartScreenCtrl implements Initializable {
         joinEventLabel.setText(bundle.getString("startScreen.joinEventLabel"));
         joinEventInput.setPromptText(bundle.getString("startScreen.joinEventInput"));
         joinEventButton.setText(bundle.getString("startScreen.joinEventButton"));
+    }
+
+    public void openProfile() {
+        mainCtrl.createModal(new ProfileModal(mainCtrl, server));
     }
 
     public void translateToDutch(){

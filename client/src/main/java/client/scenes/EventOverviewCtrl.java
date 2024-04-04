@@ -1,5 +1,6 @@
 package client.scenes;
 
+import client.components.ProfileModal;
 import client.utils.ServerUtils;
 import commons.Event;
 import commons.Expense;
@@ -13,10 +14,13 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.effect.Reflection;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
 
 import java.net.URL;
 import java.util.*;
@@ -48,6 +52,8 @@ public class EventOverviewCtrl implements Initializable {
     private AnchorPane embeddedView;
     @FXML
     private Button backButton;
+    @FXML
+    private ImageView profilePicture;
 
     private EventParticipantsCtrl participantsCtrl;
     private AnchorPane participantsPane;
@@ -96,6 +102,13 @@ public class EventOverviewCtrl implements Initializable {
                 editTitle();
             }
         });
+
+        // Add circular image mask to icon
+        Rectangle mask = new Rectangle(profilePicture.getFitWidth(), profilePicture.getFitHeight());
+        mask.setArcHeight(100);
+        mask.setArcWidth(100);
+        mask.setEffect(new Reflection());
+        profilePicture.setClip(mask);
 
         showParticipants();
     }
@@ -209,6 +222,10 @@ public class EventOverviewCtrl implements Initializable {
             expensesCtrl.expenseSetup();
             this.initializedEvents.add(event.getId());
         }
+    }
+
+    public void openProfile() {
+        mainCtrl.createModal(new ProfileModal(mainCtrl, server));
     }
 
     public void setChildrenLanguage(Locale locale){
