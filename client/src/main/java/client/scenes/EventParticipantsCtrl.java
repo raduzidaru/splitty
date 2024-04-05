@@ -100,8 +100,4 @@ public class EventParticipantsCtrl implements Initializable {
         Collections.reverse(participants);
         container.getChildren().setAll(participants);
     }
-
-    public void setChildrenLanguage(Locale locale){
-        translator.setLocale(locale);
-    }
 }

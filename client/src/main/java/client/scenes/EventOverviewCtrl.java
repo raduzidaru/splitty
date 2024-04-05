@@ -1,5 +1,6 @@
 package client.scenes;
 
+import client.components.LanguageBox;
 import client.components.ProfileModal;
 import client.utils.ServerUtils;
 import client.utils.Translator;
@@ -57,6 +58,10 @@ public class EventOverviewCtrl implements Initializable {
     @FXML
     private ImageView profilePicture;
 
+    @FXML
+    private AnchorPane languageBoxMarker;
+    private LanguageBox languageBox;
+
     private EventParticipantsCtrl participantsCtrl;
     private AnchorPane participantsPane;
 
@@ -90,6 +95,9 @@ public class EventOverviewCtrl implements Initializable {
                 "client", "scenes", "Statistics.fxml");
         this.statisticsCtrl = statistics.getKey();
         this.statisticsPane = (AnchorPane) statistics.getValue();
+
+        languageBox = new LanguageBox(mainCtrl);
+        languageBoxMarker.getChildren().setAll(languageBox);
 
         title.setOnMouseClicked(event1 -> {
             if (event1.getButton() == MouseButton.PRIMARY && event1.getClickCount() == 2) {
@@ -226,9 +234,5 @@ public class EventOverviewCtrl implements Initializable {
 
     public void openProfile() {
         mainCtrl.createModal(new ProfileModal(mainCtrl, server));
-    }
-
-    public void setChildrenLanguage(Locale locale){
-        translator.setLocale(locale);
     }
 }

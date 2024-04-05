@@ -1,16 +1,24 @@
 package client.scenes;
 
+import client.components.LanguageBox;
 import client.utils.ServerUtils;
+import client.utils.Translator;
 import commons.User;
 import jakarta.inject.Inject;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
 
-public class LoginCtrl {
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class LoginCtrl implements Initializable {
     private MainCtrl mainCtrl;
     private ServerUtils serverUtils;
+    private Translator translator;
 
     @FXML
     private TextField usernameField;
@@ -18,10 +26,25 @@ public class LoginCtrl {
     @FXML
     private PasswordField passwordField;
 
+    @FXML
+    private AnchorPane languageBoxMarker;
+    private LanguageBox languageBox;
+
     @Inject
-    public LoginCtrl(MainCtrl mainCtrl, ServerUtils serverUtils){
+    public LoginCtrl(
+            MainCtrl mainCtrl,
+            ServerUtils serverUtils,
+            Translator translator
+    ) {
         this.mainCtrl = mainCtrl;
         this.serverUtils = serverUtils;
+        this.translator = translator;
+    }
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        languageBox = new LanguageBox(mainCtrl);
+        languageBoxMarker.getChildren().setAll(languageBox);
     }
 
     public void login(){

@@ -78,8 +78,4 @@ public class ContactDetailsCtrl implements Initializable {
     public void setEventData(Event event) {
         this.event = event;
     }
-
-    public void setChildrenLanguage(Locale locale){
-        translator.setLocale(locale);
-    }
 }

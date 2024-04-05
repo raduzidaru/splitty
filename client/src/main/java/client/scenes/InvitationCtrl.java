@@ -106,8 +106,4 @@ public class InvitationCtrl implements Initializable {
         this.event = event;
         inviteCodeField.setText(event.getInviteCode());
     }
-
-    public void setChildrenLanguage(Locale locale){
-        translator.setLocale(locale);
-    }
 }

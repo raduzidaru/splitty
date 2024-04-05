@@ -109,8 +109,4 @@ public class EventExpensesCtrl implements Initializable {
                 });
             });
     }
-
-    public void setChildrenLanguage(Locale locale){
-        translator.setLocale(locale);
-    }
 }
