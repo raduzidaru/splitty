@@ -35,6 +35,9 @@ public class MainCtrl {
     private Stage primaryStage;
     private MyFXML loader;
 
+    private User user;
+    private boolean isAdmin;
+
     private ModalWindowCtrl popupWindowCtrl;
     private Scene popupWindow;
     private Parent activeModal;
@@ -139,6 +142,22 @@ public class MainCtrl {
 
     public MyFXML getLoader() {
         return loader;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public boolean getIsAdmin() {
+        return isAdmin;
+    }
+
+    public void setIsAdmin(boolean admin) {
+        isAdmin = admin;
     }
 
     public void createModal(AnchorPane component) {

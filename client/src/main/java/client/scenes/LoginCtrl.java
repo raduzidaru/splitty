@@ -53,8 +53,8 @@ public class LoginCtrl {
         // if there is no user with the given name, create a new one
         Alert userAlert = new Alert(Alert.AlertType.INFORMATION);
         User user = serverUtils.getUserByName(username);
-        if (user == null){ // null, so we create a new user
-            serverUtils.createUser(new User(username, ""));
+        if (user == null) { // null, so we create a new user
+            user = serverUtils.createUser(new User(username, ""));
             userAlert.setTitle("New user created");
             userAlert.setHeaderText("Welcome, " + username);
             userAlert.setContentText("We have created a new user with the given username");
@@ -66,17 +66,16 @@ public class LoginCtrl {
 
         userAlert.showAndWait();
 
+        boolean isAdmin = !password.isEmpty();
+
+        mainCtrl.setUser(user);
+        mainCtrl.setIsAdmin(isAdmin);
+
         // normal non-admin user
-        if (password.isEmpty()){
-            // if there is no user with the given name, create a new one
-            mainCtrl.showStartScreen();
-            return;
+        if (isAdmin){
+            System.out.println("Hello admin!");
         }
 
-        // signed in as admin
-        // TODO make an actual admin page (maybe?)
-        System.out.println("Hello admin!");
-        // for now, just give the normal start screen
         mainCtrl.showStartScreen();
     }
 }
