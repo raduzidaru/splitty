@@ -105,7 +105,8 @@ public class EventOverviewCtrl implements Initializable {
         profilePicture.setClip(mask);
 
         // Add language bindings
-        participantsButton.textProperty().bind(translator.getBinding("participants.tab.button.text"));
+        participantsButton.textProperty().bind(
+                translator.getBinding("participants.tab.button.text"));
         expensesButton.textProperty().bind(translator.getBinding("expenses.tab.button.text"));
         backButton.textProperty().bind(translator.getBinding("back.button.text"));
 
