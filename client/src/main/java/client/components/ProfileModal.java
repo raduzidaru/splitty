@@ -83,11 +83,14 @@ public class ProfileModal extends AnchorPane {
 
         if (configReader.getLanguage().equals("english")) {
             languageBox.setValue(Language.EN);
+            setChildrenLanguage(Language.EN.getLocale());
         } else if (configReader.getLanguage().equals("dutch")) {
             languageBox.setValue(Language.NL);
+            setChildrenLanguage(Language.NL.getLocale());
         } else {
             languageBox.setValue(Language.EN);
             configReader.setLanguage("english");
+            setChildrenLanguage(Language.EN.getLocale());
         }
         currencyBox.setValue(Currency.EUR);
 
@@ -215,14 +218,13 @@ public class ProfileModal extends AnchorPane {
         setChildrenLanguage(locale);
         // Set new language in config file
         System.out.println(locale.toString());
-        if (locale.toString().equals("NL")) {
+        if (locale.toString().equals("nl_NL")) {
             configReader.setLanguage("Dutch");
-        } else if (locale.toString().equals("EN")){
+        } else if (locale.toString().equals("en")){
             configReader.setLanguage("English");
         } else {
             configReader.setLanguage("English");
         }
-        System.out.println(configReader.getLanguage());
         // Translate everything else
         mainCtrl.translateAll(locale);
     }

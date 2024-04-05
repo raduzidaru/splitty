@@ -73,6 +73,7 @@ public class StartScreenCtrl implements Initializable {
             displayInViewList();
             mainCtrl.showEventOverview(event);
             createEventInput.setText("");
+            server.send("/app/" + event.getId() + "/addUser",server.getUserByName(configReader.getUsername()).getId());
         } catch (Exception e){
             e.printStackTrace();
         }
@@ -93,6 +94,11 @@ public class StartScreenCtrl implements Initializable {
             displayInViewList();
             mainCtrl.showEventOverview(event);
             joinEventInput.setText("");
+            System.out.println(event.getId());
+            System.out.println(server.getUserByName(configReader.getUsername()));
+            if (!server.getUsers(event.getId()).contains(server.getUserByName(configReader.getUsername()))) {
+                server.send("/app/" + event.getId() + "/addUser",server.getUserByName(configReader.getUsername()).getId());
+            }
         } catch (Exception e){ //This needs to be changed to handle the 404 error
             e.printStackTrace();
         }

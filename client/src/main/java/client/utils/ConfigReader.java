@@ -58,8 +58,8 @@ public class ConfigReader {
         try {
             OutputStream outputStream = new FileOutputStream("userconfig.properties");
             StringBuilder sb = new StringBuilder();
-            for (String key : prop.stringPropertyNames()) {
-                sb.append(key).append("=").append(prop.getProperty(key)).append("\n");
+            for (String property : prop.stringPropertyNames()) {
+                sb.append(property).append("=").append(prop.getProperty(property)).append("\n");
             }
             outputStream.write(sb.toString().getBytes());
         } catch (IOException e) {

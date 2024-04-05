@@ -287,7 +287,6 @@ public class MainCtrl {
     }
 
     public void translateAll(Locale locale){
-
         startScreenCtrl.setChildrenLanguage(locale);
         eventOverviewCtrl.setChildrenLanguage(locale);
         invitationCtrl.setChildrenLanguage(locale);
