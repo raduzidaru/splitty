@@ -28,11 +28,11 @@ public class Translator {
         return resourcesProperty().get();
     }
 
-    private final void setResources(ResourceBundle resources) {
+    private void setResources(ResourceBundle resources) {
         resourcesProperty().set(resources);
     }
 
-    private final void setLocale(Locale locale) {
+    private void setLocale(Locale locale) {
         setResources(ResourceBundle.getBundle("messages", locale));
     }
 
@@ -57,6 +57,11 @@ public class Translator {
         };
     }
 
+    /**
+     * Have a class that implements the PropertyChangeListener interface listen for
+     * updates to the language.
+     * @param listener The class that wants to listen for language updates
+     */
     public void addLanguageChangeListener(PropertyChangeListener listener) {
         this.pcs.addPropertyChangeListener(listener);
     }

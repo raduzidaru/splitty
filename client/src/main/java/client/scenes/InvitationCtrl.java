@@ -16,7 +16,6 @@ import javafx.scene.input.ClipboardContent;
 
 import java.net.URL;
 import java.util.HashSet;
-import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.Set;
 

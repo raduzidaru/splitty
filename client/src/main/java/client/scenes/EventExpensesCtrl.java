@@ -16,7 +16,6 @@ import javafx.scene.layout.VBox;
 import java.net.URL;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class EventExpensesCtrl implements Initializable {

@@ -2,22 +2,16 @@ package client.components;
 
 import client.scenes.MainCtrl;
 import client.utils.Currency;
-import client.utils.Language;
 import client.utils.ServerUtils;
 import client.utils.Translator;
 import commons.User;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
-import javafx.util.Callback;
 
 import java.io.IOException;
-import java.util.*;
 
 public class ProfileModal extends AnchorPane {
     private final MainCtrl mainCtrl;

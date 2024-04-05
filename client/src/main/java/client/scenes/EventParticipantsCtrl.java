@@ -17,7 +17,6 @@ import javafx.scene.layout.VBox;
 import java.net.URL;
 import java.util.Collections;
 import java.util.LinkedList;
-import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class EventParticipantsCtrl implements Initializable {
