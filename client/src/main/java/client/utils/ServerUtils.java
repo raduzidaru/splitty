@@ -20,6 +20,7 @@ import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON_TYPE;
 
 import java.lang.reflect.Type;
 import java.util.List;
+import java.util.Properties;
 import java.util.concurrent.ExecutionException;
 import java.util.function.Consumer;
 
@@ -42,7 +43,19 @@ import org.springframework.web.socket.messaging.WebSocketStompClient;
 
 public class ServerUtils {
 
-	private static final String SERVER = "http://localhost:8080/";
+	private ConfigReader configReader;
+
+	private static String SERVER = "";
+
+	private static StompSession session;
+
+	public void setServer(String serverURL) {
+		SERVER = serverURL;
+	}
+
+	public void setWsServer(String wsServerURL) {
+		session = connect(wsServerURL);
+	}
 
 	public Event getEventById(long id){
 		return ClientBuilder.newClient(new ClientConfig()) //
@@ -121,8 +134,6 @@ public class ServerUtils {
 				.accept(APPLICATION_JSON)
 				.put(Entity.text(""));
 	}
-
-	private StompSession session = connect("ws://localhost:8080/websocket");
 
 	private StompSession connect(String url) {
 		var client = new StandardWebSocketClient();

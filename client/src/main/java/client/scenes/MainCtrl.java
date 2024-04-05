@@ -302,5 +302,6 @@ public class MainCtrl {
 
     public void showLoginScene(){
         setScene(loginScreen, "Login");
+        loginCtrl.setConfig();
     }
 }

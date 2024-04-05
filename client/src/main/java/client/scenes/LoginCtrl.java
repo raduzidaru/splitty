@@ -1,5 +1,6 @@
 package client.scenes;
 
+import client.utils.ConfigReader;
 import client.utils.ServerUtils;
 import commons.User;
 import jakarta.inject.Inject;
@@ -8,9 +9,12 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
+import java.util.Locale;
+
 public class LoginCtrl {
     private MainCtrl mainCtrl;
     private ServerUtils serverUtils;
+    private ConfigReader configReader;
 
     @FXML
     private TextField usernameField;
@@ -19,9 +23,27 @@ public class LoginCtrl {
     private PasswordField passwordField;
 
     @Inject
-    public LoginCtrl(MainCtrl mainCtrl, ServerUtils serverUtils){
+    public LoginCtrl(MainCtrl mainCtrl, ServerUtils serverUtils, ConfigReader configReader){
         this.mainCtrl = mainCtrl;
         this.serverUtils = serverUtils;
+        this.configReader = configReader;
+    }
+
+    public void setConfig() {
+        serverUtils.setServer(configReader.getServerUrl());
+        serverUtils.setWsServer(configReader.getWebsocketUrl());
+        if ((configReader.getUsername() != null) && !configReader.getUsername().isEmpty()) {
+            usernameField.setText(configReader.getUsername());
+        }
+        String userLanguage = configReader.getLanguage();
+        if (userLanguage.equals("dutch")) {
+            mainCtrl.translateAll(new Locale("nl", "NL"));
+        } else if (userLanguage.equals("english")){
+            mainCtrl.translateAll(Locale.ENGLISH);
+        } else {
+            mainCtrl.translateAll(Locale.ENGLISH);
+            configReader.setLanguage("English");
+        }
     }
 
     public void login(){
@@ -65,6 +87,8 @@ public class LoginCtrl {
         }
 
         userAlert.showAndWait();
+
+        configReader.setUsername(usernameField.getText());
 
         boolean isAdmin = !password.isEmpty();
 

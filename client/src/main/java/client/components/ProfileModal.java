@@ -1,6 +1,7 @@
 package client.components;
 
 import client.scenes.MainCtrl;
+import client.utils.ConfigReader;
 import client.utils.Currency;
 import client.utils.Language;
 import client.utils.ServerUtils;
@@ -21,6 +22,7 @@ import java.util.*;
 public class ProfileModal extends AnchorPane {
     private final MainCtrl mainCtrl;
     private final ServerUtils server;
+    private final ConfigReader configReader;
 
     @FXML
     private Label headerLabel;
@@ -53,9 +55,10 @@ public class ProfileModal extends AnchorPane {
     @FXML
     private Button saveButton;
 
-    public ProfileModal(MainCtrl mainctrl, ServerUtils server) {
+    public ProfileModal(MainCtrl mainctrl, ServerUtils server, ConfigReader configReader) {
         this.mainCtrl = mainctrl;
         this.server = server;
+        this.configReader = configReader;
 
         FXMLLoader fxmlLoader = new FXMLLoader(
                 getClass().getResource("/client/components/ProfileModal.fxml"));
@@ -78,7 +81,14 @@ public class ProfileModal extends AnchorPane {
         languageBox.getItems().setAll(Language.values());
         currencyBox.getItems().setAll(Currency.values());
 
-        languageBox.setValue(Language.EN);
+        if (configReader.getLanguage().equals("english")) {
+            languageBox.setValue(Language.EN);
+        } else if (configReader.getLanguage().equals("dutch")) {
+            languageBox.setValue(Language.NL);
+        } else {
+            languageBox.setValue(Language.EN);
+            configReader.setLanguage("english");
+        }
         currencyBox.setValue(Currency.EUR);
 
         User user = mainCtrl.getUser();
@@ -178,6 +188,8 @@ public class ProfileModal extends AnchorPane {
         user.setEmail(emailInput.getText());
         server.saveUser(mainCtrl.getUser());
 
+        configReader.setUsername(usernameInput.getText());
+
         // Update displayed name
         loggedInNameLabel.setText(user.getName());
 
@@ -201,6 +213,16 @@ public class ProfileModal extends AnchorPane {
         Locale locale = languageBox.getValue().getLocale();
         // Translate modal
         setChildrenLanguage(locale);
+        // Set new language in config file
+        System.out.println(locale.toString());
+        if (locale.toString().equals("NL")) {
+            configReader.setLanguage("Dutch");
+        } else if (locale.toString().equals("EN")){
+            configReader.setLanguage("English");
+        } else {
+            configReader.setLanguage("English");
+        }
+        System.out.println(configReader.getLanguage());
         // Translate everything else
         mainCtrl.translateAll(locale);
     }

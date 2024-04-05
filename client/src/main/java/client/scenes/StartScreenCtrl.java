@@ -2,6 +2,7 @@ package client.scenes;
 
 import client.components.EventComponent;
 import client.components.ProfileModal;
+import client.utils.ConfigReader;
 import client.utils.ServerUtils;
 import commons.Event;
 import jakarta.inject.Inject;
@@ -23,6 +24,8 @@ public class StartScreenCtrl implements Initializable {
     private final ServerUtils server;
 
     private final MainCtrl mainCtrl;
+
+    private final ConfigReader configReader;
 
     @FXML
     private Label headerLabel;
@@ -52,9 +55,10 @@ public class StartScreenCtrl implements Initializable {
     private List<Event> recentlyViewed = new LinkedList<>();
 
     @Inject
-    public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl){
+    public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl, ConfigReader configReader){
         this.server = server;
         this.mainCtrl = mainCtrl;
+        this.configReader = configReader;
     }
 
     public void createEvent(){
@@ -142,7 +146,7 @@ public class StartScreenCtrl implements Initializable {
     }
 
     public void openProfile() {
-        mainCtrl.createModal(new ProfileModal(mainCtrl, server));
+        mainCtrl.createModal(new ProfileModal(mainCtrl, server, configReader));
     }
 
     public void translateToDutch(){

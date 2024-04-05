@@ -1,6 +1,7 @@
 package client.scenes;
 
 import client.components.ProfileModal;
+import client.utils.ConfigReader;
 import client.utils.ServerUtils;
 import commons.Event;
 import commons.Expense;
@@ -28,6 +29,7 @@ import java.util.*;
 public class EventOverviewCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
+    private final ConfigReader configReader;
 
     private static final PseudoClass SELECTED_PSEUDO_CLASS =
             PseudoClass.getPseudoClass("selected");
@@ -65,9 +67,10 @@ public class EventOverviewCtrl implements Initializable {
     private AnchorPane statisticsPane;
 
     @Inject
-    public EventOverviewCtrl(ServerUtils server, MainCtrl mainCtrl) {
+    public EventOverviewCtrl(ServerUtils server, MainCtrl mainCtrl, ConfigReader configReader) {
         this.server = server;
         this.mainCtrl = mainCtrl;
+        this.configReader = configReader;
         this.initializedEvents = new HashSet<>();
     }
 
@@ -225,7 +228,7 @@ public class EventOverviewCtrl implements Initializable {
     }
 
     public void openProfile() {
-        mainCtrl.createModal(new ProfileModal(mainCtrl, server));
+        mainCtrl.createModal(new ProfileModal(mainCtrl, server, configReader));
     }
 
     public void setChildrenLanguage(Locale locale){
