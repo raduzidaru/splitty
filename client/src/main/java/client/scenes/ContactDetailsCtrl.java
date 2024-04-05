@@ -1,19 +1,23 @@
 package client.scenes;
 
 import client.utils.ServerUtils;
+import client.utils.Translator;
 import commons.Event;
 import jakarta.inject.Inject;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
+import java.net.URL;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
-public class ContactDetailsCtrl {
+public class ContactDetailsCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
+    private final Translator translator;
 
     private Event event;
 
@@ -42,9 +46,19 @@ public class ContactDetailsCtrl {
     private Label nameLabel;
 
     @Inject
-    public ContactDetailsCtrl(ServerUtils server, MainCtrl mainCtrl) {
+    public ContactDetailsCtrl(ServerUtils server, MainCtrl mainCtrl, Translator translator) {
         this.server = server;
         this.mainCtrl = mainCtrl;
+        this.translator = translator;
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resources) {
+        createNewParticipantLabel.textProperty().bind(
+                translator.getBinding("create.participant.label"));
+        nameLabel.textProperty().bind(translator.getBinding("contact.details.name.label"));
+        createButton.textProperty().bind(translator.getBinding("create.button.text"));
+        cancelButton.textProperty().bind(translator.getBinding("cancel.button.text"));
     }
 
     @FXML
@@ -66,11 +80,6 @@ public class ContactDetailsCtrl {
     }
 
     public void setChildrenLanguage(Locale locale){
-        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
-
-        createNewParticipantLabel.setText(bundle.getString("create.participant.label"));
-        nameLabel.setText(bundle.getString("contact.details.name.label"));
-        createButton.setText(bundle.getString("create.button.text"));
-        cancelButton.setText(bundle.getString("cancel.button.text"));
+        translator.setLocale(locale);
     }
 }

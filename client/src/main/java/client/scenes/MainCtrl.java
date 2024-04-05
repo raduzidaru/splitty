@@ -16,9 +16,12 @@
 package client.scenes;
 
 import client.MyFXML;
+import client.utils.Language;
+import client.utils.Translator;
 import commons.Event;
 import commons.Expense;
 import commons.User;
+import javafx.beans.binding.StringBinding;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -30,10 +33,12 @@ import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
 
 import java.util.Locale;
+import java.util.ResourceBundle;
 
 public class MainCtrl {
     private Stage primaryStage;
     private MyFXML loader;
+    private Translator translator;
 
     private User user;
     private boolean isAdmin;
@@ -73,6 +78,9 @@ public class MainCtrl {
     public void initialize(Stage primaryStage, MyFXML fxml) {
         this.primaryStage = primaryStage;
         this.loader = fxml;
+
+        this.translator = loader.getInjector().getInstance(Translator.class);
+        this.translator.setLanguage(Language.EN);
 
         var popupWindow = fxml.loadPair(ModalWindowCtrl.class,
                 "client", "scenes", "ModalWindow.fxml");
@@ -124,7 +132,6 @@ public class MainCtrl {
         this.participantDetailsCtrl = participantDetails.getKey();
         this.participantDetails = new Scene(participantDetails.getValue());
 
-
         // Close popups by pressing ESC
         primaryStage.addEventFilter(KeyEvent.KEY_PRESSED, (KeyEvent event) -> {
             if (event.getCode() == KeyCode.ESCAPE) {
@@ -140,8 +147,14 @@ public class MainCtrl {
         primaryStage.show();
     }
 
+    // Can't always be DI'd
     public MyFXML getLoader() {
         return loader;
+    }
+
+    // Can't always be DI'd
+    public Translator getTranslator() {
+        return translator;
     }
 
     public User getUser() {
@@ -284,15 +297,6 @@ public class MainCtrl {
         primaryStage.setTitle("Event: Invitation Screen");
         invitationCtrl.setEvent(event);
         primaryStage.setScene(invitation);
-    }
-
-    public void translateAll(Locale locale){
-
-        startScreenCtrl.setChildrenLanguage(locale);
-        eventOverviewCtrl.setChildrenLanguage(locale);
-        invitationCtrl.setChildrenLanguage(locale);
-        expenseOverviewCtrl.setChildrenLanguage(locale);
-        contactDetailsCtrl.setChildrenLanguage(locale);
     }
 
     public void showParticipantDetails(User user, Event event){
