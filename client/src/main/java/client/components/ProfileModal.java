@@ -217,7 +217,6 @@ public class ProfileModal extends AnchorPane {
         // Translate modal
         setChildrenLanguage(locale);
         // Set new language in config file
-        System.out.println(locale.toString());
         if (locale.toString().equals("nl_NL")) {
             configReader.setLanguage("Dutch");
         } else if (locale.toString().equals("en")){

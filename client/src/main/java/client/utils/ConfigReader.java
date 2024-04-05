@@ -36,7 +36,6 @@ public class ConfigReader {
         String wsUrl = "";
         wsUrl = prop.getProperty("server.url").replaceFirst("^https?://", "ws://");
         wsUrl += "/websocket";
-        System.out.println(wsUrl);
         return wsUrl;
     }
 
