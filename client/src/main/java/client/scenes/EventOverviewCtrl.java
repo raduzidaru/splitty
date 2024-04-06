@@ -186,6 +186,12 @@ public class EventOverviewCtrl implements Initializable {
         statisticsCtrl.loadContents();
     }
 
+    public void getDataTest(Event event){
+        this.event = server.getEventById(event.getId());
+        this.expenses = server.getExpenses(event.getId());
+        this.users = server.getUsers(event.getId());
+    }
+
     public void editTitle(){
         TextField textField = new TextField(title.getText());
         textField.setOnAction(e -> {
