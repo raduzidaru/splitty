@@ -29,14 +29,14 @@
                             </font>
                   </TextField>
                         <Label layoutX="5.0" layoutY="7.0" style="-fx-font-size: 18;" styleClass="icon" text="" AnchorPane.leftAnchor="15.0" />
-                  <Line endX="9.3333740234375" endY="23.29288101196289" layoutX="536.0" layoutY="14.0" startX="9.3333740234375" startY="-14.313899040222168" strokeWidth="0.5" AnchorPane.bottomAnchor="-0.49999968210855883" AnchorPane.leftAnchor="544.8333740234375" AnchorPane.rightAnchor="282.33333333333337" AnchorPane.topAnchor="-0.6666666666666643" />
-                  <Button fx:id="generateNewCodeButton" layoutX="743.0" layoutY="6.0" mnemonicParsing="false" onAction="#generateNewCode" prefHeight="25.0" prefWidth="77.0" style="-fx-background-radius: 100; -fx-border-width: 200;" text="New Code" AnchorPane.bottomAnchor="6.0" AnchorPane.leftAnchor="743.0" AnchorPane.rightAnchor="8.333333333333371" AnchorPane.topAnchor="6.0" />
-                  <TextField fx:id="inviteField" layoutX="556.0" prefHeight="37.0" prefWidth="129.0" promptText="69420" style="-fx-background-color: 0;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="556.0" AnchorPane.rightAnchor="144.0" AnchorPane.topAnchor="0.0">
+                  <Line endX="9.3333740234375" endY="23.29288101196289" layoutX="536.0" layoutY="14.0" startX="9.3333740234375" startY="-14.313899040222168" strokeWidth="0.5" AnchorPane.bottomAnchor="-0.49999968210855883" AnchorPane.rightAnchor="282.33333333333337" AnchorPane.topAnchor="-0.6666666666666643" />
+                  <Button fx:id="generateNewCodeButton" layoutX="743.0" layoutY="6.0" maxWidth="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#generateNewCode" prefHeight="25.0" prefWidth="77.0" style="-fx-background-radius: 100; -fx-border-width: 200;" text="New Code" AnchorPane.bottomAnchor="6.0" AnchorPane.rightAnchor="7.666666666666629" AnchorPane.topAnchor="6.0" />
+                  <TextField fx:id="inviteField" layoutX="556.0" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="37.0" prefWidth="129.0" promptText="haha, you shouldn't be seeing this" style="-fx-background-color: 0;" AnchorPane.bottomAnchor="0.0" AnchorPane.rightAnchor="144.0" AnchorPane.topAnchor="0.0">
                      <font>
                         <Font size="16.0" />
                      </font>
                   </TextField>
-                  <Button fx:id="copyInviteButton" layoutX="693.0" layoutY="6.0" mnemonicParsing="false" onAction="#copy" prefHeight="25.0" prefWidth="43.0" style="-fx-background-radius: 100;" text="Copy" AnchorPane.bottomAnchor="6.0000000000000036" AnchorPane.leftAnchor="693.0" AnchorPane.rightAnchor="91.99999999999991" AnchorPane.topAnchor="6.0" />
+                  <Button fx:id="copyInviteButton" layoutX="693.0" layoutY="6.0" maxWidth="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#copy" prefHeight="25.0" prefWidth="43.0" style="-fx-background-radius: 100;" text="Copy" AnchorPane.bottomAnchor="6.0000000000000036" AnchorPane.rightAnchor="91.66666666666666" AnchorPane.topAnchor="6.0" />
                     </children>
             </AnchorPane>
             <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="330.0" prefWidth="640.0" style="-fx-padding: 0;">
