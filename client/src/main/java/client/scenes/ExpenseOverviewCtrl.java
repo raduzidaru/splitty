@@ -1,6 +1,7 @@
 package client.scenes;
 
 import client.utils.ServerUtils;
+import client.utils.Translator;
 import commons.Debt;
 import commons.Event;
 import commons.Expense;
@@ -19,6 +20,7 @@ public class ExpenseOverviewCtrl implements Initializable{
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
     private final EventOverviewCtrl eventCtrl;
+    private final Translator translator;
 
     @FXML
     private ComboBox<User> whoPaidComboBox;
@@ -61,10 +63,44 @@ public class ExpenseOverviewCtrl implements Initializable{
 
 
     @Inject
-    public ExpenseOverviewCtrl(ServerUtils server, MainCtrl mainCtrl, EventOverviewCtrl eventCtrl) {
+    public ExpenseOverviewCtrl(
+            ServerUtils server,
+            MainCtrl mainCtrl,
+            EventOverviewCtrl eventCtrl,
+            Translator translator
+    ) {
         this.server = server;
         this.mainCtrl = mainCtrl;
         this.eventCtrl = eventCtrl;
+        this.translator = translator;
+    }
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        whoPaidComboBox.setItems(FXCollections.observableArrayList());
+
+        whoPaidComboBox.promptTextProperty().bind(
+                translator.getBinding("expense.who.paid.combobox.prompt"));
+        addButton.textProperty().bind(
+                translator.getBinding("expense.add.button.text"));
+        abortButton.textProperty().bind(
+                translator.getBinding("expense.cancel.button.text"));
+        splitEqualBox.textProperty().bind(
+                translator.getBinding("expense.split.equal.checkbox.text"));
+        titleTextBox.promptTextProperty().bind(
+                translator.getBinding("expense.title.textfield.prompt"));
+        amountTextBox.promptTextProperty().bind(
+                translator.getBinding("expense.amount.textfield.prompt"));
+        addEditExpenseLabel.textProperty().bind(
+                translator.getBinding("expense.add.edit.label"));
+        whoPaidLabel.textProperty().bind(
+                translator.getBinding("expense.who.paid.label"));
+        whatForLabel.textProperty().bind(
+                translator.getBinding("expense.what.for.label"));
+        howMuchLabel.textProperty().bind(
+                translator.getBinding("expense.how.much.label"));
+        howToSplitLabel.textProperty().bind(
+                translator.getBinding("expense.how.to.split.label"));
     }
 
     public void addExpense() {
@@ -150,11 +186,6 @@ public class ExpenseOverviewCtrl implements Initializable{
         }
     }
 
-    @Override
-    public void initialize(URL location, ResourceBundle resources) {
-        whoPaidComboBox.setItems(FXCollections.observableArrayList());
-    }
-
     public void setEventData(Event event, Expense expense) {
         this.event = event;
         populateWhoPaidComboBox();
@@ -214,20 +245,7 @@ public class ExpenseOverviewCtrl implements Initializable{
     }
 
     public void setChildrenLanguage(Locale locale) {
-        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
-
-        whoPaidComboBox.setPromptText(bundle.getString("expense.who.paid.combobox.prompt"));
-        addButton.setText(bundle.getString("expense.add.button.text"));
-        abortButton.setText(bundle.getString("expense.cancel.button.text"));
-        splitEqualBox.setText(bundle.getString("expense.split.equal.checkbox.text"));
-        titleTextBox.setPromptText(bundle.getString("expense.title.textfield.prompt"));
-        amountTextBox.setPromptText(bundle.getString("expense.amount.textfield.prompt"));
-        addEditExpenseLabel.setText(bundle.getString("expense.add.edit.label"));
-        whoPaidLabel.setText(bundle.getString("expense.who.paid.label"));
-        whatForLabel.setText(bundle.getString("expense.what.for.label"));
-        howMuchLabel.setText(bundle.getString("expense.how.much.label"));
-        howToSplitLabel.setText(bundle.getString("expense.how.to.split.label"));
-
+        translator.setLocale(locale);
     }
 
 }

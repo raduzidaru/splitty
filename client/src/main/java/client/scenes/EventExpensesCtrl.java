@@ -2,26 +2,30 @@ package client.scenes;
 
 import client.components.ExpenseComponent;
 import client.utils.ServerUtils;
+import client.utils.Translator;
 import commons.Event;
 import commons.Expense;
 import jakarta.inject.Inject;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
+import java.net.URL;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.Iterator;
 
-public class EventExpensesCtrl {
+public class EventExpensesCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
     private final EventOverviewCtrl eventCtrl;
+    private final Translator translator;
 
     @FXML
     private VBox container;
@@ -31,10 +35,22 @@ public class EventExpensesCtrl {
     private TextField searchBar;
 
     @Inject
-    public EventExpensesCtrl(ServerUtils server, MainCtrl mainCtrl, EventOverviewCtrl eventCtrl) {
+    public EventExpensesCtrl(
+            ServerUtils server,
+            MainCtrl mainCtrl,
+            EventOverviewCtrl eventCtrl,
+            Translator translator
+    ) {
         this.server = server;
         this.mainCtrl = mainCtrl;
         this.eventCtrl = eventCtrl;
+        this.translator = translator;
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resources) {
+        addExpenseButton.textProperty().bind(translator.getBinding("add.expense.button.text"));
+        searchBar.promptTextProperty().bind(translator.getBinding("event.expenses.search.prompt"));
     }
 
     public Event getEvent() {
@@ -112,9 +128,6 @@ public class EventExpensesCtrl {
     }
 
     public void setChildrenLanguage(Locale locale){
-        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
-
-        addExpenseButton.setText(bundle.getString("add.expense.button.text"));
-        searchBar.setPromptText(bundle.getString("event.expenses.search.prompt"));
+        translator.setLocale(locale);
     }
 }

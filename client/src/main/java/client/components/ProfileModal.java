@@ -4,6 +4,7 @@ import client.scenes.MainCtrl;
 import client.utils.Currency;
 import client.utils.Language;
 import client.utils.ServerUtils;
+import client.utils.Translator;
 import commons.User;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -85,6 +86,32 @@ public class ProfileModal extends AnchorPane {
         loggedInNameLabel.setText(user.getName());
         usernameInput.setText(user.getName());
         emailInput.setText(user.getEmail());
+
+        Translator translator = mainCtrl.getTranslator();
+        headerLabel.textProperty().bind(
+                translator.getBinding("profileModal.headerLabel"));
+        logoutButton.textProperty().bind(
+                translator.getBinding("profileModal.logoutButton"));
+        loggedInAsLabel.textProperty().bind(
+                translator.getBinding("profileModal.loggedInAsLabel"));
+        detailsLabel.textProperty().bind(
+                translator.getBinding("profileModal.detailsLabel"));
+        usernameLabel.textProperty().bind(
+                translator.getBinding("profileModal.usernameLabel"));
+        usernameInput.promptTextProperty().bind(
+                translator.getBinding("profileModal.usernameInput"));
+        emailLabel.textProperty().bind(
+                translator.getBinding("profileModal.emailLabel"));
+        emailInput.promptTextProperty().bind(
+                translator.getBinding("profileModal.emailInput"));
+        preferencesLabel.textProperty().bind(
+                translator.getBinding("profileModal.preferencesLabel"));
+        languageLabel.textProperty().bind(
+                translator.getBinding("profileModal.languageLabel"));
+        currencyLabel.textProperty().bind(
+                translator.getBinding("profileModal.currencyLabel"));
+        saveButton.textProperty().bind(
+                translator.getBinding("profileModal.saveButton"));
     }
 
     private void configureLanguageBox() {
@@ -107,10 +134,8 @@ public class ProfileModal extends AnchorPane {
                             setGraphic(null);
                         } else {
                             // When a new language is selected, update the text and image
-                            // Locale locale = mainCtrl.getLocale();
-                            Locale locale = Locale.ENGLISH;
-                            ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
-                            label.setText(bundle.getString(item.getTranslationKey()));
+                            label.textProperty().bind(
+                                    mainCtrl.getTranslator().getBinding(item.getTranslationKey()));
                             setGraphic(label);
 
                             ImageView image = new ImageView(new Image(
@@ -131,10 +156,8 @@ public class ProfileModal extends AnchorPane {
             protected void updateItem(Language item, boolean empty) {
                 super.updateItem(item, empty);
                 if (item != null) {
-                    // Locale locale = mainCtrl.getLocale();
-                    Locale locale = Locale.ENGLISH;
-                    ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
-                    setText(bundle.getString(item.getTranslationKey()));
+                    textProperty().bind(
+                            mainCtrl.getTranslator().getBinding(item.getTranslationKey()));
 
                     ImageView image = new ImageView(new Image(
                             "/client/images/lang/" + item.toString().toLowerCase() + ".png"
@@ -198,27 +221,6 @@ public class ProfileModal extends AnchorPane {
     }
 
     public void selectLanguage() {
-        Locale locale = languageBox.getValue().getLocale();
-        // Translate modal
-        setChildrenLanguage(locale);
-        // Translate everything else
-        mainCtrl.translateAll(locale);
-    }
-
-    public void setChildrenLanguage(Locale locale) {
-        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
-
-        headerLabel.setText(bundle.getString("profileModal.headerLabel"));
-        logoutButton.setText(bundle.getString("profileModal.logoutButton"));
-        loggedInAsLabel.setText(bundle.getString("profileModal.loggedInAsLabel"));
-        detailsLabel.setText(bundle.getString("profileModal.detailsLabel"));
-        usernameLabel.setText(bundle.getString("profileModal.usernameLabel"));
-        usernameInput.setPromptText(bundle.getString("profileModal.usernameInput"));
-        emailLabel.setText(bundle.getString("profileModal.emailLabel"));
-        emailInput.setPromptText(bundle.getString("profileModal.emailInput"));
-        preferencesLabel.setText(bundle.getString("profileModal.preferencesLabel"));
-        languageLabel.setText(bundle.getString("profileModal.languageLabel"));
-        currencyLabel.setText(bundle.getString("profileModal.currencyLabel"));
-        saveButton.setText(bundle.getString("profileModal.saveButton"));
+        mainCtrl.getTranslator().setLanguage(languageBox.getValue());
     }
 }
