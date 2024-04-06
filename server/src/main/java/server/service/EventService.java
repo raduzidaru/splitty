@@ -102,7 +102,7 @@ public class EventService {
     }
 
     @Transactional
-    public Event removeParticipant(long eventId, long userId){
+    public User removeParticipant(long eventId, long userId){
         Event event = getById(eventId);
         User user = userService.getUserById(userId);
 
@@ -115,7 +115,7 @@ public class EventService {
             );
         }
 
-        return event;
+        return user;
     }
 
     public List<User> getParticipants(long eventId) {

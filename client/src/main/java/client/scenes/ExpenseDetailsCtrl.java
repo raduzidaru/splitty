@@ -9,6 +9,7 @@ import javafx.scene.control.*;
 
 import java.net.URL;
 import java.text.DecimalFormat;
+import java.util.Optional;
 import java.util.ResourceBundle;
 
 public class ExpenseDetailsCtrl implements Initializable {
@@ -77,5 +78,18 @@ public class ExpenseDetailsCtrl implements Initializable {
         mainCtrl.showExpenseOverviewWithData(expense.getEvent(), expense);
     }
 
+    public void deleteExpense() {
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        confirm.setTitle("Confirm deletion");
+        confirm.setContentText("Are you sure you want to delete this expense?");
+        Optional<ButtonType> confirmButton = confirm.showAndWait();
 
+        if (confirmButton.isPresent() && confirmButton.get() == ButtonType.OK) {
+
+            server.send("/app/" + eventCtrl.getEvent().getId() + "/deleteExpense",expense.getId());
+            mainCtrl.showEventOverview(eventCtrl.getEvent());
+        } else {
+            mainCtrl.showExpenseDetails(expense);
+        }
+    }
 }
