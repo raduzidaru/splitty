@@ -100,7 +100,7 @@ public class EventController {
     }
 
     @DeleteMapping("/{id}/users/{userId}")
-    public Event removeParticipant(
+    public User removeParticipant(
             @PathVariable("id") Long eventId,
             @PathVariable("userId") Long userId
     ) {
@@ -126,5 +126,11 @@ public class EventController {
     @SendTo("/topic/{event_id}/addUser")
     public User addMessage(@DestinationVariable("event_id")Long eventId, Long userId){
         return addParticipant(eventId,userId);
+    }
+
+    @MessageMapping("/{event_id}/removeUser")
+    @SendTo("/topic/{event_id}/removeUser")
+    public User addMessage1(@DestinationVariable("event_id")Long eventId, Long userId){
+        return removeParticipant(eventId,userId);
     }
 }
