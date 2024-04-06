@@ -18,6 +18,8 @@ public class ParticipantCreateModal extends Modal {
     private final MainCtrl mainCtrl;
     private final EventParticipantsCtrl eventCtrl;
 
+    private StompSession.Subscription subscription;
+
     @FXML
     private TextField nameInput;
     @FXML
@@ -38,15 +40,6 @@ public class ParticipantCreateModal extends Modal {
         fxmlLoader.setRoot(this);
         fxmlLoader.setController(this);
 
-        server.registerForMessage("/topic/" + this.eventCtrl.getEvent().getId() + "/newUser",
-                User.class,
-                u -> {
-                    Platform.runLater(() -> {
-                        server.send("/app/" + this.eventCtrl.getEvent().getId() +
-                                "/addUser",u.getId());
-                    });
-                });
-
         try {
             fxmlLoader.load();
         } catch (IOException exception) {
@@ -62,5 +55,26 @@ public class ParticipantCreateModal extends Modal {
         System.out.println(user);
         server.send("/app/" + this.eventCtrl.getEvent().getId() + "/newUser",user);
         this.mainCtrl.closeModal();
+    }
+
+    @Override
+    public void onShow() {
+        this.subscription = server.registerForMessage(
+                "/topic/" + this.eventCtrl.getEvent().getId() + "/newUser",
+                User.class,
+                u -> {
+                    Platform.runLater(() -> {
+                        server.send("/app/" + this.eventCtrl.getEvent().getId() +
+                                "/addUser",u.getId());
+                    });
+                });
+    }
+
+    @Override
+    public void onClose() {
+        if (this.subscription != null) {
+            this.subscription.unsubscribe();
+            this.subscription = null;
+        }
     }
 }
