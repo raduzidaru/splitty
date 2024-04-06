@@ -89,7 +89,7 @@ public class MainCtrl {
             configReader.setLanguage("English");
         }
 
-            loadScenes();
+        loadScenes();
 
         // Close popups by pressing ESC
         primaryStage.addEventFilter(KeyEvent.KEY_PRESSED, (KeyEvent event) -> {
