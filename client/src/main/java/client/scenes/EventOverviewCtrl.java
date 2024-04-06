@@ -1,8 +1,10 @@
 package client.scenes;
 
+import client.components.LanguageBox;
 import client.components.ProfileModal;
 import client.utils.ConfigReader;
 import client.utils.ServerUtils;
+import client.utils.Translator;
 import commons.Event;
 import commons.Expense;
 import commons.User;
@@ -30,6 +32,7 @@ public class EventOverviewCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
     private final ConfigReader configReader;
+    private final Translator translator;
 
     private static final PseudoClass SELECTED_PSEUDO_CLASS =
             PseudoClass.getPseudoClass("selected");
@@ -57,6 +60,10 @@ public class EventOverviewCtrl implements Initializable {
     @FXML
     private ImageView profilePicture;
 
+    @FXML
+    private AnchorPane languageBoxMarker;
+    private LanguageBox languageBox;
+
     private EventParticipantsCtrl participantsCtrl;
     private AnchorPane participantsPane;
 
@@ -67,23 +74,17 @@ public class EventOverviewCtrl implements Initializable {
     private AnchorPane statisticsPane;
 
     @Inject
-    public EventOverviewCtrl(ServerUtils server, MainCtrl mainCtrl, ConfigReader configReader) {
+    public EventOverviewCtrl(ServerUtils server, MainCtrl mainCtrl,
+                             ConfigReader configReader, Translator translator) {
         this.server = server;
         this.mainCtrl = mainCtrl;
         this.configReader = configReader;
+        this.translator = translator;
         this.initializedEvents = new HashSet<>();
     }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-//        expenses.setOnMouseClicked(event -> {
-//            if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
-//                Expense selectedExpense = expenses.getSelectionModel().getSelectedItem();
-//
-//                editExpense(selectedExpense);
-//
-//            }
-//        });
         var participants = mainCtrl.getLoader().loadPair(EventParticipantsCtrl.class,
                 "client", "scenes", "EventParticipants.fxml");
         this.participantsCtrl = participants.getKey();
@@ -99,6 +100,8 @@ public class EventOverviewCtrl implements Initializable {
         this.statisticsCtrl = statistics.getKey();
         this.statisticsPane = (AnchorPane) statistics.getValue();
 
+        languageBox = new LanguageBox(mainCtrl, configReader);
+        languageBoxMarker.getChildren().setAll(languageBox);
 
         title.setOnMouseClicked(event1 -> {
             if (event1.getButton() == MouseButton.PRIMARY && event1.getClickCount() == 2) {
@@ -112,6 +115,12 @@ public class EventOverviewCtrl implements Initializable {
         mask.setArcWidth(100);
         mask.setEffect(new Reflection());
         profilePicture.setClip(mask);
+
+        // Add language bindings
+        participantsButton.textProperty().bind(
+                translator.getBinding("participants.tab.button.text"));
+        expensesButton.textProperty().bind(translator.getBinding("expenses.tab.button.text"));
+        backButton.textProperty().bind(translator.getBinding("back.button.text"));
 
         showParticipants();
     }
@@ -229,24 +238,5 @@ public class EventOverviewCtrl implements Initializable {
 
     public void openProfile() {
         mainCtrl.createModal(new ProfileModal(mainCtrl, server, configReader));
-    }
-
-    public void setChildrenLanguage(Locale locale){
-        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
-
-        participantsCtrl.setChildrenLanguage(locale);
-        expensesCtrl.setChildrenLanguage(locale);
-
-        participantsButton.setText(bundle.getString("participants.tab.button.text"));
-        expensesButton.setText(bundle.getString("expenses.tab.button.text"));
-        backButton.setText(bundle.getString("back.button.text"));
-    }
-
-    public void translateToDutch(){
-        mainCtrl.translateAll(new Locale("nl", "NL"));
-    }
-
-    public void translateToEnglish(){
-        mainCtrl.translateAll(Locale.ENGLISH);
     }
 }

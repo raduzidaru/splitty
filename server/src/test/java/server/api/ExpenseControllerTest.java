@@ -111,12 +111,12 @@ public class ExpenseControllerTest {
     @Test
     public void testDeleteExpense(){
         Long id1 = event1.getId();
-        ResponseEntity<Boolean> re = new ResponseEntity<>(true, HttpStatus.OK);
+        ResponseEntity<Expense> re = new ResponseEntity<>(expense1, HttpStatus.OK);
         when(expenseService.deleteExpense(id1, expense1.getId())).thenReturn(re);
 
-        Boolean result = expenseController.deleteExpense(id1, expense1.getId()).getBody();
+        Expense result = expenseController.deleteExpense(id1, expense1.getId()).getBody();
 
-        assertEquals(true, result);
+        assertEquals(expense1, result);
         verify(expenseService, times(1)).deleteExpense(id1,expense1.getId());
     }
 }

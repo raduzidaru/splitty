@@ -20,6 +20,7 @@ public class ParticipantComponent extends BasicComponent
     private int payCount = 0;
     private BankDetails bankDetails;
     private Event event;
+    private User user;
     private final MainCtrl mainCtrl;
 
     public ParticipantComponent(MainCtrl mainCtrl, EventOverviewCtrl eventCtrl) {
@@ -55,18 +56,19 @@ public class ParticipantComponent extends BasicComponent
         this.event = event;
     }
 
+    public User getUser(){
+        return user;
+    }
+    public void setUser(User user) {
+        this.user = user;
+    }
+
     public void onClick() {
         try {
-            mainCtrl.showParticipantDetails(getUser(),event);
+            mainCtrl.showParticipantDetails(user,event);
         } catch (Exception e) {
             e.printStackTrace();
         }
-    }
-
-    public User getUser(){
-        User u = new User(this.getPrimaryText(), this.getSecondaryText());
-        u.setBankDetails(this.bankDetails);
-        return u;
     }
 
     @Override

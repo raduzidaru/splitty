@@ -1,9 +1,11 @@
 package client.scenes;
 
 import client.components.EventComponent;
+import client.components.LanguageBox;
 import client.components.ProfileModal;
 import client.utils.ConfigReader;
 import client.utils.ServerUtils;
+import client.utils.Translator;
 import commons.Event;
 import jakarta.inject.Inject;
 import javafx.fxml.FXML;
@@ -11,19 +13,19 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.effect.Reflection;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
 
 import java.net.URL;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class StartScreenCtrl implements Initializable {
     private final ServerUtils server;
-
     private final MainCtrl mainCtrl;
+    private final Translator translator;
 
     private final ConfigReader configReader;
 
@@ -52,13 +54,55 @@ public class StartScreenCtrl implements Initializable {
     @FXML
     private ImageView profilePicture;
 
-    private List<Event> recentlyViewed = new LinkedList<>();
+    @FXML
+    private AnchorPane languageBoxMarker;
+    private LanguageBox languageBox;
+
+    private final List<Event> recentlyViewed = new LinkedList<>();
 
     @Inject
-    public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl, ConfigReader configReader){
+    public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl,
+                           ConfigReader configReader, Translator translator) {
         this.server = server;
         this.mainCtrl = mainCtrl;
         this.configReader = configReader;
+        this.translator = translator;
+    }
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        languageBox = new LanguageBox(mainCtrl, configReader);
+        languageBoxMarker.getChildren().setAll(languageBox);
+
+        displayInViewList();
+
+        headerLabel.textProperty().bind(
+                translator.getBinding("startScreen.headerLabel"));
+        myEventsLabel.textProperty().bind(
+                translator.getBinding("startScreen.myEventsLabel"));
+        showAllEventsButton.textProperty().bind(
+                translator.getBinding("startScreen.showAllEventsButton"));
+        addEventLabel.textProperty().bind(
+                translator.getBinding("startScreen.addEventLabel"));
+        createEventLabel.textProperty().bind(
+                translator.getBinding("startScreen.createEventLabel"));
+        createEventInput.promptTextProperty().bind(
+                translator.getBinding("startScreen.createEventInput"));
+        createEventButton.textProperty().bind(
+                translator.getBinding("startScreen.createEventButton"));
+        joinEventLabel.textProperty().bind(
+                translator.getBinding("startScreen.joinEventLabel"));
+        joinEventInput.promptTextProperty().bind(
+                translator.getBinding("startScreen.joinEventInput"));
+        joinEventButton.textProperty().bind(
+                translator.getBinding("startScreen.joinEventButton"));
+
+        // Add circular image mask to icon
+        Rectangle mask = new Rectangle(profilePicture.getFitWidth(), profilePicture.getFitHeight());
+        mask.setArcHeight(100);
+        mask.setArcWidth(100);
+        mask.setEffect(new Reflection());
+        profilePicture.setClip(mask);
     }
 
     public void createEvent(){
@@ -111,18 +155,6 @@ public class StartScreenCtrl implements Initializable {
         System.out.println("Show all events");
     }
 
-    @Override
-    public void initialize(URL location, ResourceBundle resources) {
-        displayInViewList();
-
-        // Add circular image mask to icon
-        Rectangle mask = new Rectangle(profilePicture.getFitWidth(), profilePicture.getFitHeight());
-        mask.setArcHeight(100);
-        mask.setArcWidth(100);
-        mask.setEffect(new Reflection());
-        profilePicture.setClip(mask);
-    }
-
     public void displayInViewList() {
         List<EventComponent> components = new LinkedList<>();
         for (Event event : this.recentlyViewed) {
@@ -139,31 +171,7 @@ public class StartScreenCtrl implements Initializable {
         alert.showAndWait();
     }
 
-    public void setChildrenLanguage(Locale locale) {
-        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
-
-        headerLabel.setText(bundle.getString("startScreen.headerLabel"));
-        myEventsLabel.setText(bundle.getString("startScreen.myEventsLabel"));
-        showAllEventsButton.setText(bundle.getString("startScreen.showAllEventsButton"));
-        addEventLabel.setText(bundle.getString("startScreen.addEventLabel"));
-        createEventLabel.setText(bundle.getString("startScreen.createEventLabel"));
-        createEventInput.setPromptText(bundle.getString("startScreen.createEventInput"));
-        createEventButton.setText(bundle.getString("startScreen.createEventButton"));
-        joinEventLabel.setText(bundle.getString("startScreen.joinEventLabel"));
-        joinEventInput.setPromptText(bundle.getString("startScreen.joinEventInput"));
-        joinEventButton.setText(bundle.getString("startScreen.joinEventButton"));
-    }
-
     public void openProfile() {
         mainCtrl.createModal(new ProfileModal(mainCtrl, server, configReader));
     }
-
-    public void translateToDutch(){
-        mainCtrl.translateAll(new Locale("nl", "NL"));
-    }
-
-    public void translateToEnglish(){
-        mainCtrl.translateAll(Locale.ENGLISH);
-    }
-
 }

@@ -1,19 +1,27 @@
 package client.scenes;
 
+
 import client.utils.ConfigReader;
+import client.components.LanguageBox;
+import client.utils.Language;
 import client.utils.ServerUtils;
+import client.utils.Translator;
 import commons.User;
 import jakarta.inject.Inject;
+import java.net.URL;
+import java.util.ResourceBundle;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
 
-import java.util.Locale;
 
-public class LoginCtrl {
+public class LoginCtrl implements Initializable {
     private MainCtrl mainCtrl;
     private ServerUtils serverUtils;
+    private Translator translator;
     private ConfigReader configReader;
 
     @FXML
@@ -22,10 +30,16 @@ public class LoginCtrl {
     @FXML
     private PasswordField passwordField;
 
+    @FXML
+    private AnchorPane languageBoxMarker;
+    private LanguageBox languageBox;
+
     @Inject
-    public LoginCtrl(MainCtrl mainCtrl, ServerUtils serverUtils, ConfigReader configReader){
+    public LoginCtrl(MainCtrl mainCtrl, ServerUtils serverUtils,
+                     Translator translator, ConfigReader configReader){
         this.mainCtrl = mainCtrl;
         this.serverUtils = serverUtils;
+        this.translator = translator;
         this.configReader = configReader;
     }
 
@@ -37,13 +51,20 @@ public class LoginCtrl {
         }
         String userLanguage = configReader.getLanguage();
         if (userLanguage.equals("dutch")) {
-            mainCtrl.translateAll(new Locale("nl", "NL"));
-        } else if (userLanguage.equals("english")){
-            mainCtrl.translateAll(Locale.ENGLISH);
+            translator.setLanguage(Language.NL, configReader);
+        } else if (userLanguage.equals("english")) {
+            translator.setLanguage(Language.EN, configReader);
         } else {
-            mainCtrl.translateAll(Locale.ENGLISH);
+            translator.setLanguage(Language.EN, configReader);
             configReader.setLanguage("English");
         }
+    }
+
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        languageBox = new LanguageBox(mainCtrl, configReader);
+        languageBoxMarker.getChildren().setAll(languageBox);
     }
 
     public void login(){

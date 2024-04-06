@@ -16,6 +16,7 @@
 package client;
 
 import client.scenes.*;
+import client.utils.Translator;
 import com.google.inject.Binder;
 import com.google.inject.Module;
 import com.google.inject.Scopes;
@@ -35,5 +36,6 @@ public class MyModule implements Module {
         binder.bind(EventParticipantsCtrl.class).in(Scopes.SINGLETON);
         binder.bind(ExpenseDetailsCtrl.class).in(Scopes.SINGLETON);
         binder.bind(ParticipantDetailsCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(Translator.class).in(Scopes.SINGLETON);
     }
 }
