@@ -10,6 +10,7 @@ import jakarta.inject.Inject;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
@@ -18,6 +19,7 @@ import java.net.URL;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
+import java.util.Iterator;
 
 public class EventParticipantsCtrl implements Initializable {
     private final ServerUtils server;
@@ -72,6 +74,22 @@ public class EventParticipantsCtrl implements Initializable {
                         }
                     });
                 });
+
+        server.registerForMessage("/topic/" + this.eventCtrl.getEvent().getId() +
+                        "/removeUser", User.class,
+                u -> {
+                    Platform.runLater(() -> {
+                        Iterator<Node> iterator = container.getChildren().iterator();
+                        while (iterator.hasNext()) {
+                            Node node = iterator.next();
+                            ParticipantComponent participantComponent = (ParticipantComponent) node;
+                            if (participantComponent.getUser().equals(u)) {
+                                iterator.remove();
+                                break;
+                            }
+                        }
+                    });
+                });
     }
 
     public Event getEvent() {
@@ -92,6 +110,7 @@ public class EventParticipantsCtrl implements Initializable {
             item.setBankDetails(user.getBankDetails());
             item.setEvent(eventCtrl.getEvent());
             item.setValue(item.setBalance(user));
+            item.setUser(user);
             participants.add(item);
         }
         // Sort according to their value, highest first

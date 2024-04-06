@@ -90,4 +90,8 @@ public class ExpenseComponent extends BasicComponent {
         this.subValue = Optional.empty();
         return this;
     }
+
+    public Expense getExpense() {
+        return this.expense;
+    }
 }
