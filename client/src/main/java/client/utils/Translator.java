@@ -4,6 +4,8 @@ import javafx.beans.binding.StringBinding;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -14,25 +16,35 @@ import java.util.ResourceBundle;
  * </a> :)
  */
 public class Translator {
+    private Language language;
+
     private ObjectProperty<ResourceBundle> resources = new SimpleObjectProperty<>();
     public ObjectProperty<ResourceBundle> resourcesProperty() {
         return resources ;
     }
+    private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
     public final ResourceBundle getResources() {
         return resourcesProperty().get();
     }
 
-    public final void setResources(ResourceBundle resources) {
+    private void setResources(ResourceBundle resources) {
         resourcesProperty().set(resources);
     }
 
-    public final void setLocale(Locale locale) {
+    private void setLocale(Locale locale) {
         setResources(ResourceBundle.getBundle("messages", locale));
     }
 
+    public Language getLanguage() {
+        return language;
+    }
+
     public final void setLanguage(Language language) {
+        Language oldLanguage = this.language;
         setLocale(language.getLocale());
+        this.language = language;
+        this.pcs.firePropertyChange("language", oldLanguage, language);
     }
 
     public StringBinding getBinding(String key) {
@@ -43,5 +55,18 @@ public class Translator {
                 return getResources().getString(key);
             }
         };
+    }
+
+    /**
+     * Have a class that implements the PropertyChangeListener interface listen for
+     * updates to the language.
+     * @param listener The class that wants to listen for language updates
+     */
+    public void addLanguageChangeListener(PropertyChangeListener listener) {
+        this.pcs.addPropertyChangeListener(listener);
+    }
+
+    public void removeLanguageChangeListener(PropertyChangeListener listener) {
+        this.pcs.removePropertyChangeListener(listener);
     }
 }

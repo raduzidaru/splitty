@@ -2,22 +2,16 @@ package client.components;
 
 import client.scenes.MainCtrl;
 import client.utils.Currency;
-import client.utils.Language;
 import client.utils.ServerUtils;
 import client.utils.Translator;
 import commons.User;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
-import javafx.util.Callback;
 
 import java.io.IOException;
-import java.util.*;
 
 public class ProfileModal extends AnchorPane {
     private final MainCtrl mainCtrl;
@@ -46,13 +40,15 @@ public class ProfileModal extends AnchorPane {
     @FXML
     private Label languageLabel;
     @FXML
-    private ComboBox<Language> languageBox;
+    private AnchorPane languageBoxMarker;
     @FXML
     private Label currencyLabel;
     @FXML
     private ComboBox<Currency> currencyBox;
     @FXML
     private Button saveButton;
+
+    private LanguageBox languageBox;
 
     public ProfileModal(MainCtrl mainctrl, ServerUtils server) {
         this.mainCtrl = mainctrl;
@@ -73,13 +69,13 @@ public class ProfileModal extends AnchorPane {
     }
 
     private void initialize() {
-        configureLanguageBox();
+        languageBox = new LanguageBox(mainCtrl);
+        this.languageBoxMarker.getChildren().setAll(languageBox);
+
         configureCurrencyBox();
 
-        languageBox.getItems().setAll(Language.values());
         currencyBox.getItems().setAll(Currency.values());
 
-        languageBox.setValue(Language.EN);
         currencyBox.setValue(Currency.EUR);
 
         User user = mainCtrl.getUser();
@@ -112,65 +108,6 @@ public class ProfileModal extends AnchorPane {
                 translator.getBinding("profileModal.currencyLabel"));
         saveButton.textProperty().bind(
                 translator.getBinding("profileModal.saveButton"));
-    }
-
-    private void configureLanguageBox() {
-        // Add converter to convert Language to cell
-        languageBox.setCellFactory(new Callback<ListView<Language>, ListCell<Language>>() {
-            @Override
-            public ListCell<Language> call(ListView<Language> p) {
-                return new ListCell<Language>() {
-                    // Create a label for each cell
-                    final Label label = new Label();
-                    {
-                        label.setTextFill(Color.BLACK);
-                    }
-
-                    @Override
-                    protected void updateItem(Language item, boolean empty) {
-                        super.updateItem(item, empty);
-
-                        if (item == null || empty) {
-                            setGraphic(null);
-                        } else {
-                            // When a new language is selected, update the text and image
-                            label.textProperty().bind(
-                                    mainCtrl.getTranslator().getBinding(item.getTranslationKey()));
-                            setGraphic(label);
-
-                            ImageView image = new ImageView(new Image(
-                                    "/client/images/lang/" + item.toString().toLowerCase() + ".png"
-                            ));
-                            image.setFitHeight(18);
-                            image.setFitWidth(30);
-                            label.setGraphic(image);
-                        }
-                    }
-                };
-            }
-        });
-
-        // Do the same for the currently selected item
-        class IconTextCellClass extends ListCell<Language> {
-            @Override
-            protected void updateItem(Language item, boolean empty) {
-                super.updateItem(item, empty);
-                if (item != null) {
-                    textProperty().bind(
-                            mainCtrl.getTranslator().getBinding(item.getTranslationKey()));
-
-                    ImageView image = new ImageView(new Image(
-                            "/client/images/lang/" + item.toString().toLowerCase() + ".png"
-                    ));
-                    image.setFitHeight(18);
-                    image.setFitWidth(30);
-                    setGraphic(image);
-                    // Position the item nicely
-                    setPadding(new Insets(6, -10, 6, 10));
-                }
-            }
-        }
-        languageBox.setButtonCell(new IconTextCellClass());
     }
 
     private void configureCurrencyBox() {
@@ -218,9 +155,5 @@ public class ProfileModal extends AnchorPane {
                 mainCtrl.showLoginScene();
             }
         });
-    }
-
-    public void selectLanguage() {
-        mainCtrl.getTranslator().setLanguage(languageBox.getValue());
     }
 }

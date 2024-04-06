@@ -11,7 +11,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 import java.net.URL;
-import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class ContactDetailsCtrl implements Initializable {
@@ -77,9 +76,5 @@ public class ContactDetailsCtrl implements Initializable {
 
     public void setEventData(Event event) {
         this.event = event;
-    }
-
-    public void setChildrenLanguage(Locale locale){
-        translator.setLocale(locale);
     }
 }

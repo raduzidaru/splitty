@@ -243,9 +243,4 @@ public class ExpenseOverviewCtrl implements Initializable{
         alert.setContentText(message);
         alert.showAndWait();
     }
-
-    public void setChildrenLanguage(Locale locale) {
-        translator.setLocale(locale);
-    }
-
 }

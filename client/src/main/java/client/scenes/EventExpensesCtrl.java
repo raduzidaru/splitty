@@ -17,7 +17,6 @@ import javafx.scene.layout.VBox;
 import java.net.URL;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.Iterator;
 
@@ -125,9 +124,5 @@ public class EventExpensesCtrl implements Initializable {
                         }
                     });
                 });
-    }
-
-    public void setChildrenLanguage(Locale locale){
-        translator.setLocale(locale);
     }
 }

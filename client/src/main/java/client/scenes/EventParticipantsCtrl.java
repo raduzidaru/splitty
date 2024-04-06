@@ -18,7 +18,6 @@ import javafx.scene.layout.VBox;
 import java.net.URL;
 import java.util.Collections;
 import java.util.LinkedList;
-import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.Iterator;
 
@@ -118,9 +117,5 @@ public class EventParticipantsCtrl implements Initializable {
         Collections.sort(participants);
         Collections.reverse(participants);
         container.getChildren().setAll(participants);
-    }
-
-    public void setChildrenLanguage(Locale locale){
-        translator.setLocale(locale);
     }
 }

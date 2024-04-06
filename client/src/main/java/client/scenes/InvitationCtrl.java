@@ -16,7 +16,6 @@ import javafx.scene.input.ClipboardContent;
 
 import java.net.URL;
 import java.util.HashSet;
-import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.Set;
 
@@ -105,9 +104,5 @@ public class InvitationCtrl implements Initializable {
     public void setEvent(Event event){
         this.event = event;
         inviteCodeField.setText(event.getInviteCode());
-    }
-
-    public void setChildrenLanguage(Locale locale){
-        translator.setLocale(locale);
     }
 }

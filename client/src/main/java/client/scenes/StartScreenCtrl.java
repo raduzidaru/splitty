@@ -1,6 +1,7 @@
 package client.scenes;
 
 import client.components.EventComponent;
+import client.components.LanguageBox;
 import client.components.ProfileModal;
 import client.utils.ServerUtils;
 import client.utils.Translator;
@@ -11,13 +12,13 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.effect.Reflection;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
 
 import java.net.URL;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class StartScreenCtrl implements Initializable {
@@ -50,7 +51,11 @@ public class StartScreenCtrl implements Initializable {
     @FXML
     private ImageView profilePicture;
 
-    private List<Event> recentlyViewed = new LinkedList<>();
+    @FXML
+    private AnchorPane languageBoxMarker;
+    private LanguageBox languageBox;
+
+    private final List<Event> recentlyViewed = new LinkedList<>();
 
     @Inject
     public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl, Translator translator){
@@ -61,6 +66,9 @@ public class StartScreenCtrl implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        languageBox = new LanguageBox(mainCtrl);
+        languageBoxMarker.getChildren().setAll(languageBox);
+
         displayInViewList();
 
         headerLabel.textProperty().bind(
@@ -151,9 +159,5 @@ public class StartScreenCtrl implements Initializable {
 
     public void openProfile() {
         mainCtrl.createModal(new ProfileModal(mainCtrl, server));
-    }
-
-    public void setChildrenLanguage(Locale locale) {
-        translator.setLocale(locale);
     }
 }

@@ -7,7 +7,7 @@
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane minHeight="300.0" minWidth="400.0" prefHeight="650.0" prefWidth="900.0" style="-fx-background-color: e8e8e8;" stylesheets="@/client/styles/root.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.StartScreenCtrl">
+<AnchorPane minHeight="300.0" minWidth="400.0" prefHeight="650.0" prefWidth="900.0" style="-fx-background-color: e8e8e8;" stylesheets="@/client/styles/root.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.StartScreenCtrl">
     <children>
         <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="50.0" prefWidth="676.0" style="-fx-background-color: #f2f2f2; -fx-border-color: d9d9d9;" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <children>
@@ -23,7 +23,13 @@
             <ImageView fx:id="profilePicture" fitHeight="42.0" fitWidth="42.0" layoutX="628.0" layoutY="9.0" onMouseClicked="#openProfile" pickOnBounds="true" preserveRatio="true" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="4.0">
                <image>
                   <Image url="@/client/images/default-user-icon.png" />
-               </image></ImageView>
+               </image>
+            </ImageView>
+            <AnchorPane fx:id="languageBoxMarker" layoutX="746.0" layoutY="11.0" prefHeight="35.0" prefWidth="140.0" AnchorPane.rightAnchor="65.0" AnchorPane.topAnchor="8.0">
+                <children>
+                    <ComboBox style="-fx-border-color: red;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                </children>
+            </AnchorPane>
             </children>
         </AnchorPane>
       <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="50.0">
