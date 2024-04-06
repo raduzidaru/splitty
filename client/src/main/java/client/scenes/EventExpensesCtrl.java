@@ -7,6 +7,7 @@ import commons.Expense;
 import jakarta.inject.Inject;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
@@ -15,6 +16,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
+import java.util.Iterator;
 
 public class EventExpensesCtrl {
     private final ServerUtils server;
@@ -92,6 +94,21 @@ public class EventExpensesCtrl {
                     }
                 });
             });
+        server.registerForMessage("/topic/" + this.getEvent().getId() + "/deleteExpense",
+                Expense.class,
+                e -> {
+                    Platform.runLater(() -> {
+                        Iterator<Node> iterator = container.getChildren().iterator();
+                        while (iterator.hasNext()) {
+                            Node node = iterator.next();
+                            ExpenseComponent expenseComponent = (ExpenseComponent) node;
+                            if (expenseComponent.getExpense().equals(e)) {
+                                iterator.remove();
+                                break;
+                            }
+                        }
+                    });
+                });
     }
 
     public void setChildrenLanguage(Locale locale){
