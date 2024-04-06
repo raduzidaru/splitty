@@ -18,7 +18,7 @@ import javafx.util.Callback;
 import java.io.IOException;
 import java.util.*;
 
-public class ProfileModal extends AnchorPane {
+public class ProfileModal extends Modal {
     private final MainCtrl mainCtrl;
     private final ServerUtils server;
 

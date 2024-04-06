@@ -16,10 +16,10 @@
 package client.scenes;
 
 import client.MyFXML;
+import client.components.Modal;
 import commons.Event;
 import commons.Expense;
 import commons.User;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -40,7 +40,7 @@ public class MainCtrl {
 
     private ModalWindowCtrl popupWindowCtrl;
     private Scene popupWindow;
-    private Parent activeModal;
+    private Modal activeModal;
 
     private LoginCtrl loginCtrl;
     private Scene loginScreen;
@@ -160,21 +160,27 @@ public class MainCtrl {
         isAdmin = admin;
     }
 
-    public void createModal(AnchorPane component) {
+    public void createModal(Modal component) {
         closeModal();
 
         popupWindowCtrl.setBody(component);
-        activeModal = popupWindow.getRoot();
+        activeModal = component;
 
         AnchorPane root = (AnchorPane) primaryStage.getScene().getRoot();
-        root.getChildren().add(activeModal);
+        root.getChildren().add(popupWindow.getRoot());
+
+        // Invoke onShow method
+        component.onShow();
     }
 
     public boolean closeModal() {
         if (activeModal == null) return false;
         AnchorPane root = (AnchorPane) primaryStage.getScene().getRoot();
-        boolean result = root.getChildren().remove(activeModal);
+        boolean result = root.getChildren().remove(popupWindow.getRoot());
+
+        activeModal.onClose();
         activeModal = null;
+
         return result;
     }
 

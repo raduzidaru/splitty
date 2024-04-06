@@ -9,11 +9,11 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.AnchorPane;
+import org.springframework.messaging.simp.stomp.StompSession;
 
 import java.io.IOException;
 
-public class ParticipantCreateModal extends AnchorPane {
+public class ParticipantCreateModal extends Modal {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
     private final EventParticipantsCtrl eventCtrl;
