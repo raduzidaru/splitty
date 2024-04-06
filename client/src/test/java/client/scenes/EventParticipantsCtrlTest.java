@@ -1,16 +1,13 @@
 package client.scenes;
 
-import client.components.ParticipantCreateModal;
 import client.utils.ServerUtils;
 import commons.Event;
-import commons.Expense;
 import commons.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.doNothing;

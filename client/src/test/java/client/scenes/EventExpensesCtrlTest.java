@@ -56,7 +56,7 @@ class EventExpensesCtrlTest {
 
     @Test
     public void addExpensesTest(){
-        try{
+        try {
             eventExpensesCtrl.addExpense();
         } catch (Exception e) {
             fail("An unexpected exception was thrown: " + e.getMessage());
@@ -65,7 +65,7 @@ class EventExpensesCtrlTest {
 
     @Test
     public void editExpenseTest(){
-        try{
+        try {
             eventExpensesCtrl.editExpense(expense1);
         } catch (Exception e) {
             fail("An unexpected exception was thrown: " + e.getMessage());
@@ -74,7 +74,7 @@ class EventExpensesCtrlTest {
 
     @Test
     public void showExpenseDetailsTest(){
-        try{
+        try {
             eventExpensesCtrl.showExpenseDetails(expense1);
         } catch (Exception e) {
             fail("An unexpected exception was thrown: " + e.getMessage());

@@ -63,7 +63,7 @@ class EventOverviewCtrlTest {
 
     @Test
     public void backTest(){
-        try{
+        try {
             eventOverviewCtrl.back();
         } catch (Exception e) {
             fail("An unexpected exception was thrown: " + e.getMessage());
@@ -72,7 +72,7 @@ class EventOverviewCtrlTest {
 
     @Test
     public void sendInvitesTest(){
-        try{
+        try {
             eventOverviewCtrl.sendInvites();
         } catch (Exception e) {
             fail("An unexpected exception was thrown: " + e.getMessage());
