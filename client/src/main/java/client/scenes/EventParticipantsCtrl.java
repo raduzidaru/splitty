@@ -63,11 +63,10 @@ public class EventParticipantsCtrl implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        // TODO add these to translator
-//        generateNewCodeButton.textProperty().bind(
-//                translator.getBinding("generate.new.code.button.text"));
-//        copyInviteButton.textProperty().bind(
-//                translator.getBinding("copy.invite.button.text"));
+        generateNewCodeButton.textProperty().bind(
+                translator.getBinding("generate.new.code.button.text"));
+        copyInviteButton.textProperty().bind(
+                translator.getBinding("copy.invite.button.text"));
         addEditParticipantButton.textProperty().bind(
                 translator.getBinding("add.edit.participant.button.text"));
         searchBar.promptTextProperty().bind(
