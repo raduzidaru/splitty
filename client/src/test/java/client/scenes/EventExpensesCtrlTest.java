@@ -42,7 +42,6 @@ class EventExpensesCtrlTest {
         doNothing().when(mainCtrl).showExpenseOverview(event1);
         doNothing().when(mainCtrl).showExpenseOverviewWithData(event1,expense1);
         doNothing().when(mainCtrl).showExpenseDetails(expense1);
-        eventOverviewCtrl.getDataTest(event1);
     }
 
     @Test
