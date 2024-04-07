@@ -105,6 +105,12 @@ public class StartScreenCtrl implements Initializable {
         mask.setArcWidth(100);
         mask.setEffect(new Reflection());
         profilePicture.setClip(mask);
+
+        sortEventsComboBox.setItems(FXCollections.observableArrayList(
+                "Title Ascending", "Title Descending",
+                "Creation Date Ascending", "Creation Date Descending",
+                "Last Activity Ascending", "Last Activity Descending"));
+        displayInViewList();
     }
 
     public void createEvent(){
@@ -148,15 +154,6 @@ public class StartScreenCtrl implements Initializable {
         } catch (Exception e){ //This needs to be changed to handle the 404 error
             e.printStackTrace();
         }
-    }
-
-    @Override
-    public void initialize(URL location, ResourceBundle resources) {
-        sortEventsComboBox.setItems(FXCollections.observableArrayList(
-                "Title Ascending", "Title Descending",
-                "Creation Date Ascending", "Creation Date Descending",
-                "Last Activity Ascending", "Last Activity Descending"));
-        displayInViewList();
     }
 
     public void updateEventList(Event event){
