@@ -2,9 +2,11 @@ package client.components;
 
 import client.scenes.MainCtrl;
 import client.utils.ServerUtils;
+import client.utils.Translator;
 import commons.*;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
 import java.io.IOException;

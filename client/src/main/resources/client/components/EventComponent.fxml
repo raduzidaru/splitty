@@ -7,6 +7,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.TextFlow?>
 
 <fx:root maxWidth="1000.0" minWidth="300.0" stylesheets="@/client/styles/root.css" type="AnchorPane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <children>
@@ -48,7 +49,7 @@
             </Label>
             <Label alignment="CENTER_RIGHT" layoutX="436.0" layoutY="21.0" prefHeight="35.0" prefWidth="36.0" style="-fx-font-size: 24;" styleClass="icon" text="" AnchorPane.rightAnchor="24.0" />
             <Button fx:id="button" mnemonicParsing="false" style="-fx-background-color: 0; -fx-border-radius: 10;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
-            <Button fx:id="deleteButton" layoutX="376.0" layoutY="7.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="64.0" prefWidth="64.0" style="-fx-background-color: 0;" text="X" textAlignment="JUSTIFY" AnchorPane.bottomAnchor="9.0" AnchorPane.rightAnchor="60.0" AnchorPane.topAnchor="6.666666666666671">
+            <Button fx:id="deleteButton" layoutX="376.0" layoutY="6.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" style="-fx-background-color: 0;" text="X" AnchorPane.bottomAnchor="8.666666666666671" AnchorPane.rightAnchor="64.0" AnchorPane.topAnchor="6.0">
                <font>
                   <Font name="System Bold" size="30.0" />
                </font>

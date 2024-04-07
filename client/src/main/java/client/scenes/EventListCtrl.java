@@ -62,10 +62,10 @@ public class EventListCtrl implements Initializable {
 
         displayInViewList();
 
-        headerLabel.textProperty().bind(
-                translator.getBinding("startScreen.headerLabel"));
-        myEventsLabel.textProperty().bind(
-                translator.getBinding("startScreen.myEventsLabel"));
+//        headerLabel.textProperty().bind(
+//                translator.getBinding("startScreen.headerLabel"));
+//        myEventsLabel.textProperty().bind(
+//                translator.getBinding("startScreen.myEventsLabel"));
 
         // Add circular image mask to icon
         Rectangle mask = new Rectangle(profilePicture.getFitWidth(), profilePicture.getFitHeight());
@@ -92,7 +92,4 @@ public class EventListCtrl implements Initializable {
         mainCtrl.showStartScreen();
     }
 
-    public void delete(){
-        System.out.println("You clicked on delete" + deleteButton.toString());
-    }
 }
