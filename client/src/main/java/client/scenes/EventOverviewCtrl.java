@@ -44,7 +44,7 @@ public class EventOverviewCtrl implements Initializable {
     private List<User> users;
 
     @FXML
-    private Label title;
+    private Button title;
     @FXML
     private HBox tabList;
     @FXML
@@ -104,12 +104,6 @@ public class EventOverviewCtrl implements Initializable {
 
         languageBox = new LanguageBox(mainCtrl, configReader);
         languageBoxMarker.getChildren().setAll(languageBox);
-
-        title.setOnMouseClicked(event1 -> {
-            if (event1.getButton() == MouseButton.PRIMARY && event1.getClickCount() == 2) {
-                editTitle();
-            }
-        });
 
         // Add circular image mask to icon
         Rectangle mask = new Rectangle(profilePicture.getFitWidth(), profilePicture.getFitHeight());
