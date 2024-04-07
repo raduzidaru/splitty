@@ -81,6 +81,8 @@ public class MainCtrl {
             this.translator.setLanguage(Language.NL, configReader);
         } else if (configReader.getLanguage().equals("english")) {
             this.translator.setLanguage(Language.EN, configReader);
+        } else if (configReader.getLanguage().equals("romanian")){
+            this.translator.setLanguage(Language.RO, configReader);
         } else {
             this.translator.setLanguage(Language.EN, configReader);
             configReader.setLanguage("English");

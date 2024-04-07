@@ -48,8 +48,10 @@ public class Translator {
         this.configReader = configReader;
         if (language.equals(Language.NL)) {
             configReader.setLanguage("Dutch");
-        } else {
+        } else if (language.equals(Language.EN)){
             configReader.setLanguage("English");
+        } else {
+            configReader.setLanguage("Romanian");
         }
         this.pcs.firePropertyChange("language", oldLanguage, language);
     }
