@@ -73,9 +73,14 @@ public class EventOverviewCtrl implements Initializable {
     private StatisticsCtrl statisticsCtrl;
     private AnchorPane statisticsPane;
 
+    private StartScreenCtrl startScreenCtrl;
+
     @Inject
     public EventOverviewCtrl(ServerUtils server, MainCtrl mainCtrl,
-                             ConfigReader configReader, Translator translator) {
+                             StartScreenCtrl startScreenCtrl,
+                             ConfigReader configReader,
+                             Translator translator) {
+        this.startScreenCtrl = startScreenCtrl;
         this.server = server;
         this.mainCtrl = mainCtrl;
         this.configReader = configReader;
@@ -141,10 +146,16 @@ public class EventOverviewCtrl implements Initializable {
 
     public void back(){
         try {
+            startScreenCtrl.updateEventList(event);
+            startScreenCtrl.displayInViewList();
             mainCtrl.showStartScreen();
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    public void updateUsers(User user){
+        event.addParticipant(user);
     }
 
     public void showParticipants() {
@@ -208,6 +219,7 @@ public class EventOverviewCtrl implements Initializable {
                     return;
                 }
                 title.setText(textField.getText());
+                event.setTitle(title.getText());
             } catch (Exception ex){
                 ex.printStackTrace();
             }

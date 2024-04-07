@@ -14,7 +14,7 @@ import javafx.scene.paint.Color;
 
 import java.io.IOException;
 
-public class ProfileModal extends AnchorPane {
+public class ProfileModal extends Modal {
     private final MainCtrl mainCtrl;
     private final ServerUtils server;
     private final ConfigReader configReader;
