@@ -60,7 +60,7 @@
                      <children>
                         <TextFlow prefWidth="175.0" textAlignment="JUSTIFY">
                            <children>
-                              <Label alignment="CENTER" styleClass="icon" text=" ">
+                              <Label alignment="CENTER" styleClass="icon" text=" ">
                                  <font>
                                     <Font size="20.0" />
                                  </font>
@@ -82,7 +82,7 @@
                      <children>
                         <TextFlow prefWidth="175.0" textAlignment="JUSTIFY">
                            <children>
-                              <Label alignment="CENTER" styleClass="icon" text=" ">
+                              <Label alignment="CENTER" styleClass="icon" text=" ">
                                  <font>
                                     <Font size="20.0" />
                                  </font>
@@ -122,7 +122,11 @@
                               </Label>
                            </children>
                         </TextFlow>
-                        <ComboBox fx:id="languageBox" onAction="#selectLanguage" prefHeight="30.0" prefWidth="140.0" style="-fx-border-radius: 60; -fx-background-color: 0; -fx-border-color: black;" />
+                        <AnchorPane fx:id="languageBoxMarker" prefHeight="35.0" prefWidth="140.0">
+                           <children>
+                              <ComboBox prefHeight="35.0" prefWidth="140.0" style="-fx-border-color: red;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                           </children>
+                        </AnchorPane>
                      </children>
                   </HBox>
                   <HBox alignment="CENTER_LEFT" layoutX="60.0" layoutY="348.0" spacing="10.0" AnchorPane.leftAnchor="60.0" AnchorPane.rightAnchor="60.0">
@@ -141,7 +145,7 @@
                               </Label>
                            </children>
                         </TextFlow>
-                        <ComboBox fx:id="currencyBox" prefHeight="30.0" prefWidth="140.0" style="-fx-border-radius: 60; -fx-background-color: 0; -fx-border-color: black;" />
+                        <ComboBox fx:id="currencyBox" prefHeight="35.0" prefWidth="140.0" />
                      </children>
                   </HBox>
                   <Button fx:id="saveButton" accessibleText="Back to all events" graphicTextGap="10.0" layoutX="60.0" layoutY="411.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#saveAndClose" prefHeight="35.0" prefWidth="111.0" styleClass="button-blue" text="Save and close" AnchorPane.leftAnchor="60.0" AnchorPane.rightAnchor="60.0">
