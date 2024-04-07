@@ -16,6 +16,9 @@
 package client.scenes;
 
 import client.MyFXML;
+import client.utils.ConfigReader;
+import client.utils.Language;
+import client.utils.Translator;
 import commons.Event;
 import commons.Expense;
 import commons.User;
@@ -29,11 +32,11 @@ import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
 
-import java.util.Locale;
-
 public class MainCtrl {
     private Stage primaryStage;
     private MyFXML loader;
+    private Translator translator;
+    private ConfigReader configReader;
 
     private User user;
     private boolean isAdmin;
@@ -50,9 +53,6 @@ public class MainCtrl {
 
     private EventOverviewCtrl eventOverviewCtrl;
     private Scene eventOverview;
-
-    private OpenDebtsCtrl openDebtsCtrl;
-    private Scene openDebts;
 
     private ExpenseOverviewCtrl expenseOverviewCtrl;
     private Scene expenseOverview;
@@ -74,56 +74,19 @@ public class MainCtrl {
         this.primaryStage = primaryStage;
         this.loader = fxml;
 
-        var popupWindow = fxml.loadPair(ModalWindowCtrl.class,
-                "client", "scenes", "ModalWindow.fxml");
-        this.popupWindowCtrl = popupWindow.getKey();
-        this.popupWindow = new Scene(popupWindow.getValue());
+        this.translator = loader.getInjector().getInstance(Translator.class);
+        this.configReader = loader.getInjector().getInstance(ConfigReader.class);
 
-        var eventOverview = fxml.loadPair(EventOverviewCtrl.class,
-                "client", "scenes", "EventOverview.fxml");
-        this.eventOverviewCtrl = eventOverview.getKey();
-        this.eventOverview = new Scene(eventOverview.getValue());
+        if (configReader.getLanguage().equals("dutch")) {
+            this.translator.setLanguage(Language.NL, configReader);
+        } else if (configReader.getLanguage().equals("english")) {
+            this.translator.setLanguage(Language.EN, configReader);
+        } else {
+            this.translator.setLanguage(Language.EN, configReader);
+            configReader.setLanguage("English");
+        }
 
-        var loginCtrlParentPair = fxml.loadPair(LoginCtrl.class,
-                "client", "scenes", "Login.fxml");
-        this.loginCtrl = loginCtrlParentPair.getKey();
-        this.loginScreen = new Scene(loginCtrlParentPair.getValue());
-
-        var startScreen = fxml.loadPair(StartScreenCtrl.class,
-                "client", "scenes", "StartScreen.fxml");
-        this.startScreenCtrl = startScreen.getKey();
-        this.startScreen = new Scene(startScreen.getValue());
-
-        var openDebts = fxml.loadPair(OpenDebtsCtrl.class,
-                "client", "scenes", "OpenDebts.fxml");
-        this.openDebtsCtrl = openDebts.getKey();
-        this.openDebts = new Scene(openDebts.getValue());
-
-        var expenseOverview = fxml.loadPair(ExpenseOverviewCtrl.class,
-                "client", "scenes", "ExpenseOverview.fxml");
-        this.expenseOverviewCtrl = expenseOverview.getKey();
-        this.expenseOverview = new Scene(expenseOverview.getValue());
-
-        var contactDetails = fxml.loadPair(ContactDetailsCtrl.class,
-                "client", "scenes", "ContactDetails.fxml");
-        this.contactDetailsCtrl = contactDetails.getKey();
-        this.contactDetails = new Scene(contactDetails.getValue());
-
-        var invitation = fxml.loadPair(InvitationCtrl.class,
-                "client", "scenes", "Invitation.fxml");
-        this.invitationCtrl = invitation.getKey();
-        this.invitation = new Scene(invitation.getValue());
-
-        var expenseDetails = fxml.loadPair(ExpenseDetailsCtrl.class,
-                "client", "scenes", "ExpenseDetails.fxml");
-        this.expenseDetailsCtrl = expenseDetails.getKey();
-        this.expenseDetails = new Scene(expenseDetails.getValue());
-
-        var participantDetails = fxml.loadPair(ParticipantDetailsCtrl.class,
-                "client", "scenes", "ParticipantDetails.fxml");
-        this.participantDetailsCtrl = participantDetails.getKey();
-        this.participantDetails = new Scene(participantDetails.getValue());
-
+        loadScenes();
 
         // Close popups by pressing ESC
         primaryStage.addEventFilter(KeyEvent.KEY_PRESSED, (KeyEvent event) -> {
@@ -140,8 +103,61 @@ public class MainCtrl {
         primaryStage.show();
     }
 
+    private void loadScenes() {
+        var popupWindow = loader.loadPair(ModalWindowCtrl.class,
+                "client", "scenes", "ModalWindow.fxml");
+        this.popupWindowCtrl = popupWindow.getKey();
+        this.popupWindow = new Scene(popupWindow.getValue());
+
+        var eventOverview = loader.loadPair(EventOverviewCtrl.class,
+                "client", "scenes", "EventOverview.fxml");
+        this.eventOverviewCtrl = eventOverview.getKey();
+        this.eventOverview = new Scene(eventOverview.getValue());
+
+        var loginCtrlParentPair = loader.loadPair(LoginCtrl.class,
+                "client", "scenes", "Login.fxml");
+        this.loginCtrl = loginCtrlParentPair.getKey();
+        this.loginScreen = new Scene(loginCtrlParentPair.getValue());
+
+        var startScreen = loader.loadPair(StartScreenCtrl.class,
+                "client", "scenes", "StartScreen.fxml");
+        this.startScreenCtrl = startScreen.getKey();
+        this.startScreen = new Scene(startScreen.getValue());
+
+        var expenseOverview = loader.loadPair(ExpenseOverviewCtrl.class,
+                "client", "scenes", "ExpenseOverview.fxml");
+        this.expenseOverviewCtrl = expenseOverview.getKey();
+        this.expenseOverview = new Scene(expenseOverview.getValue());
+
+        var contactDetails = loader.loadPair(ContactDetailsCtrl.class,
+                "client", "scenes", "ContactDetails.fxml");
+        this.contactDetailsCtrl = contactDetails.getKey();
+        this.contactDetails = new Scene(contactDetails.getValue());
+
+        var invitation = loader.loadPair(InvitationCtrl.class,
+                "client", "scenes", "Invitation.fxml");
+        this.invitationCtrl = invitation.getKey();
+        this.invitation = new Scene(invitation.getValue());
+
+        var expenseDetails = loader.loadPair(ExpenseDetailsCtrl.class,
+                "client", "scenes", "ExpenseDetails.fxml");
+        this.expenseDetailsCtrl = expenseDetails.getKey();
+        this.expenseDetails = new Scene(expenseDetails.getValue());
+
+        var participantDetails = loader.loadPair(ParticipantDetailsCtrl.class,
+                "client", "scenes", "ParticipantDetails.fxml");
+        this.participantDetailsCtrl = participantDetails.getKey();
+        this.participantDetails = new Scene(participantDetails.getValue());
+    }
+
+    // Can't always be DI'd
     public MyFXML getLoader() {
         return loader;
+    }
+
+    // Can't always be DI'd
+    public Translator getTranslator() {
+        return translator;
     }
 
     public User getUser() {
@@ -185,7 +201,7 @@ public class MainCtrl {
 
     public void setScene(Scene scene, String title) {
         setScene(scene);
-        primaryStage.setTitle(title);
+        primaryStage.titleProperty().bind(translator.getBinding(title));
     }
 
     // TODO expand
@@ -246,61 +262,47 @@ public class MainCtrl {
 
     public void showContactDetails(Event event) {
         contactDetailsCtrl.setEventData(event);
-        setScene(contactDetails, "Contact: Details");
+        setScene(contactDetails, "contactDetails.scene");
     }
 
     public void showEventOverview(Event event){
         eventOverviewCtrl.getData(event);
         eventOverviewCtrl.setup();
-        setScene(eventOverview, "Event: Showing Event Details");
-    }
-
-    public void showOpenDebts() {
-        // TODO: Load data into scene
-        setScene(openDebts, "Event: Showing Open Debts");
+        setScene(eventOverview, "eventOverview.scene");
     }
 
     public void showExpenseOverview(Event event){
         expenseOverviewCtrl.setEventData(event, null);
-        setScene(expenseOverview, "Expense: Adding Expense");
+        setScene(expenseOverview, "expenseOverview.scene.add");
     }
 
     public void showExpenseOverviewWithData(Event event, Expense expense){
         expenseOverviewCtrl.setEventData(event, expense);
-        setScene(expenseOverview, "Expense: Editing Expense");
+        setScene(expenseOverview, "expenseOverview.scene.edit");
     }
 
     public void showExpenseDetails(Expense expense){
         expenseDetailsCtrl.setData(expense);
-        setScene(expenseDetails, "Expense: Showing Details");
+        setScene(expenseDetails, "expenseDetails.scene");
     }
 
     public void showStartScreen(){
         startScreenCtrl.displayInViewList();
-        setScene(startScreen, "Start Screen: Overview");
+        setScene(startScreen, "startScreen.scene");
     }
 
     public void showInvitationScreen(Event event){
-        primaryStage.setTitle("Event: Invitation Screen");
         invitationCtrl.setEvent(event);
-        primaryStage.setScene(invitation);
+        setScene(invitation, "invitation.scene");
     }
 
-    public void translateAll(Locale locale){
-
-        startScreenCtrl.setChildrenLanguage(locale);
-        eventOverviewCtrl.setChildrenLanguage(locale);
-        invitationCtrl.setChildrenLanguage(locale);
-        expenseOverviewCtrl.setChildrenLanguage(locale);
-        contactDetailsCtrl.setChildrenLanguage(locale);
-    }
-
-    public void showParticipantDetails(User user, Event event){
-        participantDetailsCtrl.loadContents(user, event);
-        setScene(participantDetails, "Participant: Details");
+    public void showParticipantDetails(User user){
+        participantDetailsCtrl.loadContents(user);
+        setScene(participantDetails, "participantDetails.scene");
     }
 
     public void showLoginScene(){
-        setScene(loginScreen, "Login");
+        loginCtrl.setConfig();
+        setScene(loginScreen, "loginScreen.scene");
     }
 }

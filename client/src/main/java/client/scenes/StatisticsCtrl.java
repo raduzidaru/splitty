@@ -1,31 +1,46 @@
 package client.scenes;
 
 import client.utils.ServerUtils;
+import client.utils.Translator;
 import commons.Event;
 import commons.Expense;
 import jakarta.inject.Inject;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 
-public class StatisticsCtrl {
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class StatisticsCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
     private final EventOverviewCtrl eventCtrl;
+    private final Translator translator;
     double totalCostDouble;
 
     @FXML
     private Label totalCost;
+    @FXML
+    private Label totalCostLabel;
 
     @Inject
     public StatisticsCtrl(
             ServerUtils server,
             MainCtrl mainCtrl,
-            EventOverviewCtrl eventCtrl
+            EventOverviewCtrl eventCtrl,
+            Translator translator
     ) {
         this.server = server;
         this.mainCtrl = mainCtrl;
         this.eventCtrl = eventCtrl;
+        this.translator = translator;
+    }
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        totalCostLabel.textProperty().bind(translator.getBinding("statistics.totalCost"));
     }
 
     public Event getEvent() {

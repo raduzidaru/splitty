@@ -128,7 +128,7 @@ public class ExpenseService {
         return oldExpense;
     }
 
-    public ResponseEntity<Boolean> deleteExpense(Long eventId, Long expenseId){
+    public ResponseEntity<Expense> deleteExpense(Long eventId, Long expenseId){
         if (!eventRepo.existsById(eventId)){
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
@@ -143,8 +143,8 @@ public class ExpenseService {
                             "expense with id " + expenseId + " found"
             );
         }
-
+        Optional<Expense> e = expenseRepo.findById(expenseId);
         expenseRepo.deleteById(expenseId);
-        return ResponseEntity.ok(expenseRepo.findById(expenseId).isEmpty());
+        return ResponseEntity.ok(e.get());
     }
 }

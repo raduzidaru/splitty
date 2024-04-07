@@ -2,22 +2,24 @@
 
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <AnchorPane minHeight="300.0" minWidth="400.0" prefHeight="650.0" prefWidth="900.0" style="-fx-background-color: e8e8e8;" stylesheets="@/client/styles/root.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.EventOverviewCtrl">
    <children>
-      <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="50.0" prefWidth="676.0" style="-fx-background-color: #f2f2f2;" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="50.0" prefWidth="676.0" style="-fx-background-color: f2f2f2; -fx-border-color: d9d9d9;" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <VBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="50.0" prefWidth="480.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="110.0" AnchorPane.rightAnchor="110.0" AnchorPane.topAnchor="0.0">
+            <VBox alignment="CENTER" layoutX="240.0" nodeOrientation="LEFT_TO_RIGHT" prefHeight="50.0" prefWidth="451.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="240.0" AnchorPane.rightAnchor="209.0" AnchorPane.topAnchor="0.0">
                <children>
-                  <Label fx:id="title" alignment="CENTER" prefHeight="37.0" prefWidth="196.0" text="[Event Title]">
+                  <Button fx:id="title" alignment="CENTER" minWidth="200.0" onAction="#editTitle" prefHeight="37.0" styleClass="tab-button" text="[Event Title]">
                      <font>
                         <Font name="System Bold" size="34.0" />
                      </font>
-                  </Label>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </Button>
                </children>
             </VBox>
             <Button fx:id="backButton" accessibleText="Back to all events" layoutX="23.0" layoutY="11.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#back" prefHeight="30.0" prefWidth="98.0" text="Back " AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="15.0" AnchorPane.topAnchor="10.0">
@@ -37,11 +39,16 @@
                      </padding>
                   </Label>
                </graphic></Button>
-               <ImageView fx:id="profilePicture" fitHeight="42.0" fitWidth="42.0" layoutX="628.0" layoutY="9.0" onMouseClicked="#openProfile" pickOnBounds="true" preserveRatio="true" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="4.0">
-                  <image>
-                     <Image url="@/client/images/default-user-icon.png" />
-                  </image>
-               </ImageView>
+            <ImageView fx:id="profilePicture" fitHeight="42.0" fitWidth="42.0" layoutX="628.0" layoutY="9.0" onMouseClicked="#openProfile" pickOnBounds="true" preserveRatio="true" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="4.0">
+               <image>
+                  <Image url="@/client/images/default-user-icon.png" />
+               </image>
+            </ImageView>
+            <AnchorPane fx:id="languageBoxMarker" layoutX="746.0" layoutY="11.0" prefHeight="35.0" prefWidth="140.0" AnchorPane.rightAnchor="65.0" AnchorPane.topAnchor="8.0">
+               <children>
+                  <ComboBox style="-fx-border-color: red;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+               </children>
+            </AnchorPane>
          </children>
       </AnchorPane>
       <AnchorPane layoutY="50.0" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="35.0" prefWidth="700.0" style="-fx-background-color: #f2f2f2;" styleClass="navbar" stylesheets="@/client/styles/styles.css" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="50.0">

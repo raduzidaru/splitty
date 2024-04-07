@@ -42,11 +42,23 @@ import org.springframework.web.socket.messaging.WebSocketStompClient;
 
 public class ServerUtils {
 
-	private static final String SERVER = "http://localhost:8080/";
+	private ConfigReader configReader;
+
+	private static String server = "";
+
+	private static StompSession session;
+
+	public void setServer(String serverURL) {
+		server = serverURL;
+	}
+
+	public void setWsServer(String wsServerURL) {
+		session = connect(wsServerURL);
+	}
 
 	public Event getEventById(long id){
 		return ClientBuilder.newClient(new ClientConfig()) //
-				.target(SERVER).path("api/v1/events/" + id) //
+				.target(server).path("api/v1/events/" + id) //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.get(new GenericType<Event>() {});
@@ -54,7 +66,7 @@ public class ServerUtils {
 
 	public List<Expense> getExpenses(long id){
 		return ClientBuilder.newClient(new ClientConfig()) //
-				.target(SERVER).path("/api/v1/events/" + id + "/expenses/") //
+				.target(server).path("/api/v1/events/" + id + "/expenses/") //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.get(new GenericType<List<Expense>>() {});
@@ -62,7 +74,7 @@ public class ServerUtils {
 
 	public List<User> getUsers(long id){
 		return ClientBuilder.newClient(new ClientConfig()) //
-				.target(SERVER).path("/api/v1/events/" + id + "/users") //
+				.target(server).path("/api/v1/events/" + id + "/users") //
 				.request(APPLICATION_JSON) //
 				.accept(APPLICATION_JSON) //
 				.get(new GenericType<List<User>>() {});
@@ -70,7 +82,7 @@ public class ServerUtils {
 
 	public Expense addExpense(long eventId, Expense expense) {
 		return ClientBuilder.newClient(new ClientConfig())
-				.target(SERVER).path("api/v1/events/" + eventId + "/expenses")
+				.target(server).path("api/v1/events/" + eventId + "/expenses")
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.post(Entity.entity(expense, APPLICATION_JSON_TYPE), Expense.class);
@@ -78,7 +90,7 @@ public class ServerUtils {
 
 	public Event getEventByInviteCode(String inviteCode){
 		return ClientBuilder.newClient(new ClientConfig())
-				.target(SERVER).path("api/v1/events/invite/" + inviteCode)
+				.target(server).path("api/v1/events/invite/" + inviteCode)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.get(new GenericType<Event>(){});
@@ -90,7 +102,7 @@ public class ServerUtils {
 		//but I don't know how to get the User instance associated to the actual user
 
 		return ClientBuilder.newClient(new ClientConfig())
-				.target(SERVER).path("api/v1/events")
+				.target(server).path("api/v1/events")
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.post(Entity.entity(event, APPLICATION_JSON_TYPE), Event.class);
@@ -99,7 +111,7 @@ public class ServerUtils {
 
 	public Event resetInviteCode(long eventId){
 		return ClientBuilder.newClient(new ClientConfig())
-				.target(SERVER).path("api/v1/events/" + eventId + "/invite")
+				.target(server).path("api/v1/events/" + eventId + "/invite")
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.put(Entity.entity(Event.class, APPLICATION_JSON_TYPE), Event.class);
@@ -107,7 +119,7 @@ public class ServerUtils {
 
 	public Expense editExpense(Long eventId, Long expenseId, Expense expense) {
 		return ClientBuilder.newClient(new ClientConfig())
-				.target(SERVER).path("api/v1/events/" + eventId + "/expenses/" + expenseId)
+				.target(server).path("api/v1/events/" + eventId + "/expenses/" + expenseId)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.put(Entity.entity(expense, APPLICATION_JSON_TYPE), Expense.class);
@@ -115,14 +127,12 @@ public class ServerUtils {
 
 	public void editEventTitle(Long eventId, String newTitle) {
 		ClientBuilder.newClient(new ClientConfig())
-				.target(SERVER).path("api/v1/events/" + eventId)
+				.target(server).path("api/v1/events/" + eventId)
 				.queryParam("title", newTitle)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.put(Entity.text(""));
 	}
-
-	private StompSession session = connect("ws://localhost:8080/websocket");
 
 	private StompSession connect(String url) {
 		var client = new StandardWebSocketClient();
@@ -163,7 +173,7 @@ public class ServerUtils {
 		form.param("input", password);
 
 		Response res =  ClientBuilder.newClient(new ClientConfig())
-				.target(SERVER).path("api/v1/auth")
+				.target(server).path("api/v1/auth")
 				.request()
 				.post(Entity.form(form));
 
@@ -180,7 +190,7 @@ public class ServerUtils {
 
 	public User getUserByName(String username){
 		List<User> users =  ClientBuilder.newClient(new ClientConfig())
-				.target(SERVER).path("api/v1/users")
+				.target(server).path("api/v1/users")
 				.request()
 				.get(new GenericType<List<User>>() {});
 
@@ -197,7 +207,7 @@ public class ServerUtils {
 
 	public User createUser(User user){
 		return ClientBuilder.newClient(new ClientConfig())
-				.target(SERVER).path("api/v1/users")
+				.target(server).path("api/v1/users")
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.post(Entity.entity(user, APPLICATION_JSON_TYPE), User.class);
@@ -209,7 +219,7 @@ public class ServerUtils {
 		}
 
 		ClientBuilder.newClient(new ClientConfig())
-				.target(SERVER).path("api/v1/users/" + user.getId())
+				.target(server).path("api/v1/users/" + user.getId())
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.put(Entity.entity(user, APPLICATION_JSON_TYPE), User.class);
