@@ -1,6 +1,7 @@
 package client.components;
 
 import client.scenes.MainCtrl;
+import client.utils.ServerUtils;
 import commons.*;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -11,11 +12,13 @@ import java.io.IOException;
 public class EventComponent extends BasicComponent {
     private Event event;
     private final MainCtrl mainCtrl;
+    private final ServerUtils server;
 
     @FXML
     private Button deleteButton;
 
-    public EventComponent(MainCtrl mainCtrl) {
+    public EventComponent(MainCtrl mainCtrl, ServerUtils server) {
+        this.server = server;
         this.mainCtrl = mainCtrl;
         FXMLLoader fxmlLoader = new FXMLLoader(
                 getClass().getResource("/client/components/EventComponent.fxml"));
@@ -58,6 +61,7 @@ public class EventComponent extends BasicComponent {
     }
 
     public void delete(){
-        System.out.println("you deleted this event haha jk");
+        System.out.println("you deleted this event haha");
+        server.deleteEvent(event.getId());
     }
 }

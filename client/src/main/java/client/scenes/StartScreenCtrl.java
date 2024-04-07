@@ -163,7 +163,7 @@ public class StartScreenCtrl implements Initializable {
     public void displayInViewList() {
         List<EventComponent> components = new LinkedList<>();
         for (Event event : this.recentlyViewed) {
-            components.add(new EventComponent(mainCtrl).setEvent(event));
+            components.add(new EventComponent(mainCtrl, server).setEvent(event));
         }
         container.getChildren().setAll(components);
     }

@@ -78,18 +78,10 @@ public class EventListCtrl implements Initializable {
     public void displayInViewList() {
         List<EventComponent> components = new LinkedList<>();
         for (Event event : server.getEvents()) {
-            components.add(new EventComponent(mainCtrl).setEvent(event));
+            components.add(new EventComponent(mainCtrl, server).setEvent(event));
         }
 
         container.getChildren().setAll(components);
-    }
-
-    private void eventsListAlert(String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Error");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
     }
 
     public void openProfile() {
