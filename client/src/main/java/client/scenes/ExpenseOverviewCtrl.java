@@ -206,7 +206,6 @@ public class ExpenseOverviewCtrl implements Initializable{
 
             this.expense = expense;
         } else {
-            addButton.setText("Add");
             titleTextBox.setText("");
             amountTextBox.setText("");
             whoPaidComboBox.setValue(null);
