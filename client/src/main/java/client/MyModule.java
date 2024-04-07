@@ -16,6 +16,7 @@
 package client;
 
 import client.scenes.*;
+import client.utils.Translator;
 import com.google.inject.Binder;
 import com.google.inject.Module;
 import com.google.inject.Scopes;
@@ -28,12 +29,12 @@ public class MyModule implements Module {
         binder.bind(ContactDetailsCtrl.class).in(Scopes.SINGLETON);
         binder.bind(EventOverviewCtrl.class).in(Scopes.SINGLETON);
         binder.bind(ExpenseOverviewCtrl.class).in(Scopes.SINGLETON);
-        binder.bind(OpenDebtsCtrl.class).in(Scopes.SINGLETON);
         binder.bind(StartScreenCtrl.class).in(Scopes.SINGLETON);
         binder.bind(InvitationCtrl.class).in(Scopes.SINGLETON);
         binder.bind(EventExpensesCtrl.class).in(Scopes.SINGLETON);
         binder.bind(EventParticipantsCtrl.class).in(Scopes.SINGLETON);
         binder.bind(ExpenseDetailsCtrl.class).in(Scopes.SINGLETON);
         binder.bind(ParticipantDetailsCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(Translator.class).in(Scopes.SINGLETON);
     }
 }

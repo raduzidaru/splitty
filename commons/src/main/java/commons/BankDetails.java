@@ -59,4 +59,9 @@ public class BankDetails {
     public int hashCode() {
         return HashCodeBuilder.reflectionHashCode(this);
     }
+
+    @Override
+    public String toString() {
+        return "accountHolder: " + accountHolder + ", IBAN: " + iban + ", BIC: " + bic;
+    }
 }
