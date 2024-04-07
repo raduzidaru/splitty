@@ -60,7 +60,7 @@ public class StartScreenCtrl implements Initializable {
     private AnchorPane languageBoxMarker;
     private LanguageBox languageBox;
 
-    private final List<Event> recentlyViewed = new LinkedList<>();
+    private final Set<Event> recentlyViewed = new HashSet<>();
 
     @Inject
     public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl,
@@ -121,7 +121,7 @@ public class StartScreenCtrl implements Initializable {
                 return;
             }
             Event event = server.createEvent(inputTitle);
-            recentlyViewed.addFirst(event);
+            recentlyViewed.add(event);
             displayInViewList();
             mainCtrl.showEventOverview(event);
             createEventInput.setText("");
@@ -137,11 +137,18 @@ public class StartScreenCtrl implements Initializable {
         try {
             String inputCode = joinEventInput.getText();
             Event event = server.getEventByInviteCode(inputCode);
-            // TODO make changing the invite code not lead to duplicate entries
-            // since the invite code is different, the condition is false
-            // so the "duplicate" event doesn't get deleted
-            // but all events still point to the same one because the change
-            // is persisted to the db
+
+            // if event already exists,
+            // don't duplicate it in the list, instead replace it
+            for (Event e: recentlyViewed){
+                if (event.equals(e)){
+                    recentlyViewed.remove(e);
+                    break;
+                }
+            }
+
+            recentlyViewed.add(event);
+            displayInViewList();
             mainCtrl.showEventOverview(event);
             joinEventInput.setText("");
             System.out.println(event.getId());
