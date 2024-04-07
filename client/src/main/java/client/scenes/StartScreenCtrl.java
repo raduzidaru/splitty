@@ -60,7 +60,7 @@ public class StartScreenCtrl implements Initializable {
     private AnchorPane languageBoxMarker;
     private LanguageBox languageBox;
 
-    private final Set<Event> recentlyViewed = new HashSet<>();
+    private final List<Event> recentlyViewed = new LinkedList<>();
 
     @Inject
     public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl,
