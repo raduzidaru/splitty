@@ -80,34 +80,30 @@ public class ExpenseOverviewCtrl implements Initializable{
         whoPaidComboBox.setItems(FXCollections.observableArrayList());
 
         whoPaidComboBox.promptTextProperty().bind(
-                translator.getBinding("expense.who.paid.combobox.prompt"));
-        addButton.textProperty().bind(
-                translator.getBinding("expense.add.button.text"));
+                translator.getBinding("expenseOverview.whoPaid.comboBox.prompt"));
         abortButton.textProperty().bind(
-                translator.getBinding("expense.cancel.button.text"));
+                translator.getBinding("common.cancel"));
         splitEqualBox.textProperty().bind(
-                translator.getBinding("expense.split.equal.checkbox.text"));
+                translator.getBinding("expenseOverview.howToSplit.splitEqual"));
         titleTextBox.promptTextProperty().bind(
-                translator.getBinding("expense.title.textfield.prompt"));
+                translator.getBinding("expenseOverview.title.textField.prompt"));
         amountTextBox.promptTextProperty().bind(
-                translator.getBinding("expense.amount.textfield.prompt"));
-        addEditExpenseLabel.textProperty().bind(
-                translator.getBinding("expense.add.edit.label"));
+                translator.getBinding("expenseOverview.amount.textField.prompt"));
         whoPaidLabel.textProperty().bind(
-                translator.getBinding("expense.who.paid.label"));
+                translator.getBinding("expenseOverview.whoPaid"));
         whatForLabel.textProperty().bind(
-                translator.getBinding("expense.what.for.label"));
+                translator.getBinding("expenseOverview.whatFor"));
         howMuchLabel.textProperty().bind(
-                translator.getBinding("expense.how.much.label"));
+                translator.getBinding("expenseOverview.howMuch"));
         howToSplitLabel.textProperty().bind(
-                translator.getBinding("expense.how.to.split.label"));
+                translator.getBinding("expenseOverview.howToSplit"));
     }
 
     public void addExpense() {
         try {
             String expenseTitle = titleTextBox.getText();
             if (expenseTitle.isEmpty()) {
-                newExpenseAlert("A Title is required!");
+                newExpenseAlert("expenseOverview.error.titleRequired");
                 return;
             }
 
@@ -115,21 +111,21 @@ public class ExpenseOverviewCtrl implements Initializable{
             try {
                 expenseAmount = Double.parseDouble(amountTextBox.getText());
                 if (amountTextBox.getText().isEmpty()) {
-                    newExpenseAlert("An amount is required!");
+                    newExpenseAlert("expenseOverview.error.amountRequired");
                     return;
                 }
                 if (expenseAmount < 0 ) {
-                    newExpenseAlert("You cannot have a negative amount!");
+                    newExpenseAlert("expenseOverview.error.negativeAmount");
                     return;
                 }
             } catch (NumberFormatException e){
-                newExpenseAlert("You have not filled in a valid amount!");
+                newExpenseAlert("expenseOverview.error.invalidAmount");
                 return;
             }
 
             User payer = whoPaidComboBox.getValue();
             if (payer == null) {
-                newExpenseAlert("Please select a payer!");
+                newExpenseAlert("expenseOverview.error.noPayerSelected");
                 return;
             }
 
@@ -162,8 +158,8 @@ public class ExpenseOverviewCtrl implements Initializable{
 
     public void editExpense(String expenseTitle, double expenseAmount, User payer) {
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
-        confirm.setTitle("Confirm changes");
-        confirm.setContentText("Are you sure you want to edit this expense?");
+        confirm.setTitle(translator.translate("expenseOverview.confirm.title"));
+        confirm.setContentText(translator.translate("expenseOverview.confirm.content"));
         Optional<ButtonType> confirmButton = confirm.showAndWait();
 
         if (confirmButton.isPresent() && confirmButton.get() == ButtonType.OK) {
@@ -191,7 +187,11 @@ public class ExpenseOverviewCtrl implements Initializable{
         populateWhoPaidComboBox();
 
         if (expense != null) {
-            addButton.setText("Edit");
+            addButton.textProperty().bind(
+                    translator.getBinding("common.edit"));
+            addEditExpenseLabel.textProperty().bind(
+                    translator.getBinding("expenseOverview.editExpense"));
+
             titleTextBox.setText(expense.getTitle());
             amountTextBox.setText(String.valueOf(expense.getAmount()));
             whoPaidComboBox.setValue(expense.getPayer());
@@ -206,6 +206,11 @@ public class ExpenseOverviewCtrl implements Initializable{
 
             this.expense = expense;
         } else {
+            addButton.textProperty().bind(
+                    translator.getBinding("common.add"));
+            addEditExpenseLabel.textProperty().bind(
+                    translator.getBinding("expenseOverview.addExpense"));
+
             titleTextBox.setText("");
             amountTextBox.setText("");
             whoPaidComboBox.setValue(null);
@@ -237,9 +242,9 @@ public class ExpenseOverviewCtrl implements Initializable{
 
     private void newExpenseAlert(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Error creating expense");
+        alert.setTitle(translator.translate("expenseOverview.error.title"));
         alert.setHeaderText(null);
-        alert.setContentText(message);
+        alert.setContentText(translator.translate(message));
         alert.showAndWait();
     }
 }

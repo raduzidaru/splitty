@@ -54,9 +54,6 @@ public class MainCtrl {
     private EventOverviewCtrl eventOverviewCtrl;
     private Scene eventOverview;
 
-    private OpenDebtsCtrl openDebtsCtrl;
-    private Scene openDebts;
-
     private ExpenseOverviewCtrl expenseOverviewCtrl;
     private Scene expenseOverview;
 
@@ -126,11 +123,6 @@ public class MainCtrl {
                 "client", "scenes", "StartScreen.fxml");
         this.startScreenCtrl = startScreen.getKey();
         this.startScreen = new Scene(startScreen.getValue());
-
-        var openDebts = loader.loadPair(OpenDebtsCtrl.class,
-                "client", "scenes", "OpenDebts.fxml");
-        this.openDebtsCtrl = openDebts.getKey();
-        this.openDebts = new Scene(openDebts.getValue());
 
         var expenseOverview = loader.loadPair(ExpenseOverviewCtrl.class,
                 "client", "scenes", "ExpenseOverview.fxml");
@@ -209,7 +201,7 @@ public class MainCtrl {
 
     public void setScene(Scene scene, String title) {
         setScene(scene);
-        primaryStage.setTitle(title);
+        primaryStage.titleProperty().bind(translator.getBinding(title));
     }
 
     // TODO expand
@@ -270,53 +262,47 @@ public class MainCtrl {
 
     public void showContactDetails(Event event) {
         contactDetailsCtrl.setEventData(event);
-        setScene(contactDetails, "Contact: Details");
+        setScene(contactDetails, "contactDetails.scene");
     }
 
     public void showEventOverview(Event event){
         eventOverviewCtrl.getData(event);
         eventOverviewCtrl.setup();
-        setScene(eventOverview, "Event: Showing Event Details");
-    }
-
-    public void showOpenDebts() {
-        // TODO: Load data into scene
-        setScene(openDebts, "Event: Showing Open Debts");
+        setScene(eventOverview, "eventOverview.scene");
     }
 
     public void showExpenseOverview(Event event){
         expenseOverviewCtrl.setEventData(event, null);
-        setScene(expenseOverview, "Expense: Adding Expense");
+        setScene(expenseOverview, "expenseOverview.scene.add");
     }
 
     public void showExpenseOverviewWithData(Event event, Expense expense){
         expenseOverviewCtrl.setEventData(event, expense);
-        setScene(expenseOverview, "Expense: Editing Expense");
+        setScene(expenseOverview, "expenseOverview.scene.edit");
     }
 
     public void showExpenseDetails(Expense expense){
         expenseDetailsCtrl.setData(expense);
-        setScene(expenseDetails, "Expense: Showing Details");
+        setScene(expenseDetails, "expenseDetails.scene");
     }
 
     public void showStartScreen(){
         startScreenCtrl.displayInViewList();
-        setScene(startScreen, "Start Screen: Overview");
+        setScene(startScreen, "startScreen.scene");
     }
 
     public void showInvitationScreen(Event event){
-        primaryStage.setTitle("Event: Invitation Screen");
         invitationCtrl.setEvent(event);
-        primaryStage.setScene(invitation);
+        setScene(invitation, "invitation.scene");
     }
 
-    public void showParticipantDetails(User user, Event event){
-        participantDetailsCtrl.loadContents(user, event);
-        setScene(participantDetails, "Participant: Details");
+    public void showParticipantDetails(User user){
+        participantDetailsCtrl.loadContents(user);
+        setScene(participantDetails, "participantDetails.scene");
     }
 
     public void showLoginScene(){
-        setScene(loginScreen, "Login");
         loginCtrl.setConfig();
+        setScene(loginScreen, "loginScreen.scene");
     }
 }

@@ -15,11 +15,9 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.effect.Reflection;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseButton;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -44,7 +42,7 @@ public class EventOverviewCtrl implements Initializable {
     private List<User> users;
 
     @FXML
-    private Label title;
+    private Button title;
     @FXML
     private HBox tabList;
     @FXML
@@ -105,12 +103,6 @@ public class EventOverviewCtrl implements Initializable {
         languageBox = new LanguageBox(mainCtrl, configReader);
         languageBoxMarker.getChildren().setAll(languageBox);
 
-        title.setOnMouseClicked(event1 -> {
-            if (event1.getButton() == MouseButton.PRIMARY && event1.getClickCount() == 2) {
-                editTitle();
-            }
-        });
-
         // Add circular image mask to icon
         Rectangle mask = new Rectangle(profilePicture.getFitWidth(), profilePicture.getFitHeight());
         mask.setArcHeight(100);
@@ -120,9 +112,10 @@ public class EventOverviewCtrl implements Initializable {
 
         // Add language bindings
         participantsButton.textProperty().bind(
-                translator.getBinding("participants.tab.button.text"));
-        expensesButton.textProperty().bind(translator.getBinding("expenses.tab.button.text"));
-        backButton.textProperty().bind(translator.getBinding("back.button.text"));
+                translator.getBinding("eventParticipants.header"));
+        expensesButton.textProperty().bind(translator.getBinding("eventExpenses.header"));
+        statisticsButton.textProperty().bind(translator.getBinding("statistics.header"));
+        backButton.textProperty().bind(translator.getBinding("common.back"));
 
         showParticipants();
     }
@@ -211,7 +204,7 @@ public class EventOverviewCtrl implements Initializable {
         textField.setOnAction(e -> {
             try {
                 if (textField.getText().isEmpty()) {
-                    newEventAlert("A Title is required!");
+                    newEventAlert("eventOverview.error.titleRequired");
                     return;
                 }
                 title.setText(textField.getText());
@@ -231,9 +224,9 @@ public class EventOverviewCtrl implements Initializable {
 
     private void newEventAlert(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Error regarding event");
+        alert.setTitle(translator.translate("eventOverview.error.title"));
         alert.setHeaderText(null);
-        alert.setContentText(message);
+        alert.setContentText(translator.translate(message));
         alert.showAndWait();
     }
 
