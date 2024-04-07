@@ -6,7 +6,6 @@ import java.util.*;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
-import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 @Entity
@@ -115,7 +114,11 @@ public class Event {
 
     @Override
     public boolean equals(Object obj) {
-        return EqualsBuilder.reflectionEquals(this, obj);
+        if (obj == null || obj.getClass() != this.getClass()){
+            return false;
+        }
+
+        return Objects.equals(this.getId(), ((Event) obj).getId());
     }
 
     @Override
