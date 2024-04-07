@@ -132,8 +132,8 @@ public class StartScreenCtrl implements Initializable {
             // don't duplicate it in the list, instead replace it
             for (Event e: recentlyViewed){
                 if (event.equals(e)){
-                   recentlyViewed.remove(e);
-                   break;
+                    recentlyViewed.remove(e);
+                    break;
                 }
             }
 
