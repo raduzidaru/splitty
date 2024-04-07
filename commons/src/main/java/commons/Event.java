@@ -115,7 +115,11 @@ public class Event {
 
     @Override
     public boolean equals(Object obj) {
-        return EqualsBuilder.reflectionEquals(this, obj);
+        if (obj == null || obj.getClass() != this.getClass()){
+            return false;
+        }
+
+        return Objects.equals(this.getId(), ((Event) obj).getId());
     }
 
     @Override
