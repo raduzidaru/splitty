@@ -80,12 +80,7 @@ public class EventExpensesCtrl implements Initializable {
         LinkedList<ExpenseComponent> expenses = new LinkedList<>();
         for (Expense expense : getExpenses()) {
             ExpenseComponent item = new ExpenseComponent();
-            item.setPrimaryText(expense.getTitle());
-            item.setSecondaryText("Paid by " + expense.getPayer().getName());
-            item.setValue(expense.getAmount());
-            item.setOnClickData(expense, this);
-            // TODO: Make not random :)
-            if (Math.random() > 0.5) item.setSubValue((Math.random() - 0.5) * expense.getAmount());
+            item.setExpense(mainCtrl, expense);
             expenses.add(item);
         }
         container.getChildren().setAll(expenses);
@@ -101,10 +96,7 @@ public class EventExpensesCtrl implements Initializable {
                 Platform.runLater(() -> {
                     if (!this.getExpenses().contains(e)) {
                         ExpenseComponent item = new ExpenseComponent();
-                        item.setPrimaryText(e.getTitle());
-                        item.setSecondaryText("Paid by " + e.getPayer().getName());
-                        item.setValue(e.getAmount());
-                        item.setOnClickData(e, this);
+                        item.setExpense(mainCtrl, e);
                         container.getChildren().add(item);
                     }
                 });

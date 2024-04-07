@@ -20,11 +20,25 @@
                   <Font name="System Bold" size="24.0" />
                </font>
             </Label>
-            <Label fx:id="secondaryLabel" layoutX="94.0" layoutY="44.0" text="[Secondary text]" AnchorPane.leftAnchor="85.0">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
+            <TextFlow fx:id="secondaryText" layoutX="85.0" layoutY="44.0" prefHeight="25.0" prefWidth="260.0" AnchorPane.leftAnchor="85.0">
+               <children>
+                  <Label fx:id="paidByLabel" text="paidBy">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="10.0" layoutY="10.0" text=" ">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="nameLabel" layoutX="23.0" layoutY="10.0" text="[name]">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+            </TextFlow>
             <Label fx:id="valueLabel" alignment="CENTER_RIGHT" layoutX="102.0" layoutY="18.0" prefHeight="35.0" prefWidth="334.0" text="[Value]" AnchorPane.rightAnchor="64.0">
                <font>
                   <Font name="System Bold" size="24.0" />

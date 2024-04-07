@@ -63,12 +63,8 @@ public class EventParticipantsCtrl implements Initializable {
                 u -> {
                     Platform.runLater(() -> {
                         if (!this.eventCtrl.getUsers().contains(u)){
-                            ParticipantComponent item =
-                                    new ParticipantComponent(mainCtrl,eventCtrl);
-                            item.setPrimaryText(u.getName());
-                            item.setSecondaryText(u.getEmail());
-                            item.setValue((Math.random() - 0.5) * 2000);
-                            item.setEvent(eventCtrl.getEvent());
+                            ParticipantComponent item = new ParticipantComponent();
+                            item.setUser(mainCtrl, eventCtrl, u);
                             container.getChildren().add(item);
                             this.eventCtrl.addUser(u);
                         }
@@ -104,13 +100,8 @@ public class EventParticipantsCtrl implements Initializable {
         setup();
         LinkedList<ParticipantComponent> participants = new LinkedList<>();
         for (User user : getEvent().getUsers()) {
-            ParticipantComponent item = new ParticipantComponent(mainCtrl, eventCtrl);
-            item.setPrimaryText(user.getName());
-            item.setSecondaryText(user.getEmail());
-            item.setBankDetails(user.getBankDetails());
-            item.setEvent(eventCtrl.getEvent());
-            item.setValue(item.setBalance(user));
-            item.setUser(user);
+            ParticipantComponent item = new ParticipantComponent();
+            item.setUser(mainCtrl, eventCtrl, user);
             participants.add(item);
         }
         // Sort according to their value, highest first
