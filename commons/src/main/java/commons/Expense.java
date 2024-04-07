@@ -1,5 +1,6 @@
 package commons;
 
+import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -18,6 +19,7 @@ public class Expense {
 
     private String title;
     private double amount;
+    private Date lastUpdated;
     @ManyToOne(cascade = CascadeType.MERGE)
     private User payer;
     @OneToMany(cascade = CascadeType.ALL,
@@ -38,6 +40,7 @@ public class Expense {
         this.amount = amount;
         this.payer = payer;
         this.event = event;
+        this.lastUpdated = new Date();
     }
 
     // no-arg constructor for entity mapping
@@ -64,6 +67,12 @@ public class Expense {
 
     public double getAmount() {
         return amount;
+    }
+    public Date getLastUpdated(){
+        return lastUpdated;
+    }
+    public void setLastUpdated(Date date){
+        this.lastUpdated = date;
     }
 
     public void setAmount(double amount) {
@@ -114,12 +123,12 @@ public class Expense {
 
     @Override
     public boolean equals(Object obj) {
-        return EqualsBuilder.reflectionEquals(this, obj);
+        return EqualsBuilder.reflectionEquals(this, obj, "lastUpdated");
     }
 
     @Override
     public int hashCode() {
-        return HashCodeBuilder.reflectionHashCode(this);
+        return HashCodeBuilder.reflectionHashCode(this, "lastUpdated");
     }
 
     @Override

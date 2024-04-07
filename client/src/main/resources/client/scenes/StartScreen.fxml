@@ -53,6 +53,7 @@
                               <Insets />
                            </VBox.margin>
                         </Label>
+                        <ComboBox fx:id="sortEventsComboBox" onAction="#eventSortHandler" prefWidth="150.0" promptText="Order By" />
                         <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="168.0" prefWidth="640.0" style="-fx-padding: 0;">
                            <content>
                                     <VBox fx:id="container" alignment="TOP_CENTER" prefWidth="640.0" style="-fx-background-color: e8e8e8;">
