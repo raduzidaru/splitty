@@ -1,6 +1,8 @@
 package client.scenes;
 
+import client.utils.ConfigReader;
 import client.utils.ServerUtils;
+import client.utils.Translator;
 import commons.Event;
 import commons.Expense;
 import commons.User;
@@ -23,6 +25,10 @@ class EventOverviewCtrlTest {
     private ServerUtils serverUtils;
     @Mock
     private MainCtrl mainCtrl;
+    @Mock
+    private Translator translator;
+    @Mock
+    private ConfigReader configReader;
     private Event event1;
     private User user1;
     private Expense expense1;
@@ -30,7 +36,8 @@ class EventOverviewCtrlTest {
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
-        eventOverviewCtrl = new EventOverviewCtrl(serverUtils,mainCtrl);
+        eventOverviewCtrl = new EventOverviewCtrl(serverUtils,mainCtrl,configReader,
+                translator);
 
         user1 = new User("user1", "mail1");
 

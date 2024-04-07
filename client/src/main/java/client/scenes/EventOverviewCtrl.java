@@ -58,6 +58,8 @@ public class EventOverviewCtrl implements Initializable {
     @FXML
     private Button backButton;
     @FXML
+    private Button editButton;
+    @FXML
     private ImageView profilePicture;
 
     @FXML

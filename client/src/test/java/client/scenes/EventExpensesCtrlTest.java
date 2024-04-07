@@ -1,6 +1,7 @@
 package client.scenes;
 
 import client.utils.ServerUtils;
+import client.utils.Translator;
 import commons.Event;
 import commons.Expense;
 import commons.User;
@@ -23,6 +24,8 @@ class EventExpensesCtrlTest {
     private ServerUtils serverUtils;
     @Mock
     private MainCtrl mainCtrl;
+    @Mock
+    private Translator translator;
     private Event event1;
     private User user1;
     private Expense expense1;
@@ -30,7 +33,8 @@ class EventExpensesCtrlTest {
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
-        eventExpensesCtrl = new EventExpensesCtrl(serverUtils,mainCtrl,eventOverviewCtrl);
+        eventExpensesCtrl = new EventExpensesCtrl(serverUtils,mainCtrl,eventOverviewCtrl,
+                translator);
 
         user1 = new User("user1", "mail1");
         event1 = new Event("event1", user1);
