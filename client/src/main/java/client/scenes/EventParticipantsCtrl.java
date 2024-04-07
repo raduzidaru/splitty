@@ -11,8 +11,11 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.input.Clipboard;
+import javafx.scene.input.ClipboardContent;
 import javafx.scene.layout.VBox;
 
 import java.net.URL;
@@ -36,6 +39,15 @@ public class EventParticipantsCtrl implements Initializable {
     @FXML
     private TextField searchBar;
 
+    @FXML
+    private TextField inviteField;
+
+    @FXML
+    private Button copyInviteButton;
+
+    @FXML
+    private Button generateNewCodeButton;
+
     @Inject
     public EventParticipantsCtrl(
             ServerUtils server,
@@ -51,6 +63,10 @@ public class EventParticipantsCtrl implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        generateNewCodeButton.textProperty().bind(
+                translator.getBinding("generate.new.code.button.text"));
+        copyInviteButton.textProperty().bind(
+                translator.getBinding("copy.invite.button.text"));
         addEditParticipantButton.textProperty().bind(
                 translator.getBinding("add.edit.participant.button.text"));
         searchBar.promptTextProperty().bind(
@@ -101,6 +117,7 @@ public class EventParticipantsCtrl implements Initializable {
     }
 
     public void loadContents() {
+        inviteField.setText(eventCtrl.getEvent().getInviteCode());
         setup();
         LinkedList<ParticipantComponent> participants = new LinkedList<>();
         for (User user : getEvent().getUsers()) {
@@ -117,5 +134,22 @@ public class EventParticipantsCtrl implements Initializable {
         Collections.sort(participants);
         Collections.reverse(participants);
         container.getChildren().setAll(participants);
+    }
+
+    public void copy(){
+        Clipboard clipboard = Clipboard.getSystemClipboard();
+        ClipboardContent content = new ClipboardContent();
+        content.putString(inviteField.getText());
+        clipboard.setContent(content);
+
+        // this alert should be made better
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Code copied to clipboard");
+        alert.show();
+    }
+
+    public void generateNewCode(){
+        Event e = server.resetInviteCode(eventCtrl.getEvent().getId());
+        inviteField.setText(e.getInviteCode());
     }
 }
