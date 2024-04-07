@@ -1,10 +1,12 @@
 package client.components;
 
 import client.scenes.MainCtrl;
+import client.utils.ServerUtils;
 import client.utils.Translator;
 import commons.*;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
 import java.io.IOException;
@@ -12,6 +14,10 @@ import java.io.IOException;
 public class EventComponent extends BasicComponent {
     private MainCtrl mainCtrl;
     private Event event;
+    private final ServerUtils server;
+
+    @FXML
+    private Button deleteButton;
 
     @FXML
     private Label numParticipantsLabel;
@@ -19,7 +25,10 @@ public class EventComponent extends BasicComponent {
     @FXML
     private Label participantsLabel;
 
-    public EventComponent() {
+    public EventComponent(MainCtrl mainCtrl, ServerUtils server) {
+        this.server = server;
+        this.mainCtrl = mainCtrl;
+
         FXMLLoader fxmlLoader = new FXMLLoader(
                 getClass().getResource("/client/components/EventComponent.fxml"));
         fxmlLoader.setRoot(this);
@@ -32,14 +41,20 @@ public class EventComponent extends BasicComponent {
         }
 
         initialize();
+
+        deleteButton.setOnAction((event) -> delete());
+        if (!mainCtrl.getIsAdmin()){
+            deleteButton.disarm();
+            deleteButton.toBack();
+            deleteButton.setText("");
+        }
     }
 
     public Event getEvent() {
         return event;
     }
 
-    public EventComponent setEvent(MainCtrl mainCtrl, Event event) {
-        this.mainCtrl = mainCtrl;
+    public EventComponent setEvent(Event event) {
         this.event = event;
 
         setPrimaryText(event.getTitle());
@@ -56,5 +71,10 @@ public class EventComponent extends BasicComponent {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    public void delete(){
+        System.out.println("you deleted this event haha");
+        server.deleteEvent(event.getId());
     }
 }

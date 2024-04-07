@@ -161,6 +161,15 @@ public class StartScreenCtrl implements Initializable {
         }
     }
 
+    public void showAllEvents() {
+        if (mainCtrl.getIsAdmin()){
+            System.out.println("Show all events");
+            mainCtrl.showAllEvents();
+        } else {
+            startScreenAlert("Only admins can view all events");
+        }
+    }
+
     public void updateEventList(Event event){
         String inviteCode = event.getInviteCode();
         for (Event e : recentlyViewed){
@@ -249,7 +258,7 @@ public class StartScreenCtrl implements Initializable {
     public void displayInViewList() {
         List<EventComponent> components = new LinkedList<>();
         for (Event event : this.recentlyViewed) {
-            components.add(new EventComponent().setEvent(mainCtrl, event));
+            components.add(new EventComponent(mainCtrl, server).setEvent(event));
         }
         container.getChildren().setAll(components);
     }
