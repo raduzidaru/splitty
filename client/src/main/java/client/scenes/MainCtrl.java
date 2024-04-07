@@ -16,6 +16,7 @@
 package client.scenes;
 
 import client.MyFXML;
+import client.utils.ConfigReader;
 import client.utils.Language;
 import client.utils.Translator;
 import commons.Event;
@@ -35,6 +36,7 @@ public class MainCtrl {
     private Stage primaryStage;
     private MyFXML loader;
     private Translator translator;
+    private ConfigReader configReader;
 
     private User user;
     private boolean isAdmin;
@@ -76,7 +78,16 @@ public class MainCtrl {
         this.loader = fxml;
 
         this.translator = loader.getInjector().getInstance(Translator.class);
-        this.translator.setLanguage(Language.EN);
+        this.configReader = loader.getInjector().getInstance(ConfigReader.class);
+
+        if (configReader.getLanguage().equals("dutch")) {
+            this.translator.setLanguage(Language.NL, configReader);
+        } else if (configReader.getLanguage().equals("english")) {
+            this.translator.setLanguage(Language.EN, configReader);
+        } else {
+            this.translator.setLanguage(Language.EN, configReader);
+            configReader.setLanguage("English");
+        }
 
         loadScenes();
 
@@ -306,5 +317,6 @@ public class MainCtrl {
 
     public void showLoginScene(){
         setScene(loginScreen, "Login");
+        loginCtrl.setConfig();
     }
 }

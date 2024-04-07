@@ -1,6 +1,7 @@
 package client.components;
 
 import client.scenes.MainCtrl;
+import client.utils.ConfigReader;
 import client.utils.Currency;
 import client.utils.ServerUtils;
 import client.utils.Translator;
@@ -16,6 +17,7 @@ import java.io.IOException;
 public class ProfileModal extends AnchorPane {
     private final MainCtrl mainCtrl;
     private final ServerUtils server;
+    private final ConfigReader configReader;
 
     @FXML
     private Label headerLabel;
@@ -47,12 +49,12 @@ public class ProfileModal extends AnchorPane {
     private ComboBox<Currency> currencyBox;
     @FXML
     private Button saveButton;
-
     private LanguageBox languageBox;
 
-    public ProfileModal(MainCtrl mainctrl, ServerUtils server) {
+    public ProfileModal(MainCtrl mainctrl, ServerUtils server, ConfigReader configReader) {
         this.mainCtrl = mainctrl;
         this.server = server;
+        this.configReader = configReader;
 
         FXMLLoader fxmlLoader = new FXMLLoader(
                 getClass().getResource("/client/components/ProfileModal.fxml"));
@@ -69,7 +71,7 @@ public class ProfileModal extends AnchorPane {
     }
 
     private void initialize() {
-        languageBox = new LanguageBox(mainCtrl);
+        languageBox = new LanguageBox(mainCtrl, configReader);
         this.languageBoxMarker.getChildren().setAll(languageBox);
 
         configureCurrencyBox();
@@ -138,6 +140,8 @@ public class ProfileModal extends AnchorPane {
         user.setEmail(emailInput.getText());
         server.saveUser(mainCtrl.getUser());
 
+        configReader.setUsername(usernameInput.getText());
+
         // Update displayed name
         loggedInNameLabel.setText(user.getName());
 
@@ -156,4 +160,5 @@ public class ProfileModal extends AnchorPane {
             }
         });
     }
+
 }

@@ -2,6 +2,7 @@ package client.scenes;
 
 import client.components.LanguageBox;
 import client.components.ProfileModal;
+import client.utils.ConfigReader;
 import client.utils.ServerUtils;
 import client.utils.Translator;
 import commons.Event;
@@ -30,6 +31,7 @@ import java.util.*;
 public class EventOverviewCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
+    private final ConfigReader configReader;
     private final Translator translator;
 
     private static final PseudoClass SELECTED_PSEUDO_CLASS =
@@ -72,9 +74,11 @@ public class EventOverviewCtrl implements Initializable {
     private AnchorPane statisticsPane;
 
     @Inject
-    public EventOverviewCtrl(ServerUtils server, MainCtrl mainCtrl, Translator translator) {
+    public EventOverviewCtrl(ServerUtils server, MainCtrl mainCtrl,
+                             ConfigReader configReader, Translator translator) {
         this.server = server;
         this.mainCtrl = mainCtrl;
+        this.configReader = configReader;
         this.translator = translator;
         this.initializedEvents = new HashSet<>();
     }
@@ -96,7 +100,7 @@ public class EventOverviewCtrl implements Initializable {
         this.statisticsCtrl = statistics.getKey();
         this.statisticsPane = (AnchorPane) statistics.getValue();
 
-        languageBox = new LanguageBox(mainCtrl);
+        languageBox = new LanguageBox(mainCtrl, configReader);
         languageBoxMarker.getChildren().setAll(languageBox);
 
         title.setOnMouseClicked(event1 -> {
@@ -233,6 +237,6 @@ public class EventOverviewCtrl implements Initializable {
     }
 
     public void openProfile() {
-        mainCtrl.createModal(new ProfileModal(mainCtrl, server));
+        mainCtrl.createModal(new ProfileModal(mainCtrl, server, configReader));
     }
 }

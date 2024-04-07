@@ -3,6 +3,7 @@ package client.scenes;
 import client.components.EventComponent;
 import client.components.LanguageBox;
 import client.components.ProfileModal;
+import client.utils.ConfigReader;
 import client.utils.ServerUtils;
 import client.utils.Translator;
 import commons.Event;
@@ -25,6 +26,8 @@ public class StartScreenCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
     private final Translator translator;
+
+    private final ConfigReader configReader;
 
     @FXML
     private Label headerLabel;
@@ -58,15 +61,17 @@ public class StartScreenCtrl implements Initializable {
     private final List<Event> recentlyViewed = new LinkedList<>();
 
     @Inject
-    public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl, Translator translator){
+    public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl,
+                           ConfigReader configReader, Translator translator) {
         this.server = server;
         this.mainCtrl = mainCtrl;
+        this.configReader = configReader;
         this.translator = translator;
     }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        languageBox = new LanguageBox(mainCtrl);
+        languageBox = new LanguageBox(mainCtrl, configReader);
         languageBoxMarker.getChildren().setAll(languageBox);
 
         displayInViewList();
@@ -112,6 +117,8 @@ public class StartScreenCtrl implements Initializable {
             displayInViewList();
             mainCtrl.showEventOverview(event);
             createEventInput.setText("");
+            server.send("/app/" + event.getId() + "/addUser",
+                    server.getUserByName(configReader.getUsername()).getId());
         } catch (Exception e){
             e.printStackTrace();
         }
@@ -132,6 +139,13 @@ public class StartScreenCtrl implements Initializable {
             displayInViewList();
             mainCtrl.showEventOverview(event);
             joinEventInput.setText("");
+            System.out.println(event.getId());
+            System.out.println(server.getUserByName(configReader.getUsername()));
+            if (!server.getUsers(event.getId())
+                    .contains(server.getUserByName(configReader.getUsername()))) {
+                server.send("/app/" + event.getId() + "/addUser",
+                        server.getUserByName(configReader.getUsername()).getId());
+            }
         } catch (Exception e){ //This needs to be changed to handle the 404 error
             e.printStackTrace();
         }
@@ -158,6 +172,6 @@ public class StartScreenCtrl implements Initializable {
     }
 
     public void openProfile() {
-        mainCtrl.createModal(new ProfileModal(mainCtrl, server));
+        mainCtrl.createModal(new ProfileModal(mainCtrl, server, configReader));
     }
 }

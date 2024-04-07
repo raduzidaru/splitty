@@ -17,6 +17,7 @@ import java.util.ResourceBundle;
  */
 public class Translator {
     private Language language;
+    private ConfigReader configReader;
 
     private ObjectProperty<ResourceBundle> resources = new SimpleObjectProperty<>();
     public ObjectProperty<ResourceBundle> resourcesProperty() {
@@ -40,10 +41,16 @@ public class Translator {
         return language;
     }
 
-    public final void setLanguage(Language language) {
+    public final void setLanguage(Language language, ConfigReader configReader) {
         Language oldLanguage = this.language;
         setLocale(language.getLocale());
         this.language = language;
+        this.configReader = configReader;
+        if (language.equals(Language.NL)) {
+            configReader.setLanguage("Dutch");
+        } else {
+            configReader.setLanguage("English");
+        }
         this.pcs.firePropertyChange("language", oldLanguage, language);
     }
 

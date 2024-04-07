@@ -1,6 +1,7 @@
 package client.components;
 
 import client.scenes.MainCtrl;
+import client.utils.ConfigReader;
 import client.utils.Language;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -22,12 +23,14 @@ import java.io.IOException;
 
 public class LanguageBox extends AnchorPane implements PropertyChangeListener {
     private final MainCtrl mainCtrl;
+    private final ConfigReader configReader;
 
     @FXML
     private ComboBox<Language> comboBox;
 
-    public LanguageBox(MainCtrl mainCtrl) {
+    public LanguageBox(MainCtrl mainCtrl, ConfigReader configReader) {
         this.mainCtrl = mainCtrl;
+        this.configReader = configReader;
 
         FXMLLoader fxmlLoader = new FXMLLoader(
                 getClass().getResource("/client/components/LanguageBox.fxml"));
@@ -110,7 +113,7 @@ public class LanguageBox extends AnchorPane implements PropertyChangeListener {
 
     @FXML
     private void selectLanguage() {
-        mainCtrl.getTranslator().setLanguage(comboBox.getValue());
+        mainCtrl.getTranslator().setLanguage(comboBox.getValue(), configReader);
     }
 
     public void setValue(Language language) {
