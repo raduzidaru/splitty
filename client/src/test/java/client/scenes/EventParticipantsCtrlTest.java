@@ -1,6 +1,7 @@
 package client.scenes;
 
 import client.utils.ServerUtils;
+import client.utils.Translator;
 import commons.Event;
 import commons.User;
 import org.junit.jupiter.api.BeforeEach;
@@ -22,13 +23,16 @@ class EventParticipantsCtrlTest {
     private ServerUtils serverUtils;
     @Mock
     private MainCtrl mainCtrl;
+    @Mock
+    private Translator translator;
     private Event event1;
     private User user1;
 
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
-        eventParticipantsCtrl = new EventParticipantsCtrl(serverUtils,mainCtrl,eventOverviewCtrl);
+        eventParticipantsCtrl = new EventParticipantsCtrl(serverUtils,mainCtrl,eventOverviewCtrl,
+                translator);
 
         user1 = new User("user1", "mail1");
         event1 = new Event("event1", user1);
