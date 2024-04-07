@@ -1,14 +1,23 @@
 package client.components;
 
 import client.scenes.MainCtrl;
+import client.utils.ServerUtils;
 import commons.*;
+import javafx.css.PseudoClass;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Button;
+import javafx.scene.effect.Reflection;
+import javafx.scene.shape.Rectangle;
 
 import java.io.IOException;
 
 public class EventComponent extends BasicComponent {
     private Event event;
     private final MainCtrl mainCtrl;
+
+    @FXML
+    private Button deleteButton;
 
     public EventComponent(MainCtrl mainCtrl) {
         this.mainCtrl = mainCtrl;
@@ -24,6 +33,13 @@ public class EventComponent extends BasicComponent {
         }
 
         initialize();
+
+        deleteButton.setOnAction((event) -> delete());
+        if (!mainCtrl.getIsAdmin()){
+            deleteButton.disarm();
+            deleteButton.toBack();
+            deleteButton.setText("");
+        }
     }
 
     public Event getEvent() {
@@ -43,5 +59,9 @@ public class EventComponent extends BasicComponent {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    public void delete(){
+        System.out.println("you deleted this event haha jk");
     }
 }

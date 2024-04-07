@@ -152,7 +152,12 @@ public class StartScreenCtrl implements Initializable {
     }
 
     public void showAllEvents() {
-        System.out.println("Show all events");
+        if (mainCtrl.getIsAdmin()){
+            System.out.println("Show all events");
+            mainCtrl.showAllEvents();
+        } else {
+            startScreenAlert("Only admins can view all events");
+        }
     }
 
     public void displayInViewList() {

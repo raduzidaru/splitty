@@ -72,6 +72,8 @@ public class MainCtrl {
     private ParticipantDetailsCtrl participantDetailsCtrl;
     private Scene participantDetails;
 
+    private EventListCtrl eventListCtrl;
+    private Scene eventList;
 
     public void initialize(Stage primaryStage, MyFXML fxml) {
         this.primaryStage = primaryStage;
@@ -156,6 +158,11 @@ public class MainCtrl {
                 "client", "scenes", "ParticipantDetails.fxml");
         this.participantDetailsCtrl = participantDetails.getKey();
         this.participantDetails = new Scene(participantDetails.getValue());
+
+        var eventList = loader.loadPair(EventListCtrl.class,
+                "client", "scenes", "EventList.fxml");
+        this.eventListCtrl = eventList.getKey();
+        this.eventList = new Scene(eventList.getValue());
     }
 
     // Can't always be DI'd
@@ -266,6 +273,17 @@ public class MainCtrl {
                 }
             }
         });
+
+//        this.eventList.addEventFilter(KeyEvent.KEY_PRESSED, new EventHandler<KeyEvent>() {
+//            public void handle(KeyEvent ke) {
+//                // escape goes back
+//                if (ke.getCode() == KeyCode.ESCAPE) {
+//                    System.out.println("Key Pressed: " + ke.getCode());
+//                    eventListCtrl.back();
+//                    ke.consume(); // <-- stops passing the event to next node
+//                }
+//            }
+//        });
     }
 
     public void showContactDetails(Event event) {
@@ -318,5 +336,10 @@ public class MainCtrl {
     public void showLoginScene(){
         setScene(loginScreen, "Login");
         loginCtrl.setConfig();
+    }
+
+    public void showAllEvents(){
+        eventListCtrl.displayInViewList();
+        setScene(eventList, "Event List");
     }
 }

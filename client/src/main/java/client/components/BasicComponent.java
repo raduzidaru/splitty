@@ -70,6 +70,10 @@ public class BasicComponent extends AnchorPane {
         System.out.println("Clicked on " + getPrimaryText());
     }
 
+    public void delete(){
+        System.out.println("Deleted " + getPrimaryText());
+    }
+
     public String getPrimaryText() {
         return primaryText;
     }

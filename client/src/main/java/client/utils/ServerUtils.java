@@ -224,4 +224,12 @@ public class ServerUtils {
 				.accept(APPLICATION_JSON)
 				.put(Entity.entity(user, APPLICATION_JSON_TYPE), User.class);
 	}
+
+	public List<Event> getEvents(){
+		return ClientBuilder.newClient(new ClientConfig())
+				.target("http://localhost:8080").path("/api/v1/events")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.get(new GenericType<List<Event>>() {});
+	}
 }
