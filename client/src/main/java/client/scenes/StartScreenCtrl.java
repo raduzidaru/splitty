@@ -7,7 +7,9 @@ import client.utils.ConfigReader;
 import client.utils.ServerUtils;
 import client.utils.Translator;
 import commons.Event;
+import commons.Expense;
 import jakarta.inject.Inject;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
@@ -50,13 +52,15 @@ public class StartScreenCtrl implements Initializable {
     @FXML
     private Button joinEventButton;
     @FXML
+    private ComboBox<String> sortEventsComboBox;
+    @FXML
     private ImageView profilePicture;
 
     @FXML
     private AnchorPane languageBoxMarker;
     private LanguageBox languageBox;
 
-    private final Set<Event> recentlyViewed = new HashSet<>();
+    private final List<Event> recentlyViewed = new LinkedList<>();
 
     @Inject
     public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl,
@@ -101,6 +105,12 @@ public class StartScreenCtrl implements Initializable {
         mask.setArcWidth(100);
         mask.setEffect(new Reflection());
         profilePicture.setClip(mask);
+
+        sortEventsComboBox.setItems(FXCollections.observableArrayList(
+                "Title Ascending", "Title Descending",
+                "Creation Date Ascending", "Creation Date Descending",
+                "Last Activity Ascending", "Last Activity Descending"));
+        displayInViewList();
     }
 
     public void createEvent(){
@@ -153,8 +163,89 @@ public class StartScreenCtrl implements Initializable {
         }
     }
 
-    public void showAllEvents() {
-        System.out.println("Show all events");
+    public void updateEventList(Event event){
+        String inviteCode = event.getInviteCode();
+        for (Event e : recentlyViewed){
+            if (e.getInviteCode().equals(inviteCode)){
+                recentlyViewed.remove(e);
+                break;
+            }
+        }
+        recentlyViewed.addFirst(event);
+    }
+
+    public void eventSortHandler(){
+        switch(sortEventsComboBox.getValue()){
+            case "Title Ascending":
+                sortTitleAscending();
+                break;
+            case "Title Descending":
+                sortTitleDescending();
+                break;
+            case "Creation Date Ascending":
+                sortCreationDateAscending();
+                break;
+            case "Creation Date Descending":
+                sortCreationDateDescending();
+                break;
+            case "Last Activity Ascending":
+                sortLastActivityAscending();
+                break;
+            case "Last Activity Descending":
+                sortLastActivityDescending();
+                break;
+        }
+    }
+
+    private void sortLastActivityDescending() {
+        recentlyViewed.sort(Comparator.comparing(this::lastActivity));
+        displayInViewList();
+    }
+
+    private void sortLastActivityAscending() {
+        recentlyViewed.sort(Comparator.comparing(this::lastActivity).reversed());
+        displayInViewList();
+    }
+
+    private void sortCreationDateDescending() {
+        recentlyViewed.sort(Comparator.comparing(
+                (Event event) -> event.getLastUpdated()).reversed());
+        displayInViewList();
+    }
+
+    private void sortCreationDateAscending() {
+        recentlyViewed.sort(Comparator.comparing(
+                (Event event) -> event.getLastUpdated()));
+        displayInViewList();
+    }
+
+    private void sortTitleDescending() {
+        recentlyViewed.sort(Comparator.comparing(
+                (Event event) -> event.getTitle()).reversed());
+        displayInViewList();
+    }
+
+    private void sortTitleAscending() {
+        recentlyViewed.sort(Comparator.comparing((Event event) -> event.getTitle()));
+        displayInViewList();
+    }
+
+    private Date lastActivity(Event event){
+        List<Date> dates = new ArrayList<>();
+        dates.add(event.getLastUpdated());
+
+        List<Expense> expenses = server.getExpenses(event.getId());
+        for (Expense expense : expenses){
+            dates.add(expense.getLastUpdated());
+        }
+
+        Date mostRecentDate = dates.getFirst();
+        for (Date date : dates){
+            if (date.after(mostRecentDate)){
+                mostRecentDate = date;
+            }
+        }
+        return mostRecentDate;
     }
 
     public void displayInViewList() {
