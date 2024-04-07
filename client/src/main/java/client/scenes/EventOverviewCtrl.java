@@ -118,9 +118,10 @@ public class EventOverviewCtrl implements Initializable {
 
         // Add language bindings
         participantsButton.textProperty().bind(
-                translator.getBinding("participants.tab.button.text"));
-        expensesButton.textProperty().bind(translator.getBinding("expenses.tab.button.text"));
-        backButton.textProperty().bind(translator.getBinding("back.button.text"));
+                translator.getBinding("eventParticipants.header"));
+        expensesButton.textProperty().bind(translator.getBinding("eventExpenses.header"));
+        statisticsButton.textProperty().bind(translator.getBinding("statistics.header"));
+        backButton.textProperty().bind(translator.getBinding("common.back"));
 
         showParticipants();
     }
@@ -209,7 +210,7 @@ public class EventOverviewCtrl implements Initializable {
         textField.setOnAction(e -> {
             try {
                 if (textField.getText().isEmpty()) {
-                    newEventAlert("A Title is required!");
+                    newEventAlert("eventOverview.error.titleRequired");
                     return;
                 }
                 title.setText(textField.getText());
@@ -229,9 +230,9 @@ public class EventOverviewCtrl implements Initializable {
 
     private void newEventAlert(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Error regarding event");
+        alert.setTitle(translator.translate("eventOverview.error.title"));
         alert.setHeaderText(null);
-        alert.setContentText(message);
+        alert.setContentText(translator.translate(message));
         alert.showAndWait();
     }
 

@@ -48,8 +48,10 @@ public class EventExpensesCtrl implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resources) {
-        addExpenseButton.textProperty().bind(translator.getBinding("add.expense.button.text"));
-        searchBar.promptTextProperty().bind(translator.getBinding("event.expenses.search.prompt"));
+        addExpenseButton.textProperty().bind(
+                translator.getBinding("eventExpenses.addExpenseButton"));
+        searchBar.promptTextProperty().bind(
+                translator.getBinding("common.searchBar.prompt"));
     }
 
     public Event getEvent() {

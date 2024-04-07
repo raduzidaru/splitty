@@ -5,7 +5,6 @@ import client.scenes.MainCtrl;
 
 import commons.Debt;
 import commons.Expense;
-import commons.BankDetails;
 import commons.Event;
 import commons.User;
 import javafx.fxml.FXML;
@@ -13,7 +12,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 
 import java.io.IOException;
-import java.text.DecimalFormat;
 
 public class ParticipantComponent extends BasicComponent
         implements Comparable<ParticipantComponent> {
@@ -59,7 +57,7 @@ public class ParticipantComponent extends BasicComponent
 
     public void onClick() {
         try {
-            mainCtrl.showParticipantDetails(user, getEvent());
+            mainCtrl.showParticipantDetails(user);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -89,6 +87,7 @@ public class ParticipantComponent extends BasicComponent
             payerFound = false;
             resetPayCount();
         }
+        setValue(totalBalance);
         return totalBalance;
     }
 

@@ -29,7 +29,6 @@ public class MyModule implements Module {
         binder.bind(ContactDetailsCtrl.class).in(Scopes.SINGLETON);
         binder.bind(EventOverviewCtrl.class).in(Scopes.SINGLETON);
         binder.bind(ExpenseOverviewCtrl.class).in(Scopes.SINGLETON);
-        binder.bind(OpenDebtsCtrl.class).in(Scopes.SINGLETON);
         binder.bind(StartScreenCtrl.class).in(Scopes.SINGLETON);
         binder.bind(InvitationCtrl.class).in(Scopes.SINGLETON);
         binder.bind(EventExpensesCtrl.class).in(Scopes.SINGLETON);

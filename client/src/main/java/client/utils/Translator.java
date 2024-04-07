@@ -54,14 +54,31 @@ public class Translator {
         this.pcs.firePropertyChange("language", oldLanguage, language);
     }
 
+    /**
+     * Generate a string binding that is updated every time the language
+     * gets changed. Bind this to a string property to automatically translate
+     * its value.
+     * @param key The key to translate
+     * @return A string binding
+     */
     public StringBinding getBinding(String key) {
         return new StringBinding() {
             { bind(resourcesProperty()); }
             @Override
             public String computeValue() {
-                return getResources().getString(key);
+                return translate(key);
             }
         };
+    }
+
+    /**
+     * Get the translation for a given key using the currently
+     * active language.
+     * @param key The key to translate
+     * @return A string in the current language
+     */
+    public String translate(String key) {
+        return getResources().getString(key);
     }
 
     /**

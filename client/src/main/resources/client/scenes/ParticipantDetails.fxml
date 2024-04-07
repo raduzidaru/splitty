@@ -1,22 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="444.0" prefWidth="700.0" style="-fx-background-color: e8e8e8;" stylesheets="@/client/styles/root.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.ParticipantDetailsCtrl">
+<AnchorPane prefHeight="444.0" prefWidth="700.0" style="-fx-background-color: e8e8e8;" stylesheets="@/client/styles/root.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.ParticipantDetailsCtrl">
    <children>
       <Pane prefHeight="49.0" prefWidth="700.0" style="-fx-background-color: FFFFFF;">
          <padding>
             <Insets left="10.0" right="10.0" />
          </padding>
          <children>
-            <Label layoutX="264.0" layoutY="10.0" text="Participant Details">
+            <Label fx:id="header" layoutX="264.0" layoutY="10.0" text="Participant Details">
                <font>
                   <Font name="Gill Sans MT Bold" size="24.0" />
                </font>
@@ -32,7 +28,7 @@
          <children>
             <HBox prefHeight="58.0" prefWidth="541.0">
                <children>
-                  <Label prefHeight="58.0" prefWidth="89.0" text="Name:">
+                  <Label fx:id="nameLabel" prefHeight="58.0" prefWidth="89.0" text="Name:">
                      <font>
                         <Font name="Gill Sans MT Bold" size="24.0" />
                      </font>
@@ -49,7 +45,7 @@
             </HBox>
             <HBox prefHeight="58.0" prefWidth="541.0">
                <children>
-                  <Label prefHeight="58.0" prefWidth="89.0" text="Email:">
+                  <Label fx:id="emailLabel" prefHeight="58.0" prefWidth="89.0" text="Email:">
                      <font>
                         <Font name="Gill Sans MT Bold" size="24.0" />
                      </font>
@@ -66,7 +62,7 @@
             </HBox>
             <HBox prefHeight="58.0" prefWidth="541.0">
                <children>
-                  <Label prefHeight="58.0" prefWidth="89.0" text="Bank Details:" wrapText="true">
+                  <Label fx:id="bankDetailsLabel" prefHeight="58.0" prefWidth="89.0" text="Bank Details:" wrapText="true">
                      <font>
                         <Font name="Gill Sans MT Bold" size="24.0" />
                      </font>
@@ -83,7 +79,7 @@
             </HBox>
          </children>
       </VBox>
-      <Button accessibleText="Back to all events" layoutX="24.0" layoutY="395.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#back" prefHeight="30.0" prefWidth="98.0" text="Back ">
+      <Button fx:id="backButton" accessibleText="Back to all events" layoutX="24.0" layoutY="395.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#back" prefHeight="30.0" prefWidth="98.0" text="Back ">
          <font>
             <Font name="System Bold" size="20.0" />
          </font>
@@ -101,7 +97,7 @@
             </Label>
          </graphic>
       </Button>
-      <Button accessibleText="Removes the participant from this event" layoutX="532.0" layoutY="395.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#removeUser" prefHeight="30.0" prefWidth="132.0" text="Remove">
+      <Button fx:id="removeButton" accessibleText="Removes the participant from this event" layoutX="525.0" layoutY="395.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#removeUser" prefHeight="30.0" prefWidth="150.0" text="Remove">
          <font>
             <Font name="System Bold" size="20.0" />
          </font>

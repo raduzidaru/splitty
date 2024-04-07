@@ -151,9 +151,10 @@ public class ProfileModal extends AnchorPane {
 
     public void logout() {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Logging out");
-        alert.setHeaderText("Are you sure you want to log out?");
-        alert.setContentText("Any unsaved changes will be discarded.");
+        Translator translator = mainCtrl.getTranslator();
+        alert.setTitle(translator.translate("profileModal.logout.title"));
+        alert.setHeaderText(translator.translate("profileModal.logout.header"));
+        alert.setContentText(translator.translate("profileModal.logout.content"));
         alert.showAndWait().ifPresent(resp -> {
             if (resp.equals(ButtonType.OK)) {
                 mainCtrl.showLoginScene();

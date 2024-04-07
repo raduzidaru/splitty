@@ -12,9 +12,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 
 
@@ -33,6 +31,17 @@ public class LoginCtrl implements Initializable {
     @FXML
     private AnchorPane languageBoxMarker;
     private LanguageBox languageBox;
+
+    @FXML
+    private Label headerLabel;
+    @FXML
+    private Label usernameLabel;
+    @FXML
+    private Label passwordLabel;
+    @FXML
+    private Label requiredLabel;
+    @FXML
+    private Button loginButton;
 
     @Inject
     public LoginCtrl(MainCtrl mainCtrl, ServerUtils serverUtils,
@@ -65,6 +74,12 @@ public class LoginCtrl implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         languageBox = new LanguageBox(mainCtrl, configReader);
         languageBoxMarker.getChildren().setAll(languageBox);
+
+        headerLabel.textProperty().bind(translator.getBinding("login.header"));
+        usernameLabel.textProperty().bind(translator.getBinding("login.username"));
+        passwordLabel.textProperty().bind(translator.getBinding("login.password"));
+        requiredLabel.textProperty().bind(translator.getBinding("login.required"));
+        loginButton.textProperty().bind(translator.getBinding("login.login"));
     }
 
     public void login(){
@@ -75,9 +90,9 @@ public class LoginCtrl implements Initializable {
         // no username entered
         if (username.isEmpty()){
             Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error with input");
-            alert.setHeaderText("No username entered");
-            alert.setContentText("Please enter a username in order to log in");
+            alert.setTitle(translator.translate("login.error.title"));
+            alert.setHeaderText(translator.translate("login.error.noUsername.header"));
+            alert.setContentText(translator.translate("login.error.noUsername.content"));
             alert.showAndWait();
             return;
         }
@@ -86,9 +101,9 @@ public class LoginCtrl implements Initializable {
         // password is invalid
         if (!password.isEmpty() && !serverUtils.validatePassword(password)){
             Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error with input");
-            alert.setHeaderText("Password is incorrect");
-            alert.setContentText("Please do not try to hack us");
+            alert.setTitle(translator.translate("login.error.title"));
+            alert.setHeaderText(translator.translate("login.error.wrongPassword.header"));
+            alert.setContentText(translator.translate("login.error.wrongPassword.content"));
             alert.showAndWait();
             return;
         }
@@ -98,13 +113,13 @@ public class LoginCtrl implements Initializable {
         User user = serverUtils.getUserByName(username);
         if (user == null) { // null, so we create a new user
             user = serverUtils.createUser(new User(username, ""));
-            userAlert.setTitle("New user created");
-            userAlert.setHeaderText("Welcome, " + username);
-            userAlert.setContentText("We have created a new user with the given username");
+            userAlert.setTitle(translator.translate("login.userCreated.title"));
+            userAlert.setHeaderText(translator.translate("login.userCreated.header") + username);
+            userAlert.setContentText(translator.translate("login.userCreated.content"));
         } else {
-            userAlert.setTitle("User found");
-            userAlert.setHeaderText("Welcome back, " + username);
-            userAlert.setContentText("We have found a user with the same username");
+            userAlert.setTitle(translator.translate("login.userFound.title"));
+            userAlert.setHeaderText(translator.translate("login.userFound.header") + username);
+            userAlert.setContentText(translator.translate("login.userFound.content"));
         }
 
         userAlert.showAndWait();

@@ -52,9 +52,9 @@ public class EventParticipantsCtrl implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         addEditParticipantButton.textProperty().bind(
-                translator.getBinding("add.edit.participant.button.text"));
+                translator.getBinding("eventParticipants.addParticipantButton"));
         searchBar.promptTextProperty().bind(
-                translator.getBinding("event.participants.search.placeholder"));
+                translator.getBinding("common.searchBar.prompt"));
     }
 
     public void setup() {
