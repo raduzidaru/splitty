@@ -1,14 +1,10 @@
 package client.components;
 
 import client.scenes.MainCtrl;
-import client.utils.ServerUtils;
 import commons.*;
-import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
-import javafx.scene.effect.Reflection;
-import javafx.scene.shape.Rectangle;
 
 import java.io.IOException;
 
