@@ -2,24 +2,29 @@ package client.scenes;
 
 import client.components.ExpenseComponent;
 import client.utils.ServerUtils;
+import client.utils.Translator;
 import commons.Event;
 import commons.Expense;
 import jakarta.inject.Inject;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
+import java.net.URL;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Locale;
 import java.util.ResourceBundle;
+import java.util.Iterator;
 
-public class EventExpensesCtrl {
+public class EventExpensesCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
     private final EventOverviewCtrl eventCtrl;
+    private final Translator translator;
 
     @FXML
     private VBox container;
@@ -29,10 +34,24 @@ public class EventExpensesCtrl {
     private TextField searchBar;
 
     @Inject
-    public EventExpensesCtrl(ServerUtils server, MainCtrl mainCtrl, EventOverviewCtrl eventCtrl) {
+    public EventExpensesCtrl(
+            ServerUtils server,
+            MainCtrl mainCtrl,
+            EventOverviewCtrl eventCtrl,
+            Translator translator
+    ) {
         this.server = server;
         this.mainCtrl = mainCtrl;
         this.eventCtrl = eventCtrl;
+        this.translator = translator;
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resources) {
+        addExpenseButton.textProperty().bind(
+                translator.getBinding("eventExpenses.addExpenseButton"));
+        searchBar.promptTextProperty().bind(
+                translator.getBinding("common.searchBar.prompt"));
     }
 
     public Event getEvent() {
@@ -63,12 +82,7 @@ public class EventExpensesCtrl {
         LinkedList<ExpenseComponent> expenses = new LinkedList<>();
         for (Expense expense : getExpenses()) {
             ExpenseComponent item = new ExpenseComponent();
-            item.setPrimaryText(expense.getTitle());
-            item.setSecondaryText("Paid by " + expense.getPayer().getName());
-            item.setValue(expense.getAmount());
-            item.setOnClickData(expense, this);
-            // TODO: Make not random :)
-            if (Math.random() > 0.5) item.setSubValue((Math.random() - 0.5) * expense.getAmount());
+            item.setExpense(mainCtrl, expense);
             expenses.add(item);
         }
         container.getChildren().setAll(expenses);
@@ -84,20 +98,25 @@ public class EventExpensesCtrl {
                 Platform.runLater(() -> {
                     if (!this.getExpenses().contains(e)) {
                         ExpenseComponent item = new ExpenseComponent();
-                        item.setPrimaryText(e.getTitle());
-                        item.setSecondaryText("Paid by " + e.getPayer().getName());
-                        item.setValue(e.getAmount());
-                        item.setOnClickData(e, this);
+                        item.setExpense(mainCtrl, e);
                         container.getChildren().add(item);
                     }
                 });
             });
-    }
-
-    public void setChildrenLanguage(Locale locale){
-        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
-
-        addExpenseButton.setText(bundle.getString("add.expense.button.text"));
-        searchBar.setPromptText(bundle.getString("event.expenses.search.prompt"));
+        server.registerForMessage("/topic/" + this.getEvent().getId() + "/deleteExpense",
+                Expense.class,
+                e -> {
+                    Platform.runLater(() -> {
+                        Iterator<Node> iterator = container.getChildren().iterator();
+                        while (iterator.hasNext()) {
+                            Node node = iterator.next();
+                            ExpenseComponent expenseComponent = (ExpenseComponent) node;
+                            if (expenseComponent.getExpense().equals(e)) {
+                                iterator.remove();
+                                break;
+                            }
+                        }
+                    });
+                });
     }
 }

@@ -85,6 +85,11 @@ public class UserTest {
     }
 
     @Test
+    void bankDetailsToStringTest() {
+        assertEquals(BANK_DETAILS.toString(), "accountHolder: a, IBAN: b, BIC: c");
+    }
+
+    @Test
     public void equalsHashCode() {
         User a = new User("a", "mail");
         User b = new User("a", "mail");

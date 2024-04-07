@@ -1,6 +1,7 @@
 package client.scenes;
 
 import client.utils.ServerUtils;
+import client.utils.Translator;
 import com.google.inject.Inject;
 import commons.Event;
 import commons.User;
@@ -15,13 +16,13 @@ import javafx.scene.input.ClipboardContent;
 
 import java.net.URL;
 import java.util.HashSet;
-import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.Set;
 
 public class InvitationCtrl implements Initializable {
-    private MainCtrl mainCtrl;
-    private ServerUtils server;
+    private final MainCtrl mainCtrl;
+    private final ServerUtils server;
+    private final Translator translator;
 
     @FXML
     private TextArea inviteCodeField;
@@ -44,14 +45,24 @@ public class InvitationCtrl implements Initializable {
     private Event event;
 
     @Inject
-    public InvitationCtrl(MainCtrl mainCtrl, ServerUtils server){
+    public InvitationCtrl(MainCtrl mainCtrl, ServerUtils server, Translator translator){
         this.mainCtrl = mainCtrl;
         this.server = server;
+        this.translator = translator;
     }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-
+        backButton.textProperty().bind(
+                translator.getBinding("common.back"));
+        generateNewInviteCodeButton.textProperty().bind(
+                translator.getBinding("invitation.generateNewInviteCode"));
+        copyButton.textProperty().bind(
+                translator.getBinding("common.copy"));
+        sendInviteCodeButton.textProperty().bind(
+                translator.getBinding("invitation.sendInviteCode"));
+        inviteCodeLabel.textProperty().bind(
+                translator.getBinding("invitation.inviteCode"));
     }
 
     public void back(){
@@ -71,7 +82,7 @@ public class InvitationCtrl implements Initializable {
 
         // this alert should be made better
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setContentText("Code copied to clipboard");
+        alert.setContentText(translator.translate("invitation.copyCode.content"));
         alert.show();
     }
 
@@ -93,17 +104,5 @@ public class InvitationCtrl implements Initializable {
     public void setEvent(Event event){
         this.event = event;
         inviteCodeField.setText(event.getInviteCode());
-    }
-
-    public void setChildrenLanguage(Locale locale){
-        ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
-
-        // Set text for buttons and labels
-        backButton.setText(bundle.getString("invite.back.button"));
-        generateNewInviteCodeButton.setText(
-                bundle.getString("invite.generateNewInviteCode.button"));
-        copyButton.setText(bundle.getString("invite.copy.button"));
-        sendInviteCodeButton.setText(bundle.getString("invite.sendInviteCode.button"));
-        inviteCodeLabel.setText(bundle.getString("invite.inviteCode.label"));
     }
 }

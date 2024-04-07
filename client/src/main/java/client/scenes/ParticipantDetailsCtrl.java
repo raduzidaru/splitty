@@ -1,17 +1,28 @@
 package client.scenes;
 
 import client.utils.ServerUtils;
+import client.utils.Translator;
 import commons.Event;
 import commons.User;
 import jakarta.inject.Inject;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 
+import java.net.URL;
+import java.util.Optional;
+import java.util.ResourceBundle;
 
-public class ParticipantDetailsCtrl {
+
+public class ParticipantDetailsCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
-    private Event event;
+    private final EventOverviewCtrl eventCtrl;
+    private final Translator translator;
+    private User user;
 
     @FXML
     private Label name;
@@ -20,30 +31,81 @@ public class ParticipantDetailsCtrl {
     @FXML
     private Label bankDetails;
 
+    @FXML
+    private Label header;
+    @FXML
+    private Label nameLabel;
+    @FXML
+    private Label emailLabel;
+    @FXML
+    private Label bankDetailsLabel;
+    @FXML
+    private Button backButton;
+    @FXML
+    private Button removeButton;
 
     @Inject
-    public ParticipantDetailsCtrl(ServerUtils server, MainCtrl mainCtrl, Event event) {
+    public ParticipantDetailsCtrl(ServerUtils server,
+                                  MainCtrl mainCtrl,
+                                  EventOverviewCtrl eventCtrl,
+                                  Translator translator) {
         this.server = server;
         this.mainCtrl = mainCtrl;
+        this.eventCtrl = eventCtrl;
+        this.translator = translator;
     }
 
-    public void loadContents(User user, Event event) {
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        header.textProperty().bind(
+                translator.getBinding("participantDetails.header"));
+        nameLabel.textProperty().bind(
+                translator.getBinding("participantDetails.name"));
+        emailLabel.textProperty().bind(
+                translator.getBinding("participantDetails.email"));
+        bankDetailsLabel.textProperty().bind(
+                translator.getBinding("participantDetails.bankDetails"));
+        backButton.textProperty().bind(
+                translator.getBinding("common.back"));
+        removeButton.textProperty().bind(
+                translator.getBinding("common.remove"));
+    }
+
+    public Event getEvent() {
+        return eventCtrl.getEvent();
+    }
+
+    public void loadContents(User user) {
         this.name.setText(user.getName());
         this.email.setText(user.getEmail());
         if (user.getBankDetails() != null) {
+            this.bankDetails.textProperty().unbind();
             this.bankDetails.setText(user.getBankDetails().toString());
         } else {
-            this.bankDetails.setText("Not available");
+            this.bankDetails.textProperty().bind(
+                    translator.getBinding("participantDetails.bankDetails.unavailable"));
         }
-        this.event = event;
+        this.user = user;
     }
 
     public void back(){
         try {
-            mainCtrl.showEventOverview(event);
+            mainCtrl.showEventOverview(getEvent());
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
+    public void removeUser() {
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        confirm.setTitle(translator.translate("participantDetails.confirm.title"));
+        confirm.setContentText(translator.translate("participantDetails.confirm.content"));
+        Optional<ButtonType> confirmButton = confirm.showAndWait();
+
+        if (confirmButton.isPresent() && confirmButton.get() == ButtonType.OK) {
+
+            server.send("/app/" + getEvent().getId() + "/removeUser",user.getId());
+            mainCtrl.showEventOverview(getEvent());
+        }
+    }
 }
