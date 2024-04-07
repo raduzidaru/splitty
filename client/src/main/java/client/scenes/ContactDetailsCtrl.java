@@ -54,10 +54,10 @@ public class ContactDetailsCtrl implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resources) {
         createNewParticipantLabel.textProperty().bind(
-                translator.getBinding("create.participant.label"));
-        nameLabel.textProperty().bind(translator.getBinding("contact.details.name.label"));
-        createButton.textProperty().bind(translator.getBinding("create.button.text"));
-        cancelButton.textProperty().bind(translator.getBinding("cancel.button.text"));
+                translator.getBinding("contactDetails.createParticipant"));
+        nameLabel.textProperty().bind(translator.getBinding("contactDetails.name"));
+        createButton.textProperty().bind(translator.getBinding("common.create"));
+        cancelButton.textProperty().bind(translator.getBinding("common.cancel"));
     }
 
     @FXML

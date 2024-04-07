@@ -5,27 +5,25 @@ import client.scenes.MainCtrl;
 
 import commons.Debt;
 import commons.Expense;
-import commons.BankDetails;
 import commons.Event;
 import commons.User;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Label;
 
 import java.io.IOException;
-import java.text.DecimalFormat;
 
 public class ParticipantComponent extends BasicComponent
         implements Comparable<ParticipantComponent> {
-    private static final DecimalFormat df = new DecimalFormat("0.00");
-    private final EventOverviewCtrl eventCtrl;
-    private int payCount = 0;
-    private BankDetails bankDetails;
-    private Event event;
+    private MainCtrl mainCtrl;
+    private EventOverviewCtrl eventCtrl;
     private User user;
-    private final MainCtrl mainCtrl;
+    private int payCount = 0;
 
-    public ParticipantComponent(MainCtrl mainCtrl, EventOverviewCtrl eventCtrl) {
-        this.mainCtrl = mainCtrl;
-        this.eventCtrl = eventCtrl;
+    @FXML
+    private Label emailLabel;
+
+    public ParticipantComponent() {
         FXMLLoader fxmlLoader = new FXMLLoader(
                 getClass().getResource("/client/components/ParticipantComponent.fxml"));
         fxmlLoader.setRoot(this);
@@ -40,32 +38,26 @@ public class ParticipantComponent extends BasicComponent
         initialize();
     }
 
-    public BankDetails getBankDetails() {
-        return bankDetails;
-    }
-
-    public void setBankDetails(BankDetails bankDetails) {
-        this.bankDetails = bankDetails;
-    }
-
     public Event getEvent() {
-        return event;
-    }
-
-    public void setEvent(Event event) {
-        this.event = event;
+        return eventCtrl.getEvent();
     }
 
     public User getUser(){
         return user;
     }
-    public void setUser(User user) {
+
+    public void setUser(MainCtrl mainCtrl, EventOverviewCtrl eventCtrl, User user) {
+        this.mainCtrl = mainCtrl;
+        this.eventCtrl = eventCtrl;
         this.user = user;
+        setPrimaryText(user.getName());
+        emailLabel.setText(user.getEmail());
+        setBalance();
     }
 
     public void onClick() {
         try {
-            mainCtrl.showParticipantDetails(user,event);
+            mainCtrl.showParticipantDetails(user);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -76,7 +68,7 @@ public class ParticipantComponent extends BasicComponent
         return Double.compare(getValue(), o.getValue());
     }
 
-    public double setBalance(User user) {
+    public double setBalance() {
         double totalBalance = 0.0;
         boolean payerFound = false;
         for (Expense expense : eventCtrl.getExpenses()) {
@@ -95,6 +87,7 @@ public class ParticipantComponent extends BasicComponent
             payerFound = false;
             resetPayCount();
         }
+        setValue(totalBalance);
         return totalBalance;
     }
 

@@ -10,6 +10,7 @@ import javafx.scene.effect.Reflection;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.TextFlow;
 
 import java.io.IOException;
 import java.text.DecimalFormat;
@@ -20,7 +21,7 @@ public class BasicComponent extends AnchorPane {
     @FXML
     private Label primaryLabel;
     @FXML
-    private Label secondaryLabel;
+    private TextFlow secondaryText;
     @FXML
     private Label valueLabel;
     @FXML
@@ -31,7 +32,6 @@ public class BasicComponent extends AnchorPane {
     private ImageView image;
 
     private String primaryText;
-    private String secondaryText;
     private double value;
 
     public BasicComponent() {
@@ -78,10 +78,6 @@ public class BasicComponent extends AnchorPane {
         return primaryText;
     }
 
-    public String getSecondaryText() {
-        return secondaryText;
-    }
-
     public double getValue() {
         return value;
     }
@@ -89,12 +85,6 @@ public class BasicComponent extends AnchorPane {
     public BasicComponent setPrimaryText(String text) {
         primaryLabel.setText(text);
         primaryText = text;
-        return this;
-    }
-
-    public BasicComponent setSecondaryText(String text) {
-        secondaryLabel.setText(text);
-        secondaryText = text;
         return this;
     }
 

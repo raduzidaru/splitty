@@ -54,15 +54,15 @@ public class InvitationCtrl implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         backButton.textProperty().bind(
-                translator.getBinding("invite.back.button"));
+                translator.getBinding("common.back"));
         generateNewInviteCodeButton.textProperty().bind(
-                translator.getBinding("invite.generateNewInviteCode.button"));
+                translator.getBinding("invitation.generateNewInviteCode"));
         copyButton.textProperty().bind(
-                translator.getBinding("invite.copy.button"));
+                translator.getBinding("common.copy"));
         sendInviteCodeButton.textProperty().bind(
-                translator.getBinding("invite.sendInviteCode.button"));
+                translator.getBinding("invitation.sendInviteCode"));
         inviteCodeLabel.textProperty().bind(
-                translator.getBinding("invite.inviteCode.label"));
+                translator.getBinding("invitation.inviteCode"));
     }
 
     public void back(){
@@ -82,7 +82,7 @@ public class InvitationCtrl implements Initializable {
 
         // this alert should be made better
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setContentText("Code copied to clipboard");
+        alert.setContentText(translator.translate("invitation.copyCode.content"));
         alert.show();
     }
 

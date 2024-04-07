@@ -64,13 +64,13 @@ public class EventParticipantsCtrl implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         generateNewCodeButton.textProperty().bind(
-                translator.getBinding("generate.new.code.button.text"));
+                translator.getBinding("eventParticipants.newCode"));
         copyInviteButton.textProperty().bind(
-                translator.getBinding("copy.invite.button.text"));
+                translator.getBinding("common.copy"));
         addEditParticipantButton.textProperty().bind(
-                translator.getBinding("add.edit.participant.button.text"));
+                translator.getBinding("eventParticipants.addParticipantButton"));
         searchBar.promptTextProperty().bind(
-                translator.getBinding("event.participants.search.placeholder"));
+                translator.getBinding("common.searchBar.prompt"));
     }
 
     public void setup() {
@@ -79,12 +79,8 @@ public class EventParticipantsCtrl implements Initializable {
                 u -> {
                     Platform.runLater(() -> {
                         if (!this.eventCtrl.getUsers().contains(u)){
-                            ParticipantComponent item =
-                                    new ParticipantComponent(mainCtrl,eventCtrl);
-                            item.setPrimaryText(u.getName());
-                            item.setSecondaryText(u.getEmail());
-                            item.setValue((Math.random() - 0.5) * 2000);
-                            item.setEvent(eventCtrl.getEvent());
+                            ParticipantComponent item = new ParticipantComponent();
+                            item.setUser(mainCtrl, eventCtrl, u);
                             container.getChildren().add(item);
                             this.eventCtrl.addUser(u);
                         }
@@ -121,13 +117,8 @@ public class EventParticipantsCtrl implements Initializable {
         setup();
         LinkedList<ParticipantComponent> participants = new LinkedList<>();
         for (User user : getEvent().getUsers()) {
-            ParticipantComponent item = new ParticipantComponent(mainCtrl, eventCtrl);
-            item.setPrimaryText(user.getName());
-            item.setSecondaryText(user.getEmail());
-            item.setBankDetails(user.getBankDetails());
-            item.setEvent(eventCtrl.getEvent());
-            item.setValue(item.setBalance(user));
-            item.setUser(user);
+            ParticipantComponent item = new ParticipantComponent();
+            item.setUser(mainCtrl, eventCtrl, user);
             participants.add(item);
         }
         // Sort according to their value, highest first

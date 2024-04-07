@@ -1,6 +1,7 @@
 package client.components;
 
-import client.scenes.EventExpensesCtrl;
+import client.scenes.MainCtrl;
+import client.utils.Translator;
 import client.utils.ValueColor;
 import commons.Expense;
 import javafx.fxml.FXML;
@@ -14,21 +15,20 @@ import java.util.Optional;
 public class ExpenseComponent extends BasicComponent {
     private static final DecimalFormat df = new DecimalFormat("0.00");
 
+    private MainCtrl mainCtrl;
+    private Expense expense;
+    private double value;
+
     @FXML
     private Label valueLabel;
     @FXML
     private Label subValueLabel;
+    @FXML
+    private Label paidByLabel;
+    @FXML
+    private Label nameLabel;
 
-    private double value;
     private Optional<Double> subValue;
-
-    private EventExpensesCtrl controller;
-    private Expense expense;
-
-    public void setOnClickData(Expense expense, EventExpensesCtrl controller) {
-        this.expense = expense;
-        this.controller = controller;
-    }
 
     public ExpenseComponent() {
         FXMLLoader fxmlLoader = new FXMLLoader(
@@ -47,7 +47,7 @@ public class ExpenseComponent extends BasicComponent {
     }
 
     public void onClick() {
-        controller.showExpenseDetails(expense);
+        mainCtrl.showExpenseDetails(expense);
     }
 
     public Optional<Double> getSubValue() {
@@ -93,5 +93,19 @@ public class ExpenseComponent extends BasicComponent {
 
     public Expense getExpense() {
         return this.expense;
+    }
+
+    public void setExpense(MainCtrl mainCtrl, Expense expense) {
+        this.mainCtrl = mainCtrl;
+        this.expense = expense;
+
+        setPrimaryText(expense.getTitle());
+        setValue(expense.getAmount());
+        nameLabel.setText(expense.getPayer().getName());
+        // TODO: Make not random :)
+        if (Math.random() > 0.5) setSubValue((Math.random() - 0.5) * expense.getAmount());
+
+        Translator translator = mainCtrl.getTranslator();
+        paidByLabel.textProperty().bind(translator.getBinding("expenseComponent.paidBy"));
     }
 }
