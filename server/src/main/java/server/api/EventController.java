@@ -69,9 +69,8 @@ public class EventController {
     @PutMapping("/{id}")
     public ResponseEntity<Event> updateEvent(
             @PathVariable("id") Long eventId,
-            @RequestParam(required = false) String title
-    ){
-        Event event = eventService.updateEvent(eventId, title);
+            @RequestBody Event updatedEvent){
+        Event event = eventService.updateEvent(eventId, updatedEvent);
         return ResponseEntity.ok(event);
     }
 

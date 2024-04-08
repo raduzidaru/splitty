@@ -226,7 +226,7 @@ public class EventOverviewCtrl implements Initializable {
             VBox parent = (VBox) textField.getParent();
             parent.getChildren().remove(textField);
             parent.getChildren().add(title);
-            server.editEventTitle(this.event.getId(), title.getText());
+            server.editEventTitle(this.event.getId(), event);
         });
         VBox parent = (VBox) title.getParent();
         parent.getChildren().remove(title);

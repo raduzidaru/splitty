@@ -125,13 +125,12 @@ public class ServerUtils {
 				.put(Entity.entity(expense, APPLICATION_JSON_TYPE), Expense.class);
 	}
 
-	public void editEventTitle(Long eventId, String newTitle) {
+	public void editEventTitle(Long eventId, Event updatedEvent) {
 		ClientBuilder.newClient(new ClientConfig())
 				.target(server).path("api/v1/events/" + eventId)
-				.queryParam("title", newTitle)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
-				.put(Entity.text(""));
+				.put(Entity.entity(updatedEvent, APPLICATION_JSON_TYPE), Event.class);
 	}
 
 	private StompSession connect(String url) {
