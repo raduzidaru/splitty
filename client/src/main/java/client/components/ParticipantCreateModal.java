@@ -9,6 +9,7 @@ import commons.User;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import org.springframework.messaging.simp.stomp.StompSession;
 
@@ -76,6 +77,11 @@ public class ParticipantCreateModal extends Modal {
 
     @Override
     public void onClose() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Confirmation");
+        alert.setHeaderText("New participant has been added!");
+        alert.showAndWait();
+
         if (this.subscription != null) {
             this.subscription.unsubscribe();
             this.subscription = null;
