@@ -116,12 +116,14 @@ public class EventComponent extends BasicComponent {
             BufferedOutputStream bos = new BufferedOutputStream(
                     new FileOutputStream(backup));
 
+            // you cannot add an event that exists
+            // you either have to first delete the event, or restart the server
+            // (thus removing it from the database)
             ObjectMapper mapper = new ObjectMapper();
             Long id = event.getId();
             event.setId(null);
             String json = mapper.writeValueAsString(event);
             event.setId(id);
-
 
             bos.write(json.getBytes());
             bos.flush();

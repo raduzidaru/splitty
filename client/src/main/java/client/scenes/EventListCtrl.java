@@ -8,7 +8,6 @@ import client.utils.ServerUtils;
 import client.utils.Translator;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import commons.Event;
-import jakarta.annotation.Resource;
 import jakarta.inject.Inject;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -18,9 +17,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
-import javafx.stage.DirectoryChooser;
 import javafx.stage.FileChooser;
-import org.apache.catalina.webresources.FileResource;
 
 import java.io.File;
 import java.io.IOException;
@@ -113,7 +110,7 @@ public class EventListCtrl implements Initializable {
         chooser.setInitialDirectory(defaultDirectory);
         File selectedFile = chooser.showOpenDialog(mainCtrl.getPrimaryStage());
 
-        ObjectMapper mapper = new ObjectMapper();
+        ObjectMapper mapper = new ObjectMapper(); // does this count as using jackson directly?
         try {
             Event e = mapper.readValue(selectedFile, Event.class);
             server.addEvent(e);
