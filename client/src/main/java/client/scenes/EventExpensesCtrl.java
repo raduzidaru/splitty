@@ -100,8 +100,10 @@ public class EventExpensesCtrl implements Initializable {
                         ExpenseComponent item = new ExpenseComponent();
                         item.setExpense(mainCtrl, e);
                         container.getChildren().add(item);
+
                     }
                 });
+                this.eventCtrl.addExpense(e);
             });
         server.registerForMessage("/topic/" + this.getEvent().getId() + "/deleteExpense",
                 Expense.class,
@@ -117,6 +119,7 @@ public class EventExpensesCtrl implements Initializable {
                             }
                         }
                     });
+                    this.eventCtrl.removeExpense(e);
                 });
     }
 }

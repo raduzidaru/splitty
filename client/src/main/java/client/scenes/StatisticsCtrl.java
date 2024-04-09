@@ -56,10 +56,28 @@ public class StatisticsCtrl implements Initializable {
         server.registerForMessage("/topic/" + this.getEvent().getId() + "/expenses", Expense.class,
                 e -> {
                     Platform.runLater(() -> {
-                        if (!this.eventCtrl.getExpenses().contains(e)) {
+                        totalCostDouble = 0;
+                        if (!eventCtrl.getExpenses().contains(e)) {
                             totalCostDouble += e.getAmount();
-                            totalCost.setText(String.valueOf(totalCostDouble));
                         }
+                        for (Expense ex : eventCtrl.getExpenses()){
+                            totalCostDouble += ex.getAmount();
+                        }
+                        totalCost.setText(String.valueOf(totalCostDouble));
+                    });
+                });
+        server.registerForMessage("/topic/" + this.getEvent().getId() + "/deleteExpense",
+                Expense.class,
+                e -> {
+                    Platform.runLater(() -> {
+                        totalCostDouble = 0;
+                        for (Expense ex : eventCtrl.getExpenses()){
+                            totalCostDouble += ex.getAmount();
+                        }
+                        if (eventCtrl.getExpenses().contains(e)){
+                           totalCostDouble -= e.getAmount();
+                        }
+                        totalCost.setText(String.valueOf(totalCostDouble));
                     });
                 });
     }
