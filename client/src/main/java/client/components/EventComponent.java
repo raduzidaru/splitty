@@ -12,7 +12,6 @@ import javafx.scene.control.Label;
 import javafx.stage.DirectoryChooser;
 
 import java.io.*;
-import java.util.List;
 
 public class EventComponent extends BasicComponent {
     private MainCtrl mainCtrl;
@@ -54,6 +53,7 @@ public class EventComponent extends BasicComponent {
             deleteButton.disarm();
             deleteButton.toBack();
             deleteButton.setText("");
+
             backupButton.disarm();
             backupButton.toBack();
             backupButton.setText("");
@@ -103,8 +103,8 @@ public class EventComponent extends BasicComponent {
         File backup = new File(pathname);
         try { // try creating the file
             while (!backup.createNewFile()){
-                pathname += "_the_sequel";
                 // TODO make this better? lol
+                pathname += "_the_sequel";
                 backup = new File(pathname);
             }
         } catch (IOException e){
