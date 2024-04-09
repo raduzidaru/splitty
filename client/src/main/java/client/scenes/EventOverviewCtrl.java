@@ -150,6 +150,7 @@ public class EventOverviewCtrl implements Initializable {
             startScreenCtrl.updateEventList(event);
             startScreenCtrl.displayInViewList();
             mainCtrl.showStartScreen();
+            stop();
         } catch (Exception e) {
             e.printStackTrace();
         }

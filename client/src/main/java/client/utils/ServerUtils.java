@@ -248,9 +248,12 @@ public class ServerUtils {
 			throw new RuntimeException("Deletion failed");
 		}
 	}
-	private static final ExecutorService exec = Executors.newSingleThreadExecutor();
+	private static ExecutorService exec = Executors.newSingleThreadExecutor();
 
 	public void registerEventForUpdates(Long eventId, Consumer<Event> consumer){
+		if(exec.isShutdown()){
+			exec = Executors.newSingleThreadExecutor();
+		}
 		exec.submit(() -> {
 			while (!Thread.interrupted()){
 				var res = ClientBuilder.newClient(new ClientConfig()) //
@@ -269,5 +272,9 @@ public class ServerUtils {
 
 	public void stop(){
 		exec.shutdownNow();
+	}
+
+	public void close(){
+		exec.close();
 	}
 }
