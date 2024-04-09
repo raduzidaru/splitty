@@ -192,11 +192,6 @@
                         </ScrollPane>
                           </children>
                       </VBox>
-                  <Button fx:id="importButton" layoutY="14.0" mnemonicParsing="false" onAction="#importEvent" text="Import">
-                     <font>
-                        <Font size="16.0" />
-                     </font>
-                  </Button>
                   </children>
               </AnchorPane>
          </children>
@@ -204,5 +199,10 @@
             <Insets bottom="6.0" left="30.0" right="30.0" top="6.0" />
          </padding>
       </VBox>
+      <Button fx:id="importButton" layoutX="27.0" layoutY="66.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#importEvent" prefHeight="36.0" prefWidth="70.0" style="-fx-graphic: url(../images/back.png);" text="Import" AnchorPane.bottomAnchor="542.0" AnchorPane.leftAnchor="27.0" AnchorPane.topAnchor="72.0">
+         <font>
+            <Font size="16.0" />
+         </font>
+      </Button>
     </children>
 </AnchorPane>
