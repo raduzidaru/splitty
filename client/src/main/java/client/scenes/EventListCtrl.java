@@ -38,8 +38,6 @@ public class EventListCtrl implements Initializable {
     @FXML
     private Button backButton;
     @FXML
-    private Button deleteButton;
-    @FXML
     private ImageView profilePicture;
 
     @FXML
@@ -62,10 +60,12 @@ public class EventListCtrl implements Initializable {
 
         displayInViewList();
 
-//        headerLabel.textProperty().bind(
-//                translator.getBinding("startScreen.headerLabel"));
-//        myEventsLabel.textProperty().bind(
-//                translator.getBinding("startScreen.myEventsLabel"));
+        headerLabel.textProperty().bind(
+                translator.getBinding("eventList.headerLabel"));
+        myEventsLabel.textProperty().bind(
+                translator.getBinding("eventList.myEventsLabel"));
+        backButton.textProperty().bind(
+                translator.getBinding("eventList.backButton"));
 
         // Add circular image mask to icon
         Rectangle mask = new Rectangle(profilePicture.getFitWidth(), profilePicture.getFitHeight());
