@@ -49,9 +49,14 @@
             </Label>
             <Label alignment="CENTER_RIGHT" layoutX="436.0" layoutY="21.0" prefHeight="35.0" prefWidth="36.0" style="-fx-font-size: 24;" styleClass="icon" text="" AnchorPane.rightAnchor="24.0" />
             <Button fx:id="button" mnemonicParsing="false" style="-fx-background-color: 0; -fx-border-radius: 10;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
-            <Button fx:id="deleteButton" layoutX="376.0" layoutY="6.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" style="-fx-background-color: 0;" text="X" AnchorPane.bottomAnchor="8.666666666666671" AnchorPane.rightAnchor="64.0" AnchorPane.topAnchor="6.0">
+            <Button fx:id="deleteButton" layoutX="398.0" layoutY="19.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="43.0" prefWidth="42.0" style="-fx-background-color: e5e5e5;" text="X" AnchorPane.bottomAnchor="18.33333333333333" AnchorPane.rightAnchor="60.0" AnchorPane.topAnchor="19.0">
                <font>
-                  <Font name="System Bold" size="30.0" />
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Button>
+            <Button fx:id="backupButton" layoutX="303.0" layoutY="19.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="43.0" prefWidth="83.0" style="-fx-background-color: e5e5e5;" text="Backup" AnchorPane.bottomAnchor="17.333333333333336" AnchorPane.rightAnchor="113.66666666666667" AnchorPane.topAnchor="19.333333333333336">
+               <font>
+                  <Font size="16.0" />
                </font>
             </Button>
          </children>
