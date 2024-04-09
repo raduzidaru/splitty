@@ -251,7 +251,7 @@ public class ServerUtils {
 	private static ExecutorService exec = Executors.newSingleThreadExecutor();
 
 	public void registerEventForUpdates(Long eventId, Consumer<Event> consumer){
-		if(exec.isShutdown()){
+		if (exec.isShutdown()){
 			exec = Executors.newSingleThreadExecutor();
 		}
 		exec.submit(() -> {
