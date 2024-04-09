@@ -1,11 +1,15 @@
 package server.api;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
 
 import commons.Event;
 import commons.User;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.messaging.handler.annotation.DestinationVariable;
 import org.springframework.messaging.handler.annotation.MessageMapping;
@@ -19,6 +23,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.context.request.async.DeferredResult;
 import server.service.EventService;
 
 @RestController
@@ -65,12 +70,30 @@ public class EventController {
         return ResponseEntity.ok(event);
     }
 
-    // Example: localhost:8080/api/v1/events/1?title=exampleUpdate
+    private Map<Object, Consumer<Event>> listeners = new HashMap<>();
+    @GetMapping("/{id}/updates")
+    public DeferredResult<ResponseEntity<Event>> getUpdates(@PathVariable("id") Long eventId){
+        var noContent = ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+        var res = new DeferredResult<ResponseEntity<Event>>(5000L,noContent);
+
+        var key = new Object();
+        listeners.put(key, e -> {
+            if (e.getId().equals(eventId)) {
+                res.setResult(ResponseEntity.ok(e));
+            }
+        });
+        res.onCompletion(() -> {
+            listeners.remove(key);
+        });
+        return res;
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<Event> updateEvent(
             @PathVariable("id") Long eventId,
             @RequestBody Event updatedEvent){
         Event event = eventService.updateEvent(eventId, updatedEvent);
+        listeners.forEach((k, l) -> l.accept(event));
         return ResponseEntity.ok(event);
     }
 

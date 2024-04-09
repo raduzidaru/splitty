@@ -38,5 +38,9 @@ public class Main extends Application {
     public void start(Stage primaryStage) throws IOException {
         var mainCtrl = INJECTOR.getInstance(MainCtrl.class);
         mainCtrl.initialize(primaryStage, FXML);
+
+        primaryStage.setOnCloseRequest(e -> {
+            mainCtrl.stopEventThread();
+        });
     }
 }

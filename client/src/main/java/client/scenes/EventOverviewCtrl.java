@@ -9,6 +9,7 @@ import commons.Event;
 import commons.Expense;
 import commons.User;
 import jakarta.inject.Inject;
+import javafx.application.Platform;
 import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -247,9 +248,19 @@ public class EventOverviewCtrl implements Initializable {
             expensesCtrl.expenseSetup();
             this.initializedEvents.add(event.getId());
         }
+        server.registerEventForUpdates(event.getId(), e -> {
+            Platform.runLater(() -> {
+                event.setTitle(e.getTitle());
+                title.setText(e.getTitle());
+            });
+        });
     }
 
     public void openProfile() {
         mainCtrl.createModal(new ProfileModal(mainCtrl, server, configReader));
+    }
+
+    public void stop(){
+        server.stop();
     }
 }
