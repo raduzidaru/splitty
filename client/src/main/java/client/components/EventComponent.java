@@ -8,7 +8,11 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.stage.DirectoryChooser;
 
+import java.io.BufferedOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 
 public class EventComponent extends BasicComponent {
@@ -18,6 +22,9 @@ public class EventComponent extends BasicComponent {
 
     @FXML
     private Button deleteButton;
+
+    @FXML
+    private Button backupButton;
 
     @FXML
     private Label numParticipantsLabel;
@@ -43,10 +50,14 @@ public class EventComponent extends BasicComponent {
         initialize();
 
         deleteButton.setOnAction((event) -> delete());
+        backupButton.setOnAction((event) -> backup());
         if (!mainCtrl.getIsAdmin()){
             deleteButton.disarm();
             deleteButton.toBack();
             deleteButton.setText("");
+            backupButton.disarm();
+            backupButton.toBack();
+            backupButton.setText("");
         }
     }
 
@@ -76,5 +87,41 @@ public class EventComponent extends BasicComponent {
     public void delete(){
         System.out.println("you deleted this event haha");
         server.deleteEvent(event.getId());
+    }
+
+    public void backup(){
+        DirectoryChooser chooser = new DirectoryChooser();
+        chooser.setTitle(mainCtrl.getTranslator()
+                                .getBinding("backup.directoryChooser.title")
+                                .getValue());
+
+        File defaultDirectory = new File(System.getProperty("user.dir"));
+        chooser.setInitialDirectory(defaultDirectory);
+        File selectedDirectory = chooser.showDialog(
+                mainCtrl.getPrimaryStage()); // where to save file
+
+        String pathname = selectedDirectory.getPath() + "\\" + this.event.getTitle();
+        File backup = new File(pathname);
+        try { // try creating the file
+            while (!backup.createNewFile()){
+                pathname += "_the_sequel";
+                // TODO make this better? lol
+                backup = new File(pathname);
+            }
+        } catch (IOException e){
+            System.out.println(e);
+            System.out.println("Couldn't create a new file");
+        }
+
+        try { // try writing to the created file
+            BufferedOutputStream bos = new BufferedOutputStream(
+                    new FileOutputStream(backup));
+            StringBuilder sb = new StringBuilder("this is a backup ong no cap");
+            bos.write(sb.toString().getBytes());
+            bos.flush();
+            bos.close();
+        } catch (IOException e){
+            System.out.println(e);
+        }
     }
 }

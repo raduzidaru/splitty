@@ -157,6 +157,9 @@ public class MainCtrl {
         this.eventList = new Scene(eventList.getValue());
     }
 
+    public Stage getPrimaryStage(){
+        return this.primaryStage;
+    }
     // Can't always be DI'd
     public MyFXML getLoader() {
         return loader;
@@ -272,16 +275,16 @@ public class MainCtrl {
             }
         });
 
-//        this.eventList.addEventFilter(KeyEvent.KEY_PRESSED, new EventHandler<KeyEvent>() {
-//            public void handle(KeyEvent ke) {
-//                // escape goes back
-//                if (ke.getCode() == KeyCode.ESCAPE) {
-//                    System.out.println("Key Pressed: " + ke.getCode());
-//                    eventListCtrl.back();
-//                    ke.consume(); // <-- stops passing the event to next node
-//                }
-//            }
-//        });
+        this.eventList.addEventFilter(KeyEvent.KEY_PRESSED, new EventHandler<KeyEvent>() {
+            public void handle(KeyEvent ke) {
+                // escape goes back
+                if (ke.getCode() == KeyCode.ESCAPE) {
+                    System.out.println("Key Pressed: " + ke.getCode());
+                    eventListCtrl.back();
+                    ke.consume(); // <-- stops passing the event to next node
+                }
+            }
+        });
     }
 
     public void showContactDetails(Event event) {
