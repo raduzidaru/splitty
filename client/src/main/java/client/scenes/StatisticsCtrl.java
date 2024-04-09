@@ -75,7 +75,7 @@ public class StatisticsCtrl implements Initializable {
                             totalCostDouble += ex.getAmount();
                         }
                         if (eventCtrl.getExpenses().contains(e)){
-                           totalCostDouble -= e.getAmount();
+                            totalCostDouble -= e.getAmount();
                         }
                         totalCost.setText(String.valueOf(totalCostDouble));
                     });
