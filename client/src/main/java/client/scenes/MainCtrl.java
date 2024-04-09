@@ -160,6 +160,7 @@ public class MainCtrl {
     public Stage getPrimaryStage(){
         return this.primaryStage;
     }
+
     // Can't always be DI'd
     public MyFXML getLoader() {
         return loader;
@@ -335,6 +336,6 @@ public class MainCtrl {
 
     public void showAllEvents(){
         eventListCtrl.displayInViewList();
-        setScene(eventList, "Event List");
+        setScene(eventList, "eventList.scene");
     }
 }
