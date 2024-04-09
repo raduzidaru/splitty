@@ -3,6 +3,7 @@ package client.components;
 import client.scenes.MainCtrl;
 import client.utils.ServerUtils;
 import client.utils.Translator;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import commons.*;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -10,10 +11,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.DirectoryChooser;
 
-import java.io.BufferedOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
+import java.io.*;
+import java.util.List;
 
 public class EventComponent extends BasicComponent {
     private MainCtrl mainCtrl;
@@ -116,10 +115,14 @@ public class EventComponent extends BasicComponent {
         try { // try writing to the created file
             BufferedOutputStream bos = new BufferedOutputStream(
                     new FileOutputStream(backup));
-            StringBuilder sb = new StringBuilder("this is a backup ong no cap");
-            bos.write(sb.toString().getBytes());
+
+            ObjectMapper mapper = new ObjectMapper();
+            String json = mapper.writeValueAsString(event);
+
+            bos.write(json.getBytes());
             bos.flush();
             bos.close();
+            System.out.println("JSON written to: " + pathname);
         } catch (IOException e){
             System.out.println(e);
         }
