@@ -35,7 +35,7 @@
                     <ComboBox style="-fx-border-color: red;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
                 </children>
             </AnchorPane>
-            <Button fx:id="backButton" layoutX="31.0" layoutY="8.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#back" prefHeight="36.0" prefWidth="70.0" text="Back" AnchorPane.leftAnchor="31.0" AnchorPane.topAnchor="8.0">
+            <Button fx:id="backButton" layoutX="27.0" layoutY="9.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#back" prefHeight="36.0" prefWidth="70.0" text="Back" AnchorPane.leftAnchor="27.0" AnchorPane.topAnchor="9.0">
                <font>
                   <Font size="16.0" />
                </font>
@@ -46,7 +46,7 @@
          <children>
               <AnchorPane maxWidth="1000.0" prefHeight="471.0" prefWidth="840.0">
                   <children>
-                      <VBox alignment="TOP_CENTER" layoutY="23.333333333333332" prefHeight="522.0" prefWidth="840.0" spacing="6.0" AnchorPane.bottomAnchor="-74.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="23.0">
+                      <VBox alignment="TOP_CENTER" layoutY="62.0" prefHeight="483.0" prefWidth="840.0" spacing="6.0" AnchorPane.bottomAnchor="-74.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="62.0">
                           <children>
                         <Label fx:id="myEventsLabel" maxWidth="-Infinity" prefWidth="1000.0" text="Search bar here">
                            <font>
@@ -192,6 +192,11 @@
                         </ScrollPane>
                           </children>
                       </VBox>
+                  <Button fx:id="importButton" layoutY="14.0" mnemonicParsing="false" onAction="#importEvent" text="Import">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Button>
                   </children>
               </AnchorPane>
          </children>

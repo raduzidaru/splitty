@@ -23,6 +23,8 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.function.Consumer;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import commons.Event;
 import commons.Expense;
 import commons.User;
@@ -245,6 +247,20 @@ public class ServerUtils {
 			return r.readEntity(Boolean.class);
 		} else {
 			throw new RuntimeException("Deletion failed");
+		}
+	}
+
+	public Event addEvent(Event e){
+		Response r = ClientBuilder.newClient(new ClientConfig())
+				.target(server).path("api/v1/events")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.post(Entity.json(e));
+
+		if (r.getStatus() == 200){
+			return r.readEntity(Event.class);
+		} else {
+			throw new RuntimeException("Failed to add an event: " + e + r);
 		}
 	}
 }

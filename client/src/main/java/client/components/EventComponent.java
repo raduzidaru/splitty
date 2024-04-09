@@ -117,7 +117,11 @@ public class EventComponent extends BasicComponent {
                     new FileOutputStream(backup));
 
             ObjectMapper mapper = new ObjectMapper();
+            Long id = event.getId();
+            event.setId(null);
             String json = mapper.writeValueAsString(event);
+            event.setId(id);
+
 
             bos.write(json.getBytes());
             bos.flush();
