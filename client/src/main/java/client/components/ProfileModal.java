@@ -5,7 +5,6 @@ import client.utils.ConfigReader;
 import client.utils.Currency;
 import client.utils.ServerUtils;
 import client.utils.Translator;
-import commons.User;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.*;
@@ -21,22 +20,6 @@ public class ProfileModal extends Modal {
 
     @FXML
     private Label headerLabel;
-    @FXML
-    private Button logoutButton;
-    @FXML
-    private Label loggedInAsLabel;
-    @FXML
-    private Label loggedInNameLabel;
-    @FXML
-    private Label detailsLabel;
-    @FXML
-    private Label usernameLabel;
-    @FXML
-    private TextField usernameInput;
-    @FXML
-    private Label emailLabel;
-    @FXML
-    private TextField emailInput;
     @FXML
     private Label preferencesLabel;
     @FXML
@@ -80,28 +63,10 @@ public class ProfileModal extends Modal {
 
         currencyBox.setValue(Currency.EUR);
 
-        User user = mainCtrl.getUser();
-        loggedInNameLabel.setText(user.getName());
-        usernameInput.setText(user.getName());
-        emailInput.setText(user.getEmail());
 
         Translator translator = mainCtrl.getTranslator();
         headerLabel.textProperty().bind(
                 translator.getBinding("profileModal.headerLabel"));
-        logoutButton.textProperty().bind(
-                translator.getBinding("profileModal.logoutButton"));
-        loggedInAsLabel.textProperty().bind(
-                translator.getBinding("profileModal.loggedInAsLabel"));
-        detailsLabel.textProperty().bind(
-                translator.getBinding("profileModal.detailsLabel"));
-        usernameLabel.textProperty().bind(
-                translator.getBinding("profileModal.usernameLabel"));
-        usernameInput.promptTextProperty().bind(
-                translator.getBinding("profileModal.usernameInput"));
-        emailLabel.textProperty().bind(
-                translator.getBinding("profileModal.emailLabel"));
-        emailInput.promptTextProperty().bind(
-                translator.getBinding("profileModal.emailInput"));
         preferencesLabel.textProperty().bind(
                 translator.getBinding("profileModal.preferencesLabel"));
         languageLabel.textProperty().bind(
@@ -134,32 +99,7 @@ public class ProfileModal extends Modal {
     }
 
     public void saveAndClose() {
-        // Save changes
-        User user = mainCtrl.getUser();
-        user.setName(usernameInput.getText());
-        user.setEmail(emailInput.getText());
-        server.saveUser(mainCtrl.getUser());
-
-        configReader.setUsername(usernameInput.getText());
-
-        // Update displayed name
-        loggedInNameLabel.setText(user.getName());
-
-        // Close modal
         mainCtrl.closeModal();
-    }
-
-    public void logout() {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        Translator translator = mainCtrl.getTranslator();
-        alert.setTitle(translator.translate("profileModal.logout.title"));
-        alert.setHeaderText(translator.translate("profileModal.logout.header"));
-        alert.setContentText(translator.translate("profileModal.logout.content"));
-        alert.showAndWait().ifPresent(resp -> {
-            if (resp.equals(ButtonType.OK)) {
-                mainCtrl.showLoginScene();
-            }
-        });
     }
 
 }
