@@ -133,4 +133,10 @@ public class EventController {
     public User addMessage1(@DestinationVariable("event_id")Long eventId, Long userId){
         return removeParticipant(eventId,userId);
     }
+
+    @MessageMapping("/invite")
+    @SendTo("/topic/invite")
+    public Event addMessageNewCode(Long eventId){
+        return resetInviteCode(eventId,8);
+    }
 }
