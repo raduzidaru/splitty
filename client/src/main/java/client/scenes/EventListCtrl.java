@@ -6,6 +6,7 @@ import client.components.ProfileModal;
 import client.utils.ConfigReader;
 import client.utils.ServerUtils;
 import client.utils.Translator;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import commons.Event;
 import jakarta.inject.Inject;
 import javafx.fxml.FXML;
@@ -16,7 +17,10 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.FileChooser;
 
+import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.util.LinkedList;
 import java.util.List;
@@ -38,7 +42,7 @@ public class EventListCtrl implements Initializable {
     @FXML
     private Button backButton;
     @FXML
-    private Button deleteButton;
+    private Button importButton;
     @FXML
     private ImageView profilePicture;
 
@@ -62,10 +66,14 @@ public class EventListCtrl implements Initializable {
 
         displayInViewList();
 
-//        headerLabel.textProperty().bind(
-//                translator.getBinding("startScreen.headerLabel"));
-//        myEventsLabel.textProperty().bind(
-//                translator.getBinding("startScreen.myEventsLabel"));
+        headerLabel.textProperty().bind(
+                translator.getBinding("eventList.headerLabel"));
+        myEventsLabel.textProperty().bind(
+                translator.getBinding("eventList.myEventsLabel"));
+        backButton.textProperty().bind(
+                translator.getBinding("eventList.backButton"));
+        importButton.textProperty().bind(
+                translator.getBinding("eventList.importButton"));
 
         // Add circular image mask to icon
         Rectangle mask = new Rectangle(profilePicture.getFitWidth(), profilePicture.getFitHeight());
@@ -92,4 +100,23 @@ public class EventListCtrl implements Initializable {
         mainCtrl.showStartScreen();
     }
 
+    public void importEvent(){
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle(mainCtrl.getTranslator()
+                .getBinding("eventList.import.fileChooser.title")
+                .getValue());
+
+        File defaultDirectory = new File(System.getProperty("user.dir"));
+        chooser.setInitialDirectory(defaultDirectory);
+        File selectedFile = chooser.showOpenDialog(mainCtrl.getPrimaryStage());
+
+        ObjectMapper mapper = new ObjectMapper(); // does this count as using jackson directly?
+        try {
+            Event e = mapper.readValue(selectedFile, Event.class);
+            server.addEvent(e);
+            displayInViewList();
+        } catch (IOException e){
+            System.out.println(e);
+        }
+    }
 }
