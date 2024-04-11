@@ -18,7 +18,7 @@
             <children>
                 <VBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="50.0" prefWidth="480.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="110.0" AnchorPane.rightAnchor="110.0" AnchorPane.topAnchor="0.0">
                     <children>
-                        <Label fx:id="headerLabel" alignment="CENTER" prefHeight="50.0" prefWidth="287.0" text="Events Overview">
+                        <Label fx:id="headerLabel" alignment="CENTER" prefHeight="50.0" prefWidth="442.0" text="Events Overview">
                             <font>
                                 <Font name="System Bold" size="34.0" />
                             </font>
@@ -35,7 +35,7 @@
                     <ComboBox style="-fx-border-color: red;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
                 </children>
             </AnchorPane>
-            <Button fx:id="eventsBackButton" layoutX="31.0" layoutY="8.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#back" prefHeight="36.0" prefWidth="70.0" text="Back" AnchorPane.leftAnchor="31.0" AnchorPane.topAnchor="8.0">
+            <Button fx:id="backButton" layoutX="27.0" layoutY="9.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#back" prefHeight="36.0" prefWidth="70.0" text="Back" AnchorPane.leftAnchor="27.0" AnchorPane.topAnchor="9.0">
                <font>
                   <Font size="16.0" />
                </font>
@@ -46,7 +46,7 @@
          <children>
               <AnchorPane maxWidth="1000.0" prefHeight="471.0" prefWidth="840.0">
                   <children>
-                      <VBox alignment="TOP_CENTER" layoutY="23.333333333333332" prefHeight="522.0" prefWidth="840.0" spacing="6.0" AnchorPane.bottomAnchor="-74.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="23.0">
+                      <VBox alignment="TOP_CENTER" layoutY="62.0" prefHeight="483.0" prefWidth="840.0" spacing="6.0" AnchorPane.bottomAnchor="-74.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="62.0">
                           <children>
                         <Label fx:id="myEventsLabel" maxWidth="-Infinity" prefWidth="1000.0" text="Search bar here">
                            <font>
@@ -199,5 +199,10 @@
             <Insets bottom="6.0" left="30.0" right="30.0" top="6.0" />
          </padding>
       </VBox>
+      <Button fx:id="importButton" layoutX="27.0" layoutY="66.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#importEvent" prefHeight="36.0" prefWidth="70.0" style="-fx-graphic: url(../images/back.png);" text="Import" AnchorPane.bottomAnchor="542.0" AnchorPane.leftAnchor="27.0" AnchorPane.topAnchor="72.0">
+         <font>
+            <Font size="16.0" />
+         </font>
+      </Button>
     </children>
 </AnchorPane>

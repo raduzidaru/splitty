@@ -102,6 +102,12 @@ public class EventParticipantsCtrl implements Initializable {
                         }
                     });
                 });
+        server.registerForMessage("/topic/invite", Event.class,
+                e -> {
+                    Platform.runLater(() -> {
+                        inviteField.setText(e.getInviteCode());
+                    });
+                });
     }
 
     public Event getEvent() {
@@ -109,7 +115,8 @@ public class EventParticipantsCtrl implements Initializable {
     }
 
     public void addParticipant(){
-        mainCtrl.createModal(new ParticipantCreateModal(this.mainCtrl, this, server, eventCtrl));
+        mainCtrl.createModal(new ParticipantCreateModal(this.mainCtrl,
+                this, server, eventCtrl, translator));
     }
 
     public void loadContents() {
@@ -140,7 +147,6 @@ public class EventParticipantsCtrl implements Initializable {
     }
 
     public void generateNewCode(){
-        Event e = server.resetInviteCode(eventCtrl.getEvent().getId());
-        inviteField.setText(e.getInviteCode());
+        server.send("/app/invite",eventCtrl.getEvent().getId());
     }
 }

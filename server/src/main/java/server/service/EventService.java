@@ -36,6 +36,7 @@ public class EventService {
                     "No title provided"
             );
         }
+        System.out.println(e);
         e.generateNewInviteCode(8);
         repo.save(e);
         return e;

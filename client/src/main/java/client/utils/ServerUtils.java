@@ -248,6 +248,7 @@ public class ServerUtils {
 			throw new RuntimeException("Deletion failed");
 		}
 	}
+
 	private static ExecutorService exec = Executors.newSingleThreadExecutor();
 
 	public void registerEventForUpdates(Long eventId, Consumer<Event> consumer){
@@ -274,7 +275,17 @@ public class ServerUtils {
 		exec.shutdownNow();
 	}
 
-	public void close(){
-		exec.close();
+	public Event addEvent(Event e){
+		Response r = ClientBuilder.newClient(new ClientConfig())
+				.target(server).path("api/v1/events")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.post(Entity.json(e));
+
+		if (r.getStatus() == 200){
+			return r.readEntity(Event.class);
+		} else {
+			throw new RuntimeException("Failed to add an event: " + e + r);
+		}
 	}
 }
