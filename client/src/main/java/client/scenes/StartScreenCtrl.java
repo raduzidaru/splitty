@@ -9,6 +9,7 @@ import client.utils.Translator;
 import commons.Event;
 import commons.Expense;
 import jakarta.inject.Inject;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -111,6 +112,15 @@ public class StartScreenCtrl implements Initializable {
                 "Creation Date Ascending", "Creation Date Descending",
                 "Last Activity Ascending", "Last Activity Descending"));
         displayInViewList();
+
+        // Remove event from list when delete
+        server.registerForMessage("/topic/deleteEvent", Event.class,
+                e -> {
+                    Platform.runLater(() -> {
+                        recentlyViewed.remove(e);
+                        displayInViewList();
+                    });
+                });
     }
 
     public void createEvent(){
@@ -221,12 +231,13 @@ public class StartScreenCtrl implements Initializable {
 
     private void sortTitleDescending() {
         recentlyViewed.sort(Comparator.comparing(
-                (Event event) -> event.getTitle()).reversed());
+                (Event event) -> event.getTitle().toLowerCase()).reversed());
         displayInViewList();
     }
 
     private void sortTitleAscending() {
-        recentlyViewed.sort(Comparator.comparing((Event event) -> event.getTitle()));
+        recentlyViewed.sort(Comparator.comparing(
+                (Event event) -> event.getTitle().toLowerCase()));
         displayInViewList();
     }
 
@@ -251,6 +262,7 @@ public class StartScreenCtrl implements Initializable {
     public void displayInViewList() {
         List<EventComponent> components = new LinkedList<>();
         for (Event event : this.recentlyViewed) {
+            System.out.print(event.getTitle() + " ");
             components.add(new EventComponent(mainCtrl, server).setEvent(event));
         }
         container.getChildren().setAll(components);

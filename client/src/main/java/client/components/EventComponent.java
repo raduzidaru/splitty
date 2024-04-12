@@ -85,7 +85,7 @@ public class EventComponent extends BasicComponent {
 
     public void delete(){
         System.out.println("you deleted this event haha");
-        server.deleteEvent(event.getId());
+        server.deleteEvent(event);
     }
 
     public void backup(){
