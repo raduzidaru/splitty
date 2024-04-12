@@ -26,7 +26,10 @@ public class Expense {
             fetch = FetchType.EAGER)
     private List<Debt> debts = new LinkedList<>();
     @ManyToOne(cascade = CascadeType.MERGE)
-    @JoinColumn(name = "event_id", nullable = false)
+    @JoinColumn(name = "event_id", nullable = false, foreignKey =
+        // Fuck you JPA
+        @ForeignKey(value = ConstraintMode.CONSTRAINT, foreignKeyDefinition =
+                "FOREIGN KEY (event_id) REFERENCES EVENT(id) ON DELETE CASCADE"))
     private Event event;
 
     /**
