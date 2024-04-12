@@ -235,8 +235,18 @@ public class ServerUtils {
 				.get(new GenericType<List<Event>>() {});
 	}
 
-	public void deleteEvent(Event event){
-		send("/app/deleteEvent", event);
+	public boolean deleteEvent(long id){
+		Response r =  ClientBuilder.newClient(new ClientConfig())
+				.target(server).path("api/v1/events/" + id)
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.delete();
+
+		if (r.getStatus() == 200){
+			return r.readEntity(Boolean.class);
+		} else {
+			throw new RuntimeException("Deletion failed");
+		}
 	}
 
 	private static ExecutorService exec = Executors.newSingleThreadExecutor();

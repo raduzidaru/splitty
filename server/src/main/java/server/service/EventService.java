@@ -78,7 +78,6 @@ public class EventService {
     }
 
     //does not work yet due to "Referential integrity constraint violation"
-    @Transactional
     public void deleteEvent(long eventId) {
         if (!repo.existsById(eventId)) {
             throw new ResponseStatusException(
