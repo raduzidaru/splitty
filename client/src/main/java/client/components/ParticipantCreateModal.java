@@ -57,7 +57,6 @@ public class ParticipantCreateModal extends Modal {
 
     public void submit() {
         User user = new User(nameInput.getText(), mailInput.getText());
-        eventOverviewCtrl.updateUsers(user);
         BankDetails bankDetails = new BankDetails(
                 user.getName(), ibanInput.getText(), bicInput.getText());
         user.setBankDetails(bankDetails);

@@ -131,6 +131,11 @@ public class EventOverviewCtrl implements Initializable {
     }
     public void addUser(User u){
         users.add(u);
+        event.addParticipant(u);
+    }
+    public void removeUser(User u) {
+        users.remove(u);
+        event.removeParticipant(u);
     }
 
     public Event getEvent() {
@@ -143,6 +148,10 @@ public class EventOverviewCtrl implements Initializable {
 
     public void addExpense(Expense e){
         expenses.add(e);
+    }
+
+    public void removeExpense(Expense e) {
+        expenses.remove(e);
     }
 
     public void back(){

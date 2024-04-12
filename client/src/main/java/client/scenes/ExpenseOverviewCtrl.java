@@ -152,7 +152,7 @@ public class ExpenseOverviewCtrl implements Initializable{
             }
         }
         server.send("/app/" + event.getId() + "/expenses", newExpense);
-        eventCtrl.addExpense(newExpense);
+//        eventCtrl.addExpense(newExpense);
         mainCtrl.showEventOverview(event);
     }
 
@@ -196,15 +196,7 @@ public class ExpenseOverviewCtrl implements Initializable{
             titleTextBox.setText(expense.getTitle());
             amountTextBox.setText(String.valueOf(expense.getAmount()));
             whoPaidComboBox.setValue(expense.getPayer());
-            if (expense.getDebts() != null
-                    && !expense.getDebts().isEmpty()) {
-                splitEqualBox.setSelected(true);
-                isSplitEqualChecked = true;
-            } else {
-                splitEqualBox.setSelected(false);
-                isSplitEqualChecked = false;
-            }
-
+            isSplitEqualChecked = true;
             this.expense = expense;
         } else {
             addButton.textProperty().bind(
@@ -215,8 +207,7 @@ public class ExpenseOverviewCtrl implements Initializable{
             titleTextBox.setText("");
             amountTextBox.setText("");
             whoPaidComboBox.setValue(null);
-            splitEqualBox.setSelected(false);
-            isSplitEqualChecked = false;
+            isSplitEqualChecked = true;
             this.expense = null;
         }
     }

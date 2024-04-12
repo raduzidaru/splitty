@@ -101,6 +101,7 @@ public class EventParticipantsCtrl implements Initializable {
                             }
                         }
                     });
+                    this.eventCtrl.removeUser(u);
                 });
         server.registerForMessage("/topic/invite", Event.class,
                 e -> {
