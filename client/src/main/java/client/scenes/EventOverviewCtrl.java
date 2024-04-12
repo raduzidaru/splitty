@@ -9,6 +9,7 @@ import commons.Event;
 import commons.Expense;
 import commons.User;
 import jakarta.inject.Inject;
+import javafx.application.Platform;
 import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -149,6 +150,7 @@ public class EventOverviewCtrl implements Initializable {
             startScreenCtrl.updateEventList(event);
             startScreenCtrl.displayInViewList();
             mainCtrl.showStartScreen();
+            stop();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -226,7 +228,7 @@ public class EventOverviewCtrl implements Initializable {
             VBox parent = (VBox) textField.getParent();
             parent.getChildren().remove(textField);
             parent.getChildren().add(title);
-            server.editEventTitle(this.event.getId(), title.getText());
+            server.editEventTitle(this.event.getId(), event);
         });
         VBox parent = (VBox) title.getParent();
         parent.getChildren().remove(title);
@@ -247,9 +249,19 @@ public class EventOverviewCtrl implements Initializable {
             expensesCtrl.expenseSetup();
             this.initializedEvents.add(event.getId());
         }
+        server.registerEventForUpdates(event.getId(), e -> {
+            Platform.runLater(() -> {
+                event.setTitle(e.getTitle());
+                title.setText(e.getTitle());
+            });
+        });
     }
 
     public void openProfile() {
         mainCtrl.createModal(new ProfileModal(mainCtrl, server, configReader));
+    }
+
+    public void stop(){
+        server.stop();
     }
 }

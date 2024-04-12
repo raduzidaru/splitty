@@ -71,9 +71,9 @@ public class EventService {
     }
 
     @Transactional
-    public Event updateEvent(long eventId, String title){
+    public Event updateEvent(long eventId, Event updatedEvent){
         Event event = getById(eventId);
-        if (title != null) event.setTitle(title);
+        if (updatedEvent.getTitle() != null) event.setTitle(updatedEvent.getTitle());
         return event;
     }
 

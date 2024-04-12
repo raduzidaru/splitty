@@ -21,6 +21,8 @@ import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON_TYPE;
 import java.lang.reflect.Type;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
 import commons.Event;
@@ -125,13 +127,12 @@ public class ServerUtils {
 				.put(Entity.entity(expense, APPLICATION_JSON_TYPE), Expense.class);
 	}
 
-	public void editEventTitle(Long eventId, String newTitle) {
+	public void editEventTitle(Long eventId, Event updatedEvent) {
 		ClientBuilder.newClient(new ClientConfig())
 				.target(server).path("api/v1/events/" + eventId)
-				.queryParam("title", newTitle)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
-				.put(Entity.text(""));
+				.put(Entity.entity(updatedEvent, APPLICATION_JSON_TYPE), Event.class);
 	}
 
 	private StompSession connect(String url) {
@@ -246,6 +247,32 @@ public class ServerUtils {
 		} else {
 			throw new RuntimeException("Deletion failed");
 		}
+	}
+
+	private static ExecutorService exec = Executors.newSingleThreadExecutor();
+
+	public void registerEventForUpdates(Long eventId, Consumer<Event> consumer){
+		if (exec.isShutdown()){
+			exec = Executors.newSingleThreadExecutor();
+		}
+		exec.submit(() -> {
+			while (!Thread.interrupted()){
+				var res = ClientBuilder.newClient(new ClientConfig()) //
+						.target(server).path("api/v1/events/" + eventId + "/updates")
+						.request(APPLICATION_JSON)
+						.accept(APPLICATION_JSON)
+						.get(Response.class);
+				if (res.getStatus() == 204){
+					continue;
+				}
+				var e = res.readEntity(Event.class);
+				consumer.accept(e);
+			}
+		});
+	}
+
+	public void stop(){
+		exec.shutdownNow();
 	}
 
 	public Event addEvent(Event e){

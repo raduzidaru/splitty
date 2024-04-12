@@ -338,4 +338,7 @@ public class MainCtrl {
         eventListCtrl.displayInViewList();
         setScene(eventList, "eventList.scene");
     }
+    public void stopEventThread(){
+        eventOverviewCtrl.stop();
+    }
 }
