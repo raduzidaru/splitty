@@ -43,6 +43,8 @@ public class ParticipantDetailsCtrl implements Initializable {
     private Button backButton;
     @FXML
     private Button removeButton;
+    @FXML
+    private Button editParticipantButton;
 
     @Inject
     public ParticipantDetailsCtrl(ServerUtils server,
@@ -69,6 +71,8 @@ public class ParticipantDetailsCtrl implements Initializable {
                 translator.getBinding("common.back"));
         removeButton.textProperty().bind(
                 translator.getBinding("common.remove"));
+        editParticipantButton.textProperty().bind(
+                translator.getBinding("common.edit"));
     }
 
     public Event getEvent() {
@@ -107,5 +111,9 @@ public class ParticipantDetailsCtrl implements Initializable {
             server.send("/app/" + getEvent().getId() + "/removeUser",user.getId());
             mainCtrl.showEventOverview(getEvent());
         }
+    }
+
+    public void editParticipant() {
+        mainCtrl.editParticipant(getEvent(), user);
     }
 }

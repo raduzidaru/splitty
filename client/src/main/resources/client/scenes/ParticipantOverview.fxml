@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: e8e8e8;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.ParticipantOverviewCtrl">
+    <children>
+      <VBox layoutX="80.0" layoutY="70.0" prefHeight="300.0" prefWidth="500.0">
+         <children>
+            <HBox prefHeight="40.0" prefWidth="400.0">
+               <children>
+                    <Label fx:id="usernameLabel" prefWidth="150.0" text="Name?">
+                        <font>
+                            <Font name="Gill Sans MT" size="18.0" />
+                        </font>
+                  </Label>
+                  <TextField fx:id="usernameTextBox" accessibleText="What is the username of the user?" />
+               </children>
+            </HBox>
+            <HBox prefHeight="40.0" prefWidth="400.0">
+               <children>
+                    <Label fx:id="emailLabel" prefWidth="150.0" text="Email address?">
+                        <font>
+                            <Font name="Gill Sans MT" size="18.0" />
+                        </font>
+                  </Label>
+                    <TextField fx:id="emailTextBox" accessibleText="What did this expense pay for?" />
+               </children>
+            </HBox>
+            <HBox prefHeight="40.0" prefWidth="400.0">
+               <children>
+                    <Label fx:id="holderLabel" prefWidth="150.0" text="Account Holder?">
+                        <font>
+                            <Font name="Gill Sans MT" size="18.0" />
+                        </font>
+                  </Label>
+                    <TextField fx:id="holderTextBox" accessibleText="How much did the expense cost?" />
+               </children>
+            </HBox>
+            <HBox prefHeight="40.0" prefWidth="400.0">
+               <children>
+                  <Label fx:id="ibanLabel" prefWidth="150.0" text="IBAN?">
+                     <font>
+                        <Font name="Gill Sans MT" size="18.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="ibanTextBox" accessibleText="What did this expense pay for?" />
+               </children>
+            </HBox>
+            <HBox prefHeight="40.0" prefWidth="400.0">
+               <children>
+                  <Label fx:id="bicLabel" prefWidth="150.0" text="BIC?">
+                     <font>
+                        <Font name="Gill Sans MT" size="18.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="bicTextBox" accessibleText="What did this expense pay for?" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+        <Button fx:id="editButton" layoutX="423.0" layoutY="312.0" mnemonicParsing="false" onAction="#editParticipant" prefHeight="41.0" prefWidth="99.0" style="-fx-background-color: #45b814; -fx-background-radius: 8;" text="Edit">
+            <font>
+                <Font name="Gill Sans MT" size="12.0" />
+            </font>
+            <graphic>
+                <ImageView fitHeight="30.0" fitWidth="46.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@/client/images/accept-circular-button-outline.png" />
+                    </image>
+                </ImageView>
+            </graphic></Button>
+        <Button fx:id="abortButton" layoutX="151.0" layoutY="313.0" mnemonicParsing="false" onAction="#abortButtonClicked" prefHeight="41.0" prefWidth="109.0" style="-fx-background-color: d4371c; -fx-background-radius: 8;" text="Cancel">
+            <graphic>
+                <ImageView fitHeight="33.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@/client/images/cancel.png" />
+                    </image>
+                </ImageView>
+            </graphic>
+            <font>
+                <Font name="Gill Sans MT" size="12.0" />
+            </font></Button>
+        <Pane prefHeight="49.0" prefWidth="676.0" style="-fx-background-color: FFFFFF;">
+            <padding>
+                <Insets left="10.0" right="10.0" />
+            </padding>
+            <children>
+                <Label fx:id="titleLabel" layoutX="264.0" layoutY="10.0" text="Edit Participant">
+                    <font>
+                        <Font name="Gill Sans MT Bold" size="24.0" />
+                    </font>
+                </Label>
+                <Label layoutX="14.0" layoutY="4.0" text="Splitty">
+                    <font>
+                        <Font name="Tw Cen MT" size="36.0" />
+                    </font>
+                </Label>
+            </children>
+        </Pane>
+    </children>
+</AnchorPane>
