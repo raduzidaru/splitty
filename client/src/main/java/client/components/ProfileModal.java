@@ -10,8 +10,15 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
+import javafx.stage.FileChooser;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.Optional;
 
 public class ProfileModal extends Modal {
     private final MainCtrl mainCtrl;
@@ -30,6 +37,8 @@ public class ProfileModal extends Modal {
     private Label currencyLabel;
     @FXML
     private ComboBox<Currency> currencyBox;
+    @FXML
+    private Button downloadTemplateButton;
     @FXML
     private Button saveButton;
     private LanguageBox languageBox;
@@ -73,6 +82,8 @@ public class ProfileModal extends Modal {
                 translator.getBinding("profileModal.languageLabel"));
         currencyLabel.textProperty().bind(
                 translator.getBinding("profileModal.currencyLabel"));
+        downloadTemplateButton.textProperty().bind(
+                translator.getBinding("profileModal.downloadTemplateButton"));
         saveButton.textProperty().bind(
                 translator.getBinding("profileModal.saveButton"));
     }
@@ -96,6 +107,27 @@ public class ProfileModal extends Modal {
                 }
             };
         });
+    }
+
+    public void downloadLanguageTemplate() {
+        Translator translator = mainCtrl.getTranslator();
+
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle(translator.translate("common.save"));
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Resource Bundle", "*.properties"));
+        File file = fileChooser.showSaveDialog(mainCtrl.getPrimaryStage());
+        // This also warns the user when you attempt to overwrite
+
+        try {
+            Path inPath = Paths.get("client/src/main/resources/messages_en.properties");
+            Path outPath = file.toPath();
+            System.out.println(inPath.toAbsolutePath());
+            System.out.println(outPath.toAbsolutePath());
+            Files.copy(inPath, outPath, StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void saveAndClose() {
