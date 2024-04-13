@@ -22,6 +22,7 @@ class EventOverviewCtrlTest {
 
     private EventOverviewCtrl eventOverviewCtrl;
     private StartScreenCtrl startScreenCtrl;
+    private EventListCtrl eventListCtrl;
     @Mock
     private ServerUtils serverUtils;
     @Mock
@@ -38,7 +39,7 @@ class EventOverviewCtrlTest {
     void setUp() {
         MockitoAnnotations.openMocks(this);
         eventOverviewCtrl = new EventOverviewCtrl(serverUtils,mainCtrl,startScreenCtrl,
-                configReader, translator);
+                configReader, translator, eventListCtrl);
 
         user1 = new User("user1", "mail1");
 
