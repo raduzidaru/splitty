@@ -150,7 +150,6 @@ public class StartScreenCtrl implements Initializable {
             }
 
             recentlyViewed.add(event);
-            EventListCtrl.addEventToList(event);
             displayInViewList();
             mainCtrl.showEventOverview(event);
             joinEventInput.setText("");
