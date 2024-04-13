@@ -33,7 +33,7 @@
                             <Font name="Gill Sans MT" size="18.0" />
                         </font>
                   </Label>
-                    <TextField fx:id="emailTextBox" accessibleText="What did this expense pay for?" />
+                    <TextField fx:id="emailTextBox" accessibleText="What is the email address?" />
                </children>
             </HBox>
             <HBox prefHeight="40.0" prefWidth="400.0">
@@ -43,7 +43,7 @@
                             <Font name="Gill Sans MT" size="18.0" />
                         </font>
                   </Label>
-                    <TextField fx:id="holderTextBox" accessibleText="How much did the expense cost?" />
+                    <TextField fx:id="holderTextBox" accessibleText="Who is the account holder?" />
                </children>
             </HBox>
             <HBox prefHeight="40.0" prefWidth="400.0">
@@ -53,7 +53,7 @@
                         <Font name="Gill Sans MT" size="18.0" />
                      </font>
                   </Label>
-                  <TextField fx:id="ibanTextBox" accessibleText="What did this expense pay for?" />
+                  <TextField fx:id="ibanTextBox" accessibleText="What is your IBAN?" />
                </children>
             </HBox>
             <HBox prefHeight="40.0" prefWidth="400.0">
@@ -63,7 +63,7 @@
                         <Font name="Gill Sans MT" size="18.0" />
                      </font>
                   </Label>
-                  <TextField fx:id="bicTextBox" accessibleText="What did this expense pay for?" />
+                  <TextField fx:id="bicTextBox" accessibleText="What is your BIC?" />
                </children>
             </HBox>
          </children>
