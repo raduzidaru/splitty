@@ -75,17 +75,19 @@ public class EventOverviewCtrl implements Initializable {
     private AnchorPane statisticsPane;
 
     private StartScreenCtrl startScreenCtrl;
+    private EventListCtrl eventListCtrl;
 
     @Inject
     public EventOverviewCtrl(ServerUtils server, MainCtrl mainCtrl,
                              StartScreenCtrl startScreenCtrl,
                              ConfigReader configReader,
-                             Translator translator) {
+                             Translator translator, EventListCtrl eventListCtrl) {
         this.startScreenCtrl = startScreenCtrl;
         this.server = server;
         this.mainCtrl = mainCtrl;
         this.configReader = configReader;
         this.translator = translator;
+        this.eventListCtrl = eventListCtrl;
         this.initializedEvents = new HashSet<>();
     }
 
@@ -158,6 +160,7 @@ public class EventOverviewCtrl implements Initializable {
         try {
             startScreenCtrl.updateEventList(event);
             startScreenCtrl.displayInViewList();
+            eventListCtrl.updateEventList(event);
             mainCtrl.showStartScreen();
             stop();
         } catch (Exception e) {
