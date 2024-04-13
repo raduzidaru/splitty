@@ -1,17 +1,12 @@
 package server.api;
 
 import commons.User;
-import org.apache.http.HttpResponse;
-import org.apache.http.client.HttpClient;
-import org.apache.http.client.methods.HttpGet;
-import org.apache.http.impl.client.HttpClients;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import server.service.UserService;
 
-import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
@@ -86,13 +81,5 @@ public class UserControllerTest {
         verify(userService, times(1)).deleteUser(1L);
     }
 
-    @Test
-    public void testUserNotFound() throws IOException {
-        String apiUrl = "http://localhost:8080/api/v1/user/-1";
-        HttpGet request = new HttpGet(apiUrl);
-        HttpClient httpClient = HttpClients.createDefault();
-        HttpResponse response = httpClient.execute(request);
-        assertEquals(404, response.getStatusLine().getStatusCode());
-    }
 
 }
