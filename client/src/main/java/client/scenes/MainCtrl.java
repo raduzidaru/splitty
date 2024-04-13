@@ -19,6 +19,7 @@ import client.MyFXML;
 import client.components.Modal;
 import client.utils.ConfigReader;
 import client.utils.Language;
+import client.utils.ServerUtils;
 import client.utils.Translator;
 import commons.Event;
 import commons.Expense;
@@ -35,6 +36,7 @@ import javafx.stage.Stage;
 public class MainCtrl {
     private Stage primaryStage;
     private MyFXML loader;
+    private ServerUtils serverUtils;
     private Translator translator;
     private ConfigReader configReader;
 
@@ -76,17 +78,12 @@ public class MainCtrl {
         this.primaryStage = primaryStage;
         this.loader = fxml;
 
+        this.serverUtils = loader.getInjector().getInstance(ServerUtils.class);
         this.translator = loader.getInjector().getInstance(Translator.class);
         this.configReader = loader.getInjector().getInstance(ConfigReader.class);
 
-        if (configReader.getLanguage().equals("dutch")) {
-            this.translator.setLanguage(Language.NL, configReader);
-        } else if (configReader.getLanguage().equals("english")) {
-            this.translator.setLanguage(Language.EN, configReader);
-        } else {
-            this.translator.setLanguage(Language.EN, configReader);
-            configReader.setLanguage("English");
-        }
+        // Config needs to be loaded first so that a websocket gets opened
+        loadConfig();
 
         loadScenes();
 
@@ -103,6 +100,22 @@ public class MainCtrl {
 
         showLoginScene();
         primaryStage.show();
+    }
+
+    public void loadConfig() {
+        serverUtils.setServer(configReader.getServerUrl());
+        serverUtils.setWsServer(configReader.getWebsocketUrl());
+
+        String userLanguage = configReader.getLanguage();
+        switch (userLanguage) {
+            case "dutch" -> translator.setLanguage(Language.NL, configReader);
+            case "english" -> translator.setLanguage(Language.EN, configReader);
+            default -> {
+                System.out.println("Unknown language: " + userLanguage);
+                translator.setLanguage(Language.EN, configReader);
+                configReader.setLanguage("English");
+            }
+        }
     }
 
     private void loadScenes() {
@@ -330,7 +343,6 @@ public class MainCtrl {
     }
 
     public void showLoginScene(){
-        loginCtrl.setConfig();
         setScene(loginScreen, "loginScreen.scene");
     }
 
