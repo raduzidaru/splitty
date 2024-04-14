@@ -141,7 +141,7 @@ public class ExpenseOverviewCtrl implements Initializable{
 
     public void createNewExpense(String expenseTitle, double expenseAmount, User payer) {
         // Creating new expense
-        Expense newExpense = new Expense(expenseTitle, expenseAmount, payer, event);
+        Expense newExpense = new Expense(expenseTitle, expenseAmount, payer);
         if (isSplitEqualChecked) {
             newExpense.setOwingUsers(event.getUsers());
             for (Debt debt: newExpense.getDebts()) {
@@ -152,7 +152,7 @@ public class ExpenseOverviewCtrl implements Initializable{
             }
         }
         server.send("/app/" + event.getId() + "/expenses", newExpense);
-//        eventCtrl.addExpense(newExpense);
+        eventCtrl.addExpense(newExpense);
         mainCtrl.showEventOverview(event);
     }
 

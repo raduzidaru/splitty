@@ -38,8 +38,8 @@ public class ExpenseControllerTest {
         event1 = new Event("event_1");
         event2 = new Event("event_2");
 
-        expense1 = new Expense("expense_1", 15.5, user1, event1);
-        expense2 = new Expense("expense_2", 0.55, user2, event1);
+        expense1 = new Expense("expense_1", 15.5, user1);
+        expense2 = new Expense("expense_2", 0.55, user2);
     }
 
     @Test
@@ -61,7 +61,7 @@ public class ExpenseControllerTest {
     @Test
     public void modifyExpense(){
         Long id1 = event1.getId();
-        Expense newExpense = new Expense("new_title", 13.7, expense1.getPayer(), event1);
+        Expense newExpense = new Expense("new_title", 13.7, expense1.getPayer());
         when(expenseService.editExpense(id1, expense1.getId(), newExpense)).thenReturn(newExpense);
 
         Expense result = expenseController.editExpense(id1, expense1.getId(), newExpense);

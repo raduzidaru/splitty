@@ -104,7 +104,7 @@ public class ParticipantDetailsCtrl implements Initializable {
 
         if (confirmButton.isPresent() && confirmButton.get() == ButtonType.OK) {
 
-            server.send("/app/" + getEvent().getId() + "/removeUser",user.getId());
+            server.send("/app/" + getEvent().getId() + "/removeUser", user.getId());
             mainCtrl.showEventOverview(getEvent());
         }
     }

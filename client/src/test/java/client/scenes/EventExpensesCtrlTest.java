@@ -37,9 +37,10 @@ class EventExpensesCtrlTest {
                 translator);
 
         user1 = new User("user1", "mail1");
-        event1 = new Event("event1", user1);
+        event1 = new Event("event1");
+        event1.addParticipant(user1);
         event1.setId(1L);
-        expense1 = new Expense("expense1", 2.0d, user1, event1);
+        expense1 = new Expense("expense1", 2.0d, user1);
 
         when(eventOverviewCtrl.getEvent()).thenReturn(event1);
         when(eventOverviewCtrl.getExpenses()).thenReturn(Arrays.asList(expense1));

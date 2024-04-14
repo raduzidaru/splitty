@@ -18,27 +18,31 @@ class EventTest {
 
     @Test
     void constructorTest(){
-        Event event = new Event("Trip", SOME_USER);
+        Event event = new Event("Trip");
+        event.addParticipant(SOME_USER);
         Optional<User> participant = event.addParticipant(ANOTHER_USER);
         assertNotNull(event);
     }
 
     @Test
     void getTitle() {
-        Event event = new Event("Trip",SOME_USER);
+        Event event = new Event("Trip");
+        event.addParticipant(SOME_USER);
         assertEquals("Trip",event.getTitle());
     }
 
     @Test
     void setTitle() {
-        Event event = new Event("Trip",SOME_USER);
+        Event event = new Event("Trip");
+        event.addParticipant(SOME_USER);
         event.setTitle("Cinema");
         assertEquals("Cinema",event.getTitle());
     }
 
     @Test
     void addParticipants() {
-        Event event = new Event("Trip",SOME_USER);
+        Event event = new Event("Trip");
+        event.addParticipant(SOME_USER);
         event.addParticipant(ANOTHER_USER);
         LinkedList<User> participants = new LinkedList<>();
         participants.add(SOME_USER);
@@ -48,7 +52,8 @@ class EventTest {
 
     @Test
     void removeParticipant() {
-        Event event = new Event("Trip",SOME_USER);
+        Event event = new Event("Trip");
+        event.addParticipant(SOME_USER);
         event.addParticipant(ANOTHER_USER);
 
         assertTrue(event.removeParticipant(ANOTHER_USER));
@@ -63,7 +68,8 @@ class EventTest {
 
     @Test
     void getInviteCode() {
-        Event event = new Event("Trip",SOME_USER);
+        Event event = new Event("Trip");
+        event.addParticipant(SOME_USER);
         System.out.println(event.getInviteCode());
     }
 
@@ -75,7 +81,8 @@ class EventTest {
 
     @Test
     void joinEvent() {
-        Event event = new Event("Trip",SOME_USER);
+        Event event = new Event("Trip");
+        event.addParticipant(SOME_USER);
 
         LinkedList<Object> participants = new LinkedList<>();
         participants.add(SOME_USER);

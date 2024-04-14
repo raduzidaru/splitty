@@ -48,9 +48,11 @@ class EventJsonRestTest {
         User user1 = new User("user1", "mail1");
         User user2 = new User("user2", "mail2");
 
-        event1 = new Event("event1", user1);
+        event1 = new Event("event1");
+        event1.addParticipant(user1);
         event1.addParticipant(user2);
-        event2 = new Event("event2", user2);
+        event2 = new Event("event2");
+        event2.addParticipant(user2);
 
         List<Event> events = Arrays.asList(event1, event2);
         ObjectMapper mapper = new ObjectMapper();

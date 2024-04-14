@@ -11,7 +11,7 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
-    @Column(nullable = false, unique = true)
+    @Column(nullable = true)
     private String email;
     @Column(nullable = false)
     private String name;
@@ -25,6 +25,10 @@ public class User {
     public User(String name, String email) {
         this.name = name;
         this.email = email;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public Long getId() {

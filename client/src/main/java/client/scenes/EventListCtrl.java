@@ -7,7 +7,10 @@ import client.utils.ConfigReader;
 import client.utils.ServerUtils;
 import client.utils.Translator;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import commons.Debt;
 import commons.Event;
+import commons.Expense;
+import commons.User;
 import jakarta.inject.Inject;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -25,6 +28,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 import java.util.ResourceBundle;
 
 public class EventListCtrl implements Initializable {
@@ -120,7 +124,45 @@ public class EventListCtrl implements Initializable {
         ObjectMapper mapper = new ObjectMapper(); // does this count as using jackson directly?
         try {
             Event e = mapper.readValue(selectedFile, Event.class);
-            server.addEvent(e);
+
+            // so what is this mess, you may ask
+            // well, come and listen to my tale:
+            // had to remove id's from the import json
+            // otherwise there'd be problems trying to persist
+            // detached entities. No problem so far
+            // new issue: now need to persist transient entities
+            // that's bad (this basically says that the payer
+            // and debtor should refer to actual users but they
+            // have null ids - which is bad).
+            // So i go through all of them and set them
+            // to the newly persisted user (that has an id! also, this isn't efficient)
+            // of the same name (I assume names are unique,
+            // but this is not implemented yet!)
+            // TODO alongside throwing a runtime error, there should be some user alert
+            List<Expense> expenses = e.getExpenses();
+            e.resetExpenses();
+            e = server.addEvent(e);
+
+            for (Expense ex: expenses){
+                Optional<User> u = e.findParticipantByName(ex.getPayer().getName());
+                if (u.isPresent()) ex.setPayer(u.get());
+                else {
+                    server.deleteEvent(e);
+                    throw new RuntimeException("invalid import");
+                }
+
+                for (Debt d: ex.getDebts()){
+                    Optional<User> user = e.findParticipantByName(d.getUser().getName());
+                    if (u.isPresent()) d.setUser(user.get());
+                    else {
+                        server.deleteEvent(e);
+                        throw new RuntimeException("invalid import");
+                    }
+                }
+
+                server.addExpense(e.getId(), ex);
+            }
+
             displayInViewList();
         } catch (IOException e){
             System.out.println(e);

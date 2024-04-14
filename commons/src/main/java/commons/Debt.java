@@ -11,7 +11,7 @@ public class Debt {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @ManyToOne(cascade = CascadeType.MERGE)
+    @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
@@ -22,7 +22,19 @@ public class Debt {
 
     }
 
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public Debt(User user) {
+        this.user = user;
+    }
+
+    public void setUser(User user){
         this.user = user;
     }
 
