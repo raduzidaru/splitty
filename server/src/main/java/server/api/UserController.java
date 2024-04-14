@@ -3,6 +3,7 @@ package server.api;
 
 import commons.User;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.messaging.handler.annotation.DestinationVariable;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -69,6 +70,11 @@ public class UserController {
         return u;
     }
 
+    @MessageMapping("{event_id}/editUser")
+    @SendTo("/topic/{event_id}/editUser")
+    public User addMessageEdit(@DestinationVariable("event_id")Long eventId, User user) {
+        return updateUser(user.getId(), user);
+    }
 }
 
 

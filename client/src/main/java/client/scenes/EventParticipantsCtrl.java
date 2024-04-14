@@ -109,6 +109,27 @@ public class EventParticipantsCtrl implements Initializable {
                         inviteField.setText(e.getInviteCode());
                     });
                 });
+        server.registerForMessage("/topic/" + this.eventCtrl.getEvent().getId() +
+                        "/editUser", User.class,
+                u -> {
+                    Platform.runLater(() -> {
+                        Iterator<Node> iterator = container.getChildren().iterator();
+                        while (iterator.hasNext()) {
+                            Node node = iterator.next();
+                            ParticipantComponent participantComponent =
+                                    (ParticipantComponent) node;
+                            if (participantComponent.getUser().getId().equals(u.getId())) {
+                                iterator.remove();
+                            }
+                        }
+                        ParticipantComponent item = new ParticipantComponent();
+                        item.setUser(mainCtrl, eventCtrl, u);
+                        container.getChildren().add(item);
+
+                    });
+                    eventCtrl.removeUserById(u.getId());
+                    eventCtrl.addUser(u);
+                });
     }
 
     public Event getEvent() {

@@ -331,6 +331,7 @@ public class MainCtrl {
     }
 
     public void showExpenseDetails(Expense expense){
+        expenseDetailsCtrl.setup();
         expenseDetailsCtrl.setData(expense);
         setScene(expenseDetails, "expenseDetails.scene");
     }
@@ -346,6 +347,7 @@ public class MainCtrl {
     }
 
     public void showParticipantDetails(User user){
+        participantDetailsCtrl.setup();
         participantDetailsCtrl.loadContents(user);
         setScene(participantDetails, "participantDetails.scene");
     }

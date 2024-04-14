@@ -1,15 +1,19 @@
 package client.scenes;
 
+import client.components.ExpenseComponent;
 import client.utils.ServerUtils;
 import client.utils.Translator;
 import commons.Expense;
 import jakarta.inject.Inject;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.control.*;
 
 import java.net.URL;
 import java.text.DecimalFormat;
+import java.util.Iterator;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
@@ -125,5 +129,15 @@ public class ExpenseDetailsCtrl implements Initializable {
         } else {
             mainCtrl.showExpenseDetails(expense);
         }
+    }
+
+    public void setup(){
+        server.registerForMessage("/topic/" + eventCtrl.getEvent().getId() + "/expenseEdit",
+                Expense.class,
+                e -> {
+                    Platform.runLater(() -> {
+                        setData(e);
+                    });
+                });
     }
 }
