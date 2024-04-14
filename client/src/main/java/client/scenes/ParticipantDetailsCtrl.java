@@ -24,7 +24,6 @@ public class ParticipantDetailsCtrl implements Initializable {
     private final EventOverviewCtrl eventCtrl;
     private final Translator translator;
     private User user;
-    private double share;
     private double totalPaid;
     private static final DecimalFormat df = new DecimalFormat("0.00");
 
@@ -35,8 +34,10 @@ public class ParticipantDetailsCtrl implements Initializable {
     @FXML
     private Label bankDetails;
     @FXML
-    private Label shareLabel;
+    private Label share;
 
+    @FXML
+    private Label shareLabel;
     @FXML
     private Label header;
     @FXML
@@ -75,6 +76,8 @@ public class ParticipantDetailsCtrl implements Initializable {
                 translator.getBinding("common.back"));
         removeButton.textProperty().bind(
                 translator.getBinding("common.remove"));
+        shareLabel.textProperty().bind(
+                translator.getBinding("participantDetails.share"));
     }
 
     public Event getEvent() {
@@ -101,11 +104,11 @@ public class ParticipantDetailsCtrl implements Initializable {
         String formattedResult;
         if (eventCtrl.getTotalAmount() == 0){
             formattedResult = String.format("%.2f", 0.0);
-            shareLabel.setText(String.valueOf(formattedResult) + "%");
+            share.setText(String.valueOf(formattedResult) + "%");
         } else {
             result = (result / eventCtrl.getTotalAmount()) * 100;
             formattedResult = String.format("%.2f", result);
-            shareLabel.setText(String.valueOf(formattedResult) + "%");
+            share.setText(String.valueOf(formattedResult) + "%");
         }
     }
 
