@@ -86,20 +86,6 @@ public class EventServiceTest {
         verify(eventRepository, times(1)).findById(1L);
     }
 
-//    @Test
-//    public void testUpdateEvent() {
-//        Event event1 = new Event("event1");
-//        event1.setId(1L);
-//        when(eventRepository.findById(1L)).thenReturn(Optional.of(event1));
-//        when(eventService.getById(1L)).thenReturn(event1);
-//        event1.setTitle("event2");
-//        when(eventService.updateEvent(1L,"event2")).thenReturn(event1);
-//
-//        Event result = eventService.updateEvent(1L,"event2");
-//
-//        assertEquals(event1, result);
-//    }
-
     @Test
     public void testDeleteEvent() {
         Event event1 = new Event("event1");
@@ -112,21 +98,5 @@ public class EventServiceTest {
         verify(eventRepository, times(1)).existsById(1L);
         verify(eventRepository, times(1)).deleteById(1L);
     }
-
-//    @Test
-//    public void testAddParticipant() {
-//        Event event1 = new Event("event1");
-//        User user1 = new User("user1","mail1");
-//
-//        when(eventRepository.findById(1L)).thenReturn(Optional.of(event1));
-//        when(userService.getUserById(1L)).thenReturn(user1);
-//
-//        when(eventService.addParticipant(1L, 1L)).thenReturn(event1);
-//        event1.addParticipant(user1);
-//        Event result = eventService.addParticipant(1L, 1L);
-//
-//        assertEquals(event1, result);
-//    }
-
 
 }
