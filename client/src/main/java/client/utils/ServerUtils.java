@@ -20,6 +20,7 @@ import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON_TYPE;
 
 import java.lang.reflect.Type;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -28,6 +29,7 @@ import java.util.function.Consumer;
 import commons.Event;
 import commons.Expense;
 import commons.User;
+import jakarta.ws.rs.NotFoundException;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.Form;
@@ -90,12 +92,16 @@ public class ServerUtils {
 				.post(Entity.entity(expense, APPLICATION_JSON_TYPE), Expense.class);
 	}
 
-	public Event getEventByInviteCode(String inviteCode){
-		return ClientBuilder.newClient(new ClientConfig())
-				.target(server).path("api/v1/events/invite/" + inviteCode)
-				.request(APPLICATION_JSON)
-				.accept(APPLICATION_JSON)
-				.get(new GenericType<Event>(){});
+	public Optional<Event> getEventByInviteCode(String inviteCode){
+		try {
+			return Optional.of(ClientBuilder.newClient(new ClientConfig())
+					.target(server).path("api/v1/events/invite/" + inviteCode)
+					.request(APPLICATION_JSON)
+					.accept(APPLICATION_JSON)
+					.get(new GenericType<Event>(){}));
+		} catch (NotFoundException e) {
+			return Optional.empty();
+		}
 	}
 
 	public Event createEvent(String title){
@@ -117,14 +123,6 @@ public class ServerUtils {
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.put(Entity.entity(Event.class, APPLICATION_JSON_TYPE), Event.class);
-	}
-
-	public Expense editExpense(Long eventId, Long expenseId, Expense expense) {
-		return ClientBuilder.newClient(new ClientConfig())
-				.target(server).path("api/v1/events/" + eventId + "/expenses/" + expenseId)
-				.request(APPLICATION_JSON)
-				.accept(APPLICATION_JSON)
-				.put(Entity.entity(expense, APPLICATION_JSON_TYPE), Expense.class);
 	}
 
 	public void editEventTitle(Long eventId, Event updatedEvent) {
@@ -188,43 +186,6 @@ public class ServerUtils {
 			System.err.println("Error: " + res.getStatus());
 			throw new RuntimeException("Authentication response failure");
 		}
-	}
-
-	public User getUserByName(String username){
-		List<User> users =  ClientBuilder.newClient(new ClientConfig())
-				.target(server).path("api/v1/users")
-				.request()
-				.get(new GenericType<List<User>>() {});
-
-		if (users != null){
-			for (User u: users){
-				if (u != null && u.getName().equals(username)){
-					return u;
-				}
-			}
-		}
-
-		return null;
-	}
-
-	public User createUser(User user){
-		return ClientBuilder.newClient(new ClientConfig())
-				.target(server).path("api/v1/users")
-				.request(APPLICATION_JSON)
-				.accept(APPLICATION_JSON)
-				.post(Entity.entity(user, APPLICATION_JSON_TYPE), User.class);
-	}
-
-	public void saveUser(User user){
-		if (user == null || user.getId() == null) {
-			throw new IllegalArgumentException("User needs to be created first");
-		}
-
-		ClientBuilder.newClient(new ClientConfig())
-				.target(server).path("api/v1/users/" + user.getId())
-				.request(APPLICATION_JSON)
-				.accept(APPLICATION_JSON)
-				.put(Entity.entity(user, APPLICATION_JSON_TYPE), User.class);
 	}
 
 	public List<Event> getEvents(){

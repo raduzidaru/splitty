@@ -18,7 +18,7 @@ public class StatisticsCtrl implements Initializable {
     private final MainCtrl mainCtrl;
     private final EventOverviewCtrl eventCtrl;
     private final Translator translator;
-    double totalCostDouble;
+    private double totalCostDouble;
 
     @FXML
     private Label totalCost;
@@ -45,6 +45,10 @@ public class StatisticsCtrl implements Initializable {
 
     public Event getEvent() {
         return eventCtrl.getEvent();
+    }
+
+    public double getTotalCostDouble() {
+        return totalCostDouble;
     }
 
     public void loadContents() {

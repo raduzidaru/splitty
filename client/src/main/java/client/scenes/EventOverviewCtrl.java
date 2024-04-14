@@ -17,12 +17,9 @@ import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
-import javafx.scene.effect.Reflection;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Rectangle;
 
 import java.net.URL;
 import java.util.*;
@@ -58,8 +55,6 @@ public class EventOverviewCtrl implements Initializable {
     private Button backButton;
     @FXML
     private Button editButton;
-    @FXML
-    private ImageView profilePicture;
 
     @FXML
     private AnchorPane languageBoxMarker;
@@ -75,17 +70,19 @@ public class EventOverviewCtrl implements Initializable {
     private AnchorPane statisticsPane;
 
     private StartScreenCtrl startScreenCtrl;
+    private EventListCtrl eventListCtrl;
 
     @Inject
     public EventOverviewCtrl(ServerUtils server, MainCtrl mainCtrl,
                              StartScreenCtrl startScreenCtrl,
                              ConfigReader configReader,
-                             Translator translator) {
+                             Translator translator, EventListCtrl eventListCtrl) {
         this.startScreenCtrl = startScreenCtrl;
         this.server = server;
         this.mainCtrl = mainCtrl;
         this.configReader = configReader;
         this.translator = translator;
+        this.eventListCtrl = eventListCtrl;
         this.initializedEvents = new HashSet<>();
     }
 
@@ -108,13 +105,6 @@ public class EventOverviewCtrl implements Initializable {
 
         languageBox = new LanguageBox(mainCtrl, configReader);
         languageBoxMarker.getChildren().setAll(languageBox);
-
-        // Add circular image mask to icon
-        Rectangle mask = new Rectangle(profilePicture.getFitWidth(), profilePicture.getFitHeight());
-        mask.setArcHeight(100);
-        mask.setArcWidth(100);
-        mask.setEffect(new Reflection());
-        profilePicture.setClip(mask);
 
         // Add language bindings
         participantsButton.textProperty().bind(
@@ -154,10 +144,19 @@ public class EventOverviewCtrl implements Initializable {
         expenses.remove(e);
     }
 
+    public void removeExpenseById(Long expenseId) {
+        for (Expense e : expenses){
+            if (e.getId().equals(expenseId)){
+                removeExpense(e);
+            }
+        }
+    }
+
     public void back(){
         try {
             startScreenCtrl.updateEventList(event);
             startScreenCtrl.displayInViewList();
+            eventListCtrl.updateEventList(event);
             mainCtrl.showStartScreen();
             stop();
         } catch (Exception e) {
@@ -272,5 +271,9 @@ public class EventOverviewCtrl implements Initializable {
 
     public void stop(){
         server.stop();
+    }
+
+    public double getTotalAmount() {
+        return statisticsCtrl.getTotalCostDouble();
     }
 }

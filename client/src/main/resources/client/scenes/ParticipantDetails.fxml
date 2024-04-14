@@ -81,6 +81,23 @@
                   </Label>
                </children>
             </HBox>
+            <HBox prefHeight="58.0" prefWidth="541.0">
+               <children>
+                  <Label fx:id="shareLabel" prefHeight="58.0" prefWidth="89.0" text="Share:" wrapText="true">
+                     <font>
+                        <Font name="Gill Sans MT Bold" size="24.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="share" prefHeight="58.0" prefWidth="446.0" text="share">
+                     <font>
+                        <Font name="Gill Sans MT Bold" size="24.0" />
+                     </font>
+                     <padding>
+                        <Insets left="20.0" />
+                     </padding>
+                  </Label>
+               </children>
+            </HBox>
          </children>
       </VBox>
       <Button fx:id="backButton" accessibleText="Back to all events" layoutX="24.0" layoutY="395.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#back" prefHeight="30.0" prefWidth="98.0" text="Back ">

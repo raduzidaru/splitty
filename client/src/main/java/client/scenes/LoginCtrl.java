@@ -37,6 +37,13 @@ public class LoginCtrl implements Initializable {
     @FXML
     private Button loginButton;
 
+    @FXML
+    private Label details1;
+    @FXML
+    private Label details2;
+    @FXML
+    private Label details3;
+
     @Inject
     public LoginCtrl(MainCtrl mainCtrl, ServerUtils serverUtils,
                      Translator translator, ConfigReader configReader){
@@ -54,6 +61,8 @@ public class LoginCtrl implements Initializable {
             translator.setLanguage(Language.NL, configReader);
         } else if (userLanguage.equals("english")) {
             translator.setLanguage(Language.EN, configReader);
+        } else if (userLanguage.equals("romanian")){
+            translator.setLanguage(Language.RO, configReader);
         } else {
             translator.setLanguage(Language.EN, configReader);
             configReader.setLanguage("English");
@@ -69,6 +78,9 @@ public class LoginCtrl implements Initializable {
         headerLabel.textProperty().bind(translator.getBinding("login.header"));
         passwordLabel.textProperty().bind(translator.getBinding("login.password"));
         loginButton.textProperty().bind(translator.getBinding("login.login"));
+        details1.textProperty().bind(translator.getBinding("login.details1"));
+        details2.textProperty().bind(translator.getBinding("login.details2"));
+        details3.textProperty().bind(translator.getBinding("login.details3"));
     }
 
     public void login(){

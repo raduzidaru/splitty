@@ -85,8 +85,18 @@ public class MainCtrl {
         this.translator = loader.getInjector().getInstance(Translator.class);
         this.configReader = loader.getInjector().getInstance(ConfigReader.class);
 
-        // Config needs to be loaded first so that a websocket gets opened
         loadConfig();
+
+        if (configReader.getLanguage().equals("dutch")) {
+            this.translator.setLanguage(Language.NL, configReader);
+        } else if (configReader.getLanguage().equals("english")) {
+            this.translator.setLanguage(Language.EN, configReader);
+        } else if (configReader.getLanguage().equals("romanian")){
+            this.translator.setLanguage(Language.RO, configReader);
+        } else {
+            this.translator.setLanguage(Language.EN, configReader);
+            configReader.setLanguage("English");
+        }
 
         loadScenes();
 
@@ -355,7 +365,7 @@ public class MainCtrl {
     }
 
     public void showAllEvents(){
-        eventListCtrl.displayInViewList();
+        eventListCtrl.displayInViewList(true);
         setScene(eventList, "eventList.scene");
     }
 

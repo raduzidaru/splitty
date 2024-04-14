@@ -13,23 +13,18 @@ import commons.Expense;
 import commons.User;
 import jakarta.inject.Inject;
 import javafx.application.Platform;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
-import javafx.scene.effect.Reflection;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.FileChooser;
 
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Optional;
-import java.util.ResourceBundle;
+import java.util.*;
 
 public class EventListCtrl implements Initializable {
     private final ServerUtils server;
@@ -49,11 +44,12 @@ public class EventListCtrl implements Initializable {
     @FXML
     private Button importButton;
     @FXML
-    private ImageView profilePicture;
+    private ComboBox<String> sortEventsComboBox;
 
     @FXML
     private AnchorPane languageBoxMarker;
     private LanguageBox languageBox;
+    private static List<Event> allEvents = new LinkedList<>();
 
     @Inject
     public EventListCtrl(ServerUtils server, MainCtrl mainCtrl,
@@ -69,8 +65,6 @@ public class EventListCtrl implements Initializable {
         languageBox = new LanguageBox(mainCtrl, configReader);
         languageBoxMarker.getChildren().setAll(languageBox);
 
-        displayInViewList();
-
         headerLabel.textProperty().bind(
                 translator.getBinding("eventList.headerLabel"));
         myEventsLabel.textProperty().bind(
@@ -80,27 +74,118 @@ public class EventListCtrl implements Initializable {
         importButton.textProperty().bind(
                 translator.getBinding("eventList.importButton"));
 
-        // Add circular image mask to icon
-        Rectangle mask = new Rectangle(profilePicture.getFitWidth(), profilePicture.getFitHeight());
-        mask.setArcHeight(100);
-        mask.setArcWidth(100);
-        mask.setEffect(new Reflection());
-        profilePicture.setClip(mask);
-
         // Remove event from list when deleted
         server.registerForMessage("/topic/deleteEvent", Event.class,
                 e -> {
-                    Platform.runLater(this::displayInViewList);
+                    Platform.runLater(() -> displayInViewList(true));
                 });
+
+        sortEventsComboBox.setItems(FXCollections.observableArrayList(
+                "Title Ascending", "Title Descending",
+                "Creation Date Ascending", "Creation Date Descending",
+                "Last Activity Ascending", "Last Activity Descending"));
+
+        displayInViewList(true);
     }
 
-    public void displayInViewList() {
+    public void eventSortHandler(){
+        switch(sortEventsComboBox.getValue()){
+            case "Title Ascending":
+                sortTitleAscending();
+                break;
+            case "Title Descending":
+                sortTitleDescending();
+                break;
+            case "Creation Date Ascending":
+                sortCreationDateAscending();
+                break;
+            case "Creation Date Descending":
+                sortCreationDateDescending();
+                break;
+            case "Last Activity Ascending":
+                sortLastActivityAscending();
+                break;
+            case "Last Activity Descending":
+                sortLastActivityDescending();
+                break;
+        }
+    }
+
+    private void sortLastActivityDescending() {
+        allEvents.sort(Comparator.comparing(this::lastActivity));
+        displayInViewList(false);
+    }
+
+    private void sortLastActivityAscending() {
+        allEvents.sort(Comparator.comparing(this::lastActivity).reversed());
+        displayInViewList(false);
+    }
+
+    private void sortCreationDateDescending() {
+        allEvents.sort(Comparator.comparing(
+                (Event event) -> event.getLastUpdated()).reversed());
+        displayInViewList(false);
+    }
+
+    private void sortCreationDateAscending() {
+        allEvents.sort(Comparator.comparing(
+                (Event event) -> event.getLastUpdated()));
+        displayInViewList(false);
+    }
+
+    private void sortTitleDescending() {
+        allEvents.sort(Comparator.comparing(
+                (Event event) -> event.getTitle()).reversed());
+        displayInViewList(false);
+    }
+
+    private void sortTitleAscending() {
+        allEvents.sort(Comparator.comparing((Event event) -> event.getTitle()));
+        displayInViewList(false);
+    }
+
+    public void displayInViewList(boolean doFetch) {
+        if (doFetch) allEvents = server.getEvents();
         List<EventComponent> components = new LinkedList<>();
-        for (Event event : server.getEvents()) {
+        for (Event event : allEvents) {
             components.add(new EventComponent(mainCtrl, server).setEvent(event));
         }
 
         container.getChildren().setAll(components);
+    }
+
+    public static void addEventToList(Event event){
+        allEvents.addLast(event);
+    }
+
+    public void updateEventList(Event event){
+        String inviteCode = event.getInviteCode();
+        for (Event e : allEvents){
+            if (e.getInviteCode().equals(inviteCode)){
+                allEvents.remove(e);
+                break;
+            }
+        }
+        allEvents.addFirst(event);
+    }
+
+
+    private Date lastActivity(Event event){
+        List<Date> dates = new ArrayList<>();
+        dates.add(event.getLastUpdated());
+
+        List<Expense> expenses = server.getExpenses(event.getId());
+        for (Expense expense : expenses){
+            dates.add(expense.getLastUpdated());
+        }
+
+        Date mostRecentDate = dates.getFirst();
+        for (Date date : dates){
+            if (date.after(mostRecentDate)){
+                mostRecentDate = date;
+            }
+        }
+        return mostRecentDate;
     }
 
     public void openProfile() {
@@ -163,7 +248,7 @@ public class EventListCtrl implements Initializable {
                 server.addExpense(e.getId(), ex);
             }
 
-            displayInViewList();
+            displayInViewList(true);
         } catch (IOException e){
             System.out.println(e);
         }
