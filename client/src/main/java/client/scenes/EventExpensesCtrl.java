@@ -135,10 +135,10 @@ public class EventExpensesCtrl implements Initializable {
                         ExpenseComponent item = new ExpenseComponent();
                         item.setExpense(mainCtrl, e);
                         container.getChildren().add(item);
-                        eventCtrl.removeExpenseById(e.getId());
-                        eventCtrl.addExpense(e);
-                    });
 
+                    });
+                    eventCtrl.removeExpenseById(e.getId());
+                    eventCtrl.addExpense(e);
 
                 });
     }

@@ -4,6 +4,7 @@ import client.utils.ServerUtils;
 import client.utils.Translator;
 import commons.Expense;
 import jakarta.inject.Inject;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
@@ -125,5 +126,15 @@ public class ExpenseDetailsCtrl implements Initializable {
         } else {
             mainCtrl.showExpenseDetails(expense);
         }
+    }
+
+    public void setup(){
+        server.registerForMessage("/topic/" + eventCtrl.getEvent().getId() + "/expenseEdit",
+                Expense.class,
+                e -> {
+                    Platform.runLater(() -> {
+                        setData(e);
+                    });
+                });
     }
 }

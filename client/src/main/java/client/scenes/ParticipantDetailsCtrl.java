@@ -6,6 +6,7 @@ import commons.Event;
 import commons.Expense;
 import commons.User;
 import jakarta.inject.Inject;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
@@ -139,5 +140,15 @@ public class ParticipantDetailsCtrl implements Initializable {
 
     public void editParticipant() {
         mainCtrl.editParticipant(getEvent(), user);
+    }
+
+    public void setup(){
+        server.registerForMessage("/topic/" + this.eventCtrl.getEvent().getId() +
+                        "/editUser", User.class,
+                u -> {
+                    Platform.runLater(() -> {
+                        loadContents(u);
+                    });
+                });
     }
 }

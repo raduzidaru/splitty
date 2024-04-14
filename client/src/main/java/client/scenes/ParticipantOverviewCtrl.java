@@ -141,7 +141,7 @@ public class ParticipantOverviewCtrl implements Initializable {
             }
             user.setName(usernameTextBox.getText());
             user.setEmail(emailTextBox.getText());
-            server.editUser(user.getId(), user);
+            server.send("/app/" + event.getId() + "/editUser",user);
             mainCtrl.showEventOverview(event);
         } else {
             mainCtrl.showParticipantDetails(user);
