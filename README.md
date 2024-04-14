@@ -10,6 +10,10 @@ Splitty is an app designed for users to manage group expenses.
 2. Build and run as many clients as you want:
     - `server/src/main/java/client/Main.java`
 
+### Config file
+
+There is a config file in the root directory, called `userconfig.properties`. In here, you can change the server address as well as the initial app language.
+
 ### Disabling persisting data
 
 By default, data is set to be persistent. To make data persist in memory only, go to `server/src/main/resources/application.properties` and comment/uncomment lines as described in the file.
