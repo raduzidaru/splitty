@@ -27,12 +27,12 @@ public class UserService {
     }
 
     public User createUser(User user) {
-        if (user.getEmail() == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "No email provided"
-            );
-        }
+//        if (user.getEmail() == null) {
+//            throw new ResponseStatusException(
+//                    HttpStatus.BAD_REQUEST,
+//                    "No email provided"
+//            );
+//        }
         if (user.getName() == null) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
@@ -40,12 +40,12 @@ public class UserService {
             );
         }
 
-        if (userRepository.existsByEmail(user.getEmail())) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "Email is already in use"
-            );
-        }
+//        if (userRepository.existsByEmail(user.getEmail())) {
+//            throw new ResponseStatusException(
+//                    HttpStatus.BAD_REQUEST,
+//                    "Email is already in use"
+//            );
+//        }
         userRepository.save(user);
         return user;
     }
