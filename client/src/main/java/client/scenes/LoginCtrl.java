@@ -61,6 +61,8 @@ public class LoginCtrl implements Initializable {
             translator.setLanguage(Language.NL, configReader);
         } else if (userLanguage.equals("english")) {
             translator.setLanguage(Language.EN, configReader);
+        } else if (userLanguage.equals("romanian")){
+            translator.setLanguage(Language.RO, configReader);
         } else {
             translator.setLanguage(Language.EN, configReader);
             configReader.setLanguage("English");
