@@ -74,6 +74,9 @@ public class MainCtrl {
     private EventListCtrl eventListCtrl;
     private Scene eventList;
 
+    private ParticipantOverviewCtrl participantOverviewCtrl;
+    private Scene participantOverview;
+
     public void initialize(Stage primaryStage, MyFXML fxml) {
         this.primaryStage = primaryStage;
         this.loader = fxml;
@@ -168,6 +171,11 @@ public class MainCtrl {
                 "client", "scenes", "EventList.fxml");
         this.eventListCtrl = eventList.getKey();
         this.eventList = new Scene(eventList.getValue());
+
+        var participantOverview = loader.loadPair(ParticipantOverviewCtrl.class,
+                "client", "scenes", "ParticipantOverview.fxml");
+        this.participantOverviewCtrl = participantOverview.getKey();
+        this.participantOverview = new Scene(participantOverview.getValue());
     }
 
     public Stage getPrimaryStage(){
@@ -350,6 +358,12 @@ public class MainCtrl {
         eventListCtrl.displayInViewList();
         setScene(eventList, "eventList.scene");
     }
+
+    public void editParticipant(Event event, User user){
+        participantOverviewCtrl.setEventData(event, user);
+        setScene(participantOverview, "participantOverview.scene");
+    }
+
     public void stopEventThread(){
         eventOverviewCtrl.stop();
     }

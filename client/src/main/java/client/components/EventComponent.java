@@ -121,9 +121,23 @@ public class EventComponent extends BasicComponent {
             // (thus removing it from the database)
             ObjectMapper mapper = new ObjectMapper();
             Long id = event.getId();
-            event.setId(null);
-            String json = mapper.writeValueAsString(event);
-            event.setId(id);
+
+            Event copy = server.getEventById(id);
+            copy.setId(null);
+            for (User u: copy.getUsers()){
+                u.setId(null);
+            }
+
+            for (Expense e: copy.getExpenses()){
+                e.setId(null);
+                e.getPayer().setId(null);
+                for (Debt d: e.getDebts()){
+                    d.setId(null);
+                    d.getUser().setId(null);
+                }
+            }
+
+            String json = mapper.writeValueAsString(copy);
 
             bos.write(json.getBytes());
             bos.flush();

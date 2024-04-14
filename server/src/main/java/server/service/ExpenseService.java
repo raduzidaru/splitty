@@ -28,7 +28,7 @@ public class ExpenseService {
     public ResponseEntity<List<Expense>> getExpenses(Long eventId, String tag){
         if (tag.isEmpty()) {
             if (eventRepo.existsById(eventId)) {
-                return ResponseEntity.ok(expenseRepo.findAllByEventId(eventId));
+                return ResponseEntity.ok(eventRepo.findById(eventId).get().getExpenses());
             }
 
             return ResponseEntity.badRequest().build();
@@ -72,8 +72,10 @@ public class ExpenseService {
     public Expense createExpense(Long eventId, Expense expense){
         Optional<Event> event = eventRepo.findById(eventId);
         if (event.isPresent()){
-            expense.setEvent(event.get());
-            return expenseRepo.save(expense);
+            Event e = event.get();
+            e.addExpense(expense);
+            eventRepo.save(e);
+            return expense;
         } else {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
@@ -82,7 +84,6 @@ public class ExpenseService {
         }
     }
 
-    // should this method return the new Expense?
     @Transactional
     public Expense editExpense(Long eventId, Long expenseId,
                                                Expense newExpense){
@@ -128,6 +129,7 @@ public class ExpenseService {
         return oldExpense;
     }
 
+    @Transactional
     public ResponseEntity<Expense> deleteExpense(Long eventId, Long expenseId){
         if (!eventRepo.existsById(eventId)){
             throw new ResponseStatusException(
@@ -143,8 +145,10 @@ public class ExpenseService {
                             "expense with id " + expenseId + " found"
             );
         }
+
+        Event event = eventRepo.findById(eventId).get();
         Optional<Expense> e = expenseRepo.findById(expenseId);
-        expenseRepo.deleteById(expenseId);
+        event.removeExpense(e.get());
         return ResponseEntity.ok(e.get());
     }
 }

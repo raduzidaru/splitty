@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import server.database.EventRepository;
 import server.database.UserRepository;
 
 import java.util.List;
@@ -16,10 +17,13 @@ import java.util.Optional;
 @Service
 public class UserService {
     private final UserRepository userRepository;
+    private final EventRepository eventRepository;
 
     @Autowired
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository,
+                       EventRepository eventRepository) {
         this.userRepository = userRepository;
+        this.eventRepository = eventRepository;
     }
 
     public List<User> getUsers() {
@@ -27,12 +31,12 @@ public class UserService {
     }
 
     public User createUser(User user) {
-        if (user.getEmail() == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "No email provided"
-            );
-        }
+//        if (user.getEmail() == null) {
+//            throw new ResponseStatusException(
+//                    HttpStatus.BAD_REQUEST,
+//                    "No email provided"
+//            );
+//        }
         if (user.getName() == null) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
@@ -40,12 +44,12 @@ public class UserService {
             );
         }
 
-        if (userRepository.existsByEmail(user.getEmail())) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "Email is already in use"
-            );
-        }
+//        if (userRepository.existsByEmail(user.getEmail())) {
+//            throw new ResponseStatusException(
+//                    HttpStatus.BAD_REQUEST,
+//                    "Email is already in use"
+//            );
+//        }
         userRepository.save(user);
         return user;
     }
@@ -103,6 +107,7 @@ public class UserService {
                     "No user exists with ID " + userId
             );
         }
+
         userRepository.deleteById(userId);
         return true;
     }

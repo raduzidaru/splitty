@@ -3,14 +3,13 @@ package commons;
 import java.security.SecureRandom;
 import java.util.*;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 @Entity
 @Table(name = "event")
-@JsonIgnoreProperties({ "expenses" })
+//@JsonIgnoreProperties({ "expenses" })
 public class Event{
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -19,16 +18,17 @@ public class Event{
     private String title;
     private String inviteCode;
     private Date lastUpdated;
-    @ManyToMany(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
-    @JoinTable(name = "participants",
-            joinColumns = @JoinColumn(name = "event_id"),
-            inverseJoinColumns = @JoinColumn(name = "user_id"))
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+//    @JoinTable(name = "participants",
+//            joinColumns = @JoinColumn(name = "event_id"),
+//            inverseJoinColumns = @JoinColumn(name = "user_id"))
     private List<User> users = new LinkedList<>();
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private List<Expense> expenses = new LinkedList<>();
 
-    public Event(String title, User creator) {
+    public Event(String title) {
         this.title = title;
         this.generateNewInviteCode(8);
-        this.addParticipant(creator);
         this.lastUpdated = new Date();
     }
 
@@ -36,12 +36,6 @@ public class Event{
     @SuppressWarnings("unused")
     public Event(){
         this.lastUpdated = new Date();
-    }
-
-    public Event(String title){
-        this.title = title;
-        this.lastUpdated = new Date();
-        this.generateNewInviteCode(8);
     }
 
     public static String generateRandomCode(int length) {
@@ -75,6 +69,30 @@ public class Event{
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+    public Optional<Expense> addExpense(Expense e) {
+        if (this.expenses.contains(e)) {
+            return Optional.empty();
+        }
+        this.expenses.add(e);
+        return Optional.of(e);
+    }
+
+    public boolean removeExpense(Expense e) {
+        return this.expenses.remove(e);
+    }
+
+    public void resetExpenses(){
+        expenses = new LinkedList<>();
+    }
+
+    public void setExpenses(List<Expense> expenses){
+        this.expenses = expenses;
+    }
+
+    public List<Expense> getExpenses(){
+        return expenses;
     }
 
     public Optional<User> addParticipant(User user) {
@@ -121,7 +139,14 @@ public class Event{
         return addParticipant(user);
     }
 
+    public Optional<User> findParticipantByName(String name){
+        for (User u: users){
+            if (u.getName().equals(name))
+                return Optional.of(u);
+        }
 
+        return Optional.empty();
+    }
 
     @Override
     public boolean equals(Object obj) {

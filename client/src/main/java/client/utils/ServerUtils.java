@@ -278,4 +278,12 @@ public class ServerUtils {
 			throw new RuntimeException("Failed to add an event: " + e + r);
 		}
 	}
+
+	public User editUser(Long userId, User user) {
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(server).path("/api/v1/users/" + userId)
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.put(Entity.entity(user, APPLICATION_JSON_TYPE), User.class);
+	}
 }

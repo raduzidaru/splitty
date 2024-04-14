@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test;
 
 class ExpenseTest {
     private Expense expense;
-    private Event event;
     private User p1;
     private static final User SOME_USER = new User("User 1", "mail1");
     private static final User ANOTHER_USER = new User("User 2", "mail2");
@@ -19,8 +18,7 @@ class ExpenseTest {
     @BeforeEach
     void setUp() {
         p1 = SOME_USER;
-        this.event = new Event("Trip", SOME_USER);
-        this.expense = new Expense("activity", 100.00, p1, event);
+        this.expense = new Expense("activity", 100.00, p1);
     }
 
     @Test
@@ -55,18 +53,6 @@ class ExpenseTest {
         User p2 = ANOTHER_USER;
         expense.setPayer(p2);
         assertEquals(p2, expense.getPayer());
-    }
-
-    @Test
-    void getEvent() {
-        assertEquals(event, expense.getEvent());
-    }
-
-    @Test
-    void setEvent() {
-        Event e1 = new Event("New event", new User("New user", "New mail"));
-        expense.setEvent(e1);
-        assertEquals(expense.getEvent(), e1);
     }
 
     @Test
@@ -116,13 +102,13 @@ class ExpenseTest {
 
     @Test
     void testEquals() {
-        Expense expense2 = new Expense("activity", 100.00, p1, expense.getEvent());
+        Expense expense2 = new Expense("activity", 100.00, p1);
         assertEquals(expense, expense2);
     }
 
     @Test
     void testHashCode() {
-        Expense expense2 = new Expense("activity", 100.00, p1, expense.getEvent());
+        Expense expense2 = new Expense("activity", 100.00, p1);
         assertEquals(expense.hashCode(), expense2.hashCode());
     }
 
