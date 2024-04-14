@@ -65,9 +65,11 @@ public class Expense {
     public double getAmount() {
         return amount;
     }
+
     public Date getLastUpdated(){
         return lastUpdated;
     }
+
     public void setLastUpdated(Date date){
         this.lastUpdated = date;
     }
