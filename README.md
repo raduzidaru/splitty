@@ -86,10 +86,10 @@ Below is a list of all features or design choices that we feel are worth highlig
 - **Scalability.** Try scaling the window!
 - **A select few translations are missing.** Good luck finding them though!
 - **A lot of tests are missing.** We've tried to include at least some of every type, see the implementation list below.
-- **Some No Live update.** Very few items don't update in real time and in such case a refresh of the scene should do the trick.
+- **Some No Live update.** Very few items don't update in real time and in such case going back out and back into the scene should do the trick.
 
-Below are the file locations where all implementations of technical requirements can be found:
-- Long-Polling Example: client/src/main/java/client/scenes/EventOverviewCtrl.java line 261, server/src/main/java/server/api/EventController.java line 75
-- Websockets Example: client/src/main/java/client/scenes/EventParticipantsCtrl.java line 76, setup() method
-- Multiple testing methods: server/src/test/java/server/api/EventJsonRestTest.java and server/src/test/java/server/api/EventControllerTest.java
+Below are some file locations where implementations of technical requirements can be found:
+- Long-Polling Example: `client/src/main/java/client/scenes/EventOverviewCtrl.java` line 261, server/src/main/java/server/api/EventController.java line 75
+- Websockets Example: `client/src/main/java/client/scenes/EventParticipantsCtrl.java` line 76, setup() method
+- Multiple testing methods: `server/src/test/java/server/api/EventJsonRestTest.java`, `server/src/test/java/server/api/EventControllerTest.java`
 ### We hope you enjoy using our application!
