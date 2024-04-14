@@ -123,6 +123,7 @@ public class MainCtrl {
         switch (userLanguage) {
             case "dutch" -> translator.setLanguage(Language.NL, configReader);
             case "english" -> translator.setLanguage(Language.EN, configReader);
+            case "romanian" -> translator.setLanguage(Language.RO, configReader);
             default -> {
                 System.out.println("Unknown language: " + userLanguage);
                 translator.setLanguage(Language.EN, configReader);
