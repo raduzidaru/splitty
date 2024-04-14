@@ -20,6 +20,7 @@ import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON_TYPE;
 
 import java.lang.reflect.Type;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -28,6 +29,7 @@ import java.util.function.Consumer;
 import commons.Event;
 import commons.Expense;
 import commons.User;
+import jakarta.ws.rs.NotFoundException;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.Form;
@@ -90,12 +92,16 @@ public class ServerUtils {
 				.post(Entity.entity(expense, APPLICATION_JSON_TYPE), Expense.class);
 	}
 
-	public Event getEventByInviteCode(String inviteCode){
-		return ClientBuilder.newClient(new ClientConfig())
-				.target(server).path("api/v1/events/invite/" + inviteCode)
-				.request(APPLICATION_JSON)
-				.accept(APPLICATION_JSON)
-				.get(new GenericType<Event>(){});
+	public Optional<Event> getEventByInviteCode(String inviteCode){
+		try {
+			return Optional.of(ClientBuilder.newClient(new ClientConfig())
+					.target(server).path("api/v1/events/invite/" + inviteCode)
+					.request(APPLICATION_JSON)
+					.accept(APPLICATION_JSON)
+					.get(new GenericType<Event>(){}));
+		} catch (NotFoundException e) {
+			return Optional.empty();
+		}
 	}
 
 	public Event createEvent(String title){

@@ -58,8 +58,6 @@ public class EventOverviewCtrl implements Initializable {
     private Button backButton;
     @FXML
     private Button editButton;
-    @FXML
-    private ImageView profilePicture;
 
     @FXML
     private AnchorPane languageBoxMarker;
@@ -110,13 +108,6 @@ public class EventOverviewCtrl implements Initializable {
 
         languageBox = new LanguageBox(mainCtrl, configReader);
         languageBoxMarker.getChildren().setAll(languageBox);
-
-        // Add circular image mask to icon
-        Rectangle mask = new Rectangle(profilePicture.getFitWidth(), profilePicture.getFitHeight());
-        mask.setArcHeight(100);
-        mask.setArcWidth(100);
-        mask.setEffect(new Reflection());
-        profilePicture.setClip(mask);
 
         // Add language bindings
         participantsButton.textProperty().bind(
