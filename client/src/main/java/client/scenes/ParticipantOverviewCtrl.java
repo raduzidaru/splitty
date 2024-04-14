@@ -102,14 +102,9 @@ public class ParticipantOverviewCtrl implements Initializable {
     public boolean emptyChecks() {
         boolean stop = false;
         String newUsername = usernameTextBox.getText();
-        String newEmail = emailTextBox.getText();
 
         if (newUsername.isEmpty()) {
             editParticipantAlert("participantOverview.error.nameRequired");
-            stop = true;
-        }
-        if (newEmail.isEmpty()) {
-            editParticipantAlert("participantOverview.error.emailRequired");
             stop = true;
         }
         if ((!bicTextBox.getText().isEmpty()
@@ -145,7 +140,7 @@ public class ParticipantOverviewCtrl implements Initializable {
                 user.setBankDetails(bankDetails);
             }
             user.setName(usernameTextBox.getText());
-            user.setEmail(usernameTextBox.getText());
+            user.setEmail(emailTextBox.getText());
             server.editUser(user.getId(), user);
             mainCtrl.showEventOverview(event);
         } else {
