@@ -33,10 +33,6 @@ public class EventConfig {
 
             e1.addExpense(ex1);
             e1.addExpense(ex2);
-
-            eventRepo.saveAll(List.of(e1, e2));
-
-            Optional<Event> e = eventRepo.findById(e1.getId());
         };
     }
 }
