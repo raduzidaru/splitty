@@ -46,6 +46,10 @@ public class Expense {
 
     }
 
+    public void addDebt(Debt d){
+        debts.add(d);
+    }
+
     public void removeDebt(Debt d){
         debts.remove(d);
     }

@@ -102,6 +102,11 @@ public class EventService {
                     "User is already participating in this event"
             );
         }
+
+        for (Expense e: event.getExpenses()){
+            e.addDebt(new Debt(user));
+        }
+
         return user;
     }
 
@@ -133,9 +138,7 @@ public class EventService {
                 }
             }
 
-            if (removed != null){
-                e.removeDebt(removed);
-            }
+            e.removeDebt(removed);
         }
 
         event.getExpenses().removeAll(expenses);
