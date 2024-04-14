@@ -1,8 +1,5 @@
 package server.Config;
 
-import java.util.List;
-import java.util.Optional;
-
 import commons.Event;
 import commons.Expense;
 import commons.User;
