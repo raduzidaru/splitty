@@ -17,7 +17,6 @@ public class UserControllerTest {
 
     @Mock
     private UserService userService;
-
     private UserController userController;
 
     private User user1;
@@ -81,5 +80,6 @@ public class UserControllerTest {
 
         verify(userService, times(1)).deleteUser(1L);
     }
+
 
 }
