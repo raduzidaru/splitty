@@ -90,9 +90,7 @@ public class EventComponent extends BasicComponent {
 
     public void backup(){
         DirectoryChooser chooser = new DirectoryChooser();
-        chooser.setTitle(mainCtrl.getTranslator()
-                                .getBinding("backup.directoryChooser.title")
-                                .getValue());
+        chooser.setTitle(mainCtrl.getTranslator().translate("backup.directoryChooser.title"));
 
         File defaultDirectory = new File(System.getProperty("user.dir"));
         chooser.setInitialDirectory(defaultDirectory);
