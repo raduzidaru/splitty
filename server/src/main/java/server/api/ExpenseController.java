@@ -79,6 +79,6 @@ public class ExpenseController {
     @MessageMapping("/{event2_id}/deleteExpense")
     @SendTo("/topic/{event2_id}/deleteExpense")
     public Expense addMessageDelete(@DestinationVariable("event2_id")Long eventId, Long expenseId){
-        return deleteExpense(eventId,expenseId).getBody();
+        return expenseService.deleteExpense(eventId, expenseId).getBody();
     }
 }

@@ -130,6 +130,7 @@ public class ExpenseService {
         return oldExpense;
     }
 
+    @Transactional
     public ResponseEntity<Expense> deleteExpense(Long eventId, Long expenseId){
         if (!eventRepo.existsById(eventId)){
             throw new ResponseStatusException(
@@ -145,8 +146,10 @@ public class ExpenseService {
                             "expense with id " + expenseId + " found"
             );
         }
+
+        Event event = eventRepo.findById(eventId).get();
         Optional<Expense> e = expenseRepo.findById(expenseId);
-        expenseRepo.deleteById(expenseId);
+        event.removeExpense(e.get());
         return ResponseEntity.ok(e.get());
     }
 }
