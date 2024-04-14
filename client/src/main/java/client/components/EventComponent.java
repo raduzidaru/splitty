@@ -51,10 +51,12 @@ public class EventComponent extends BasicComponent {
         backupButton.setOnAction((event) -> backup());
         if (!mainCtrl.getIsAdmin()){
             deleteButton.disarm();
+            deleteButton.setVisible(false);
             deleteButton.toBack();
             deleteButton.setText("");
 
             backupButton.disarm();
+            backupButton.setVisible(false);
             backupButton.toBack();
             backupButton.setText("");
         }

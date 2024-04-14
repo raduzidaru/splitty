@@ -14,11 +14,8 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
-import javafx.scene.effect.Reflection;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Rectangle;
 
 import java.net.URL;
 import java.util.*;
@@ -55,8 +52,6 @@ public class StartScreenCtrl implements Initializable {
     private Button joinEventButton;
     @FXML
     private ComboBox<String> sortEventsComboBox;
-    @FXML
-    private ImageView profilePicture;
 
     @FXML
     private AnchorPane languageBoxMarker;
@@ -103,13 +98,6 @@ public class StartScreenCtrl implements Initializable {
         joinEventButton.textProperty().bind(
                 translator.getBinding("startScreen.joinEventButton"));
 
-        // Add circular image mask to icon
-        Rectangle mask = new Rectangle(profilePicture.getFitWidth(), profilePicture.getFitHeight());
-        mask.setArcHeight(100);
-        mask.setArcWidth(100);
-        mask.setEffect(new Reflection());
-        profilePicture.setClip(mask);
-
         sortEventsComboBox.setItems(FXCollections.observableArrayList(
                 "Title Ascending", "Title Descending",
                 "Creation Date Ascending", "Creation Date Descending",
@@ -148,20 +136,25 @@ public class StartScreenCtrl implements Initializable {
     public void joinEvent(){
         try {
             String inputCode = joinEventInput.getText();
-            Event event = server.getEventByInviteCode(inputCode);
+            Optional<Event> event = server.getEventByInviteCode(inputCode);
+
+            if (event.isEmpty()) {
+                startScreenAlert("Unknown invite code");
+                return;
+            }
 
             // if event already exists,
             // don't duplicate it in the list, instead replace it
             for (Event e: recentlyViewed){
-                if (event.equals(e)){
+                if (event.get().equals(e)){
                     recentlyViewed.remove(e);
                     break;
                 }
             }
 
-            recentlyViewed.add(event);
+            recentlyViewed.add(event.get());
             displayInViewList();
-            mainCtrl.showEventOverview(event);
+            mainCtrl.showEventOverview(event.get());
             joinEventInput.setText("");
         } catch (Exception e){ //This needs to be changed to handle the 404 error
             e.printStackTrace();

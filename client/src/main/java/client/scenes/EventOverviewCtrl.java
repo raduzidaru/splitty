@@ -17,12 +17,9 @@ import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
-import javafx.scene.effect.Reflection;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Rectangle;
 
 import java.net.URL;
 import java.util.*;
@@ -58,8 +55,6 @@ public class EventOverviewCtrl implements Initializable {
     private Button backButton;
     @FXML
     private Button editButton;
-    @FXML
-    private ImageView profilePicture;
 
     @FXML
     private AnchorPane languageBoxMarker;
@@ -110,13 +105,6 @@ public class EventOverviewCtrl implements Initializable {
 
         languageBox = new LanguageBox(mainCtrl, configReader);
         languageBoxMarker.getChildren().setAll(languageBox);
-
-        // Add circular image mask to icon
-        Rectangle mask = new Rectangle(profilePicture.getFitWidth(), profilePicture.getFitHeight());
-        mask.setArcHeight(100);
-        mask.setArcWidth(100);
-        mask.setEffect(new Reflection());
-        profilePicture.setClip(mask);
 
         // Add language bindings
         participantsButton.textProperty().bind(
