@@ -55,7 +55,7 @@
       <ComboBox fx:id="whoPaidComboBox" accessibleText="Select the user who paid" layoutX="241.0" layoutY="102.0" prefWidth="150.0" />
       <TextField fx:id="titleTextBox" accessibleText="What did this expense pay for?" layoutX="241.0" layoutY="151.0" />
       <TextField fx:id="amountTextBox" accessibleText="How much did the expense cost?" layoutX="241.0" layoutY="202.0" />
-      <CheckBox fx:id="splitEqualBox" layoutX="119.0" layoutY="272.0" mnemonicParsing="false" onAction="#splitEqualChecked" text="Equally Between Everybody">
+      <CheckBox fx:id="splitEqualBox" selected="true" disable="true" layoutX="119.0" layoutY="272.0" mnemonicParsing="false" onAction="#splitEqualChecked" text="Equally Between Everybody">
          <font>
             <Font name="Gill Sans MT" size="12.0" />
          </font></CheckBox>

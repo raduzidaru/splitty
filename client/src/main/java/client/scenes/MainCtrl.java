@@ -16,13 +16,14 @@
 package client.scenes;
 
 import client.MyFXML;
+import client.components.Modal;
 import client.utils.ConfigReader;
 import client.utils.Language;
+import client.utils.ServerUtils;
 import client.utils.Translator;
 import commons.Event;
 import commons.Expense;
 import commons.User;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -35,6 +36,7 @@ import javafx.stage.Stage;
 public class MainCtrl {
     private Stage primaryStage;
     private MyFXML loader;
+    private ServerUtils serverUtils;
     private Translator translator;
     private ConfigReader configReader;
 
@@ -43,7 +45,7 @@ public class MainCtrl {
 
     private ModalWindowCtrl popupWindowCtrl;
     private Scene popupWindow;
-    private Parent activeModal;
+    private Modal activeModal;
 
     private LoginCtrl loginCtrl;
     private Scene loginScreen;
@@ -69,13 +71,18 @@ public class MainCtrl {
     private ParticipantDetailsCtrl participantDetailsCtrl;
     private Scene participantDetails;
 
+    private EventListCtrl eventListCtrl;
+    private Scene eventList;
 
     public void initialize(Stage primaryStage, MyFXML fxml) {
         this.primaryStage = primaryStage;
         this.loader = fxml;
 
+        this.serverUtils = loader.getInjector().getInstance(ServerUtils.class);
         this.translator = loader.getInjector().getInstance(Translator.class);
         this.configReader = loader.getInjector().getInstance(ConfigReader.class);
+
+        loadConfig();
 
         if (configReader.getLanguage().equals("dutch")) {
             this.translator.setLanguage(Language.NL, configReader);
@@ -103,6 +110,22 @@ public class MainCtrl {
 
         showLoginScene();
         primaryStage.show();
+    }
+
+    public void loadConfig() {
+        serverUtils.setServer(configReader.getServerUrl());
+        serverUtils.setWsServer(configReader.getWebsocketUrl());
+
+        String userLanguage = configReader.getLanguage();
+        switch (userLanguage) {
+            case "dutch" -> translator.setLanguage(Language.NL, configReader);
+            case "english" -> translator.setLanguage(Language.EN, configReader);
+            default -> {
+                System.out.println("Unknown language: " + userLanguage);
+                translator.setLanguage(Language.EN, configReader);
+                configReader.setLanguage("English");
+            }
+        }
     }
 
     private void loadScenes() {
@@ -150,6 +173,15 @@ public class MainCtrl {
                 "client", "scenes", "ParticipantDetails.fxml");
         this.participantDetailsCtrl = participantDetails.getKey();
         this.participantDetails = new Scene(participantDetails.getValue());
+
+        var eventList = loader.loadPair(EventListCtrl.class,
+                "client", "scenes", "EventList.fxml");
+        this.eventListCtrl = eventList.getKey();
+        this.eventList = new Scene(eventList.getValue());
+    }
+
+    public Stage getPrimaryStage(){
+        return this.primaryStage;
     }
 
     // Can't always be DI'd
@@ -178,21 +210,27 @@ public class MainCtrl {
         isAdmin = admin;
     }
 
-    public void createModal(AnchorPane component) {
+    public void createModal(Modal component) {
         closeModal();
 
         popupWindowCtrl.setBody(component);
-        activeModal = popupWindow.getRoot();
+        activeModal = component;
 
         AnchorPane root = (AnchorPane) primaryStage.getScene().getRoot();
-        root.getChildren().add(activeModal);
+        root.getChildren().add(popupWindow.getRoot());
+
+        // Invoke onShow method
+        component.onShow();
     }
 
     public boolean closeModal() {
         if (activeModal == null) return false;
         AnchorPane root = (AnchorPane) primaryStage.getScene().getRoot();
-        boolean result = root.getChildren().remove(activeModal);
+        boolean result = root.getChildren().remove(popupWindow.getRoot());
+
+        activeModal.onClose();
         activeModal = null;
+
         return result;
     }
 
@@ -260,6 +298,17 @@ public class MainCtrl {
                 }
             }
         });
+
+        this.eventList.addEventFilter(KeyEvent.KEY_PRESSED, new EventHandler<KeyEvent>() {
+            public void handle(KeyEvent ke) {
+                // escape goes back
+                if (ke.getCode() == KeyCode.ESCAPE) {
+                    System.out.println("Key Pressed: " + ke.getCode());
+                    eventListCtrl.back();
+                    ke.consume(); // <-- stops passing the event to next node
+                }
+            }
+        });
     }
 
     public void showContactDetails(Event event) {
@@ -304,7 +353,14 @@ public class MainCtrl {
     }
 
     public void showLoginScene(){
-        loginCtrl.setConfig();
         setScene(loginScreen, "loginScreen.scene");
+    }
+
+    public void showAllEvents(){
+        eventListCtrl.displayInViewList();
+        setScene(eventList, "eventList.scene");
+    }
+    public void stopEventThread(){
+        eventOverviewCtrl.stop();
     }
 }

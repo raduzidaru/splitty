@@ -21,6 +21,8 @@ import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON_TYPE;
 import java.lang.reflect.Type;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
 import commons.Event;
@@ -125,13 +127,12 @@ public class ServerUtils {
 				.put(Entity.entity(expense, APPLICATION_JSON_TYPE), Expense.class);
 	}
 
-	public void editEventTitle(Long eventId, String newTitle) {
+	public void editEventTitle(Long eventId, Event updatedEvent) {
 		ClientBuilder.newClient(new ClientConfig())
 				.target(server).path("api/v1/events/" + eventId)
-				.queryParam("title", newTitle)
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
-				.put(Entity.text(""));
+				.put(Entity.entity(updatedEvent, APPLICATION_JSON_TYPE), Event.class);
 	}
 
 	private StompSession connect(String url) {
@@ -149,8 +150,9 @@ public class ServerUtils {
 		throw new IllegalStateException();
 	}
 
-	public <T> void registerForMessage(String dest, Class<T> type, Consumer<T> consumer){
-		session.subscribe(dest, new StompFrameHandler() {
+	public <T> StompSession.Subscription registerForMessage(
+			String dest, Class<T> type, Consumer<T> consumer){
+		return session.subscribe(dest, new StompFrameHandler() {
 			@Override
 			public Type getPayloadType(StompHeaders headers) {
 				return type;
@@ -223,5 +225,57 @@ public class ServerUtils {
 				.request(APPLICATION_JSON)
 				.accept(APPLICATION_JSON)
 				.put(Entity.entity(user, APPLICATION_JSON_TYPE), User.class);
+	}
+
+	public List<Event> getEvents(){
+		return ClientBuilder.newClient(new ClientConfig())
+				.target("http://localhost:8080").path("/api/v1/events")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.get(new GenericType<List<Event>>() {});
+	}
+
+	public void deleteEvent(Event event){
+		send("/app/deleteEvent", event);
+	}
+
+	private static ExecutorService exec = Executors.newSingleThreadExecutor();
+
+	public void registerEventForUpdates(Long eventId, Consumer<Event> consumer){
+		if (exec.isShutdown()){
+			exec = Executors.newSingleThreadExecutor();
+		}
+		exec.submit(() -> {
+			while (!Thread.interrupted()){
+				var res = ClientBuilder.newClient(new ClientConfig()) //
+						.target(server).path("api/v1/events/" + eventId + "/updates")
+						.request(APPLICATION_JSON)
+						.accept(APPLICATION_JSON)
+						.get(Response.class);
+				if (res.getStatus() == 204){
+					continue;
+				}
+				var e = res.readEntity(Event.class);
+				consumer.accept(e);
+			}
+		});
+	}
+
+	public void stop(){
+		exec.shutdownNow();
+	}
+
+	public Event addEvent(Event e){
+		Response r = ClientBuilder.newClient(new ClientConfig())
+				.target(server).path("api/v1/events")
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.post(Entity.json(e));
+
+		if (r.getStatus() == 200){
+			return r.readEntity(Event.class);
+		} else {
+			throw new RuntimeException("Failed to add an event: " + e + r);
+		}
 	}
 }
