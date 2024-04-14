@@ -117,8 +117,29 @@ public class EventExpensesCtrl implements Initializable {
                                 break;
                             }
                         }
+                        this.eventCtrl.removeExpense(e);
                     });
-                    this.eventCtrl.removeExpense(e);
+                });
+        server.registerForMessage("/topic/" + this.getEvent().getId() + "/expenseEdit",
+                Expense.class,
+                e -> {
+                    Platform.runLater(() -> {
+                        Iterator<Node> iterator = container.getChildren().iterator();
+                        while (iterator.hasNext()) {
+                            Node node = iterator.next();
+                            ExpenseComponent expenseComponent = (ExpenseComponent) node;
+                            if (expenseComponent.getExpense().getId().equals(e.getId())) {
+                                iterator.remove();
+                            }
+                        }
+                        ExpenseComponent item = new ExpenseComponent();
+                        item.setExpense(mainCtrl, e);
+                        container.getChildren().add(item);
+                        eventCtrl.removeExpenseById(e.getId());
+                        eventCtrl.addExpense(e);
+                    });
+
+
                 });
     }
 }

@@ -81,4 +81,12 @@ public class ExpenseController {
     public Expense addMessageDelete(@DestinationVariable("event2_id")Long eventId, Long expenseId){
         return expenseService.deleteExpense(eventId, expenseId).getBody();
     }
+
+    @MessageMapping("/{event3_id}/expenseEdit/{expense_id}")
+    @SendTo("/topic/{event3_id}/expenseEdit")
+    public Expense addMessageEdit(@DestinationVariable("event3_id") Long eventId,
+                              @DestinationVariable("expense_id") Long expenseId,
+                              Expense e){ // the second parameter here causes trouble
+        return expenseService.editExpense(eventId, expenseId, e);
+    }
 }
