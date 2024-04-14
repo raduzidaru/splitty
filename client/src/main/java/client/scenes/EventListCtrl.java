@@ -7,7 +7,10 @@ import client.utils.ConfigReader;
 import client.utils.ServerUtils;
 import client.utils.Translator;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import commons.Debt;
 import commons.Event;
+import commons.Expense;
+import commons.User;
 import jakarta.inject.Inject;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -24,6 +27,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 import java.util.ResourceBundle;
 
 public class EventListCtrl implements Initializable {
@@ -113,7 +117,30 @@ public class EventListCtrl implements Initializable {
         ObjectMapper mapper = new ObjectMapper(); // does this count as using jackson directly?
         try {
             Event e = mapper.readValue(selectedFile, Event.class);
-            server.addEvent(e);
+            List<Expense> expenses = e.getExpenses();
+            e.resetExpenses();
+            e = server.addEvent(e);
+
+            for (Expense ex: expenses){
+                Optional<User> u = e.findParticipantByName(ex.getPayer().getName());
+                if (u.isPresent()) ex.setPayer(u.get());
+                else {
+                    server.deleteEvent(e.getId());
+                    throw new RuntimeException("invalid import");
+                }
+
+                for (Debt d: ex.getDebts()){
+                    Optional<User> user = e.findParticipantByName(d.getUser().getName());
+                    if (u.isPresent()) d.setUser(user.get());
+                    else {
+                        server.deleteEvent(e.getId());
+                        throw new RuntimeException("invalid import");
+                    }
+                }
+
+                server.addExpense(e.getId(), ex);
+            }
+
             displayInViewList();
         } catch (IOException e){
             System.out.println(e);

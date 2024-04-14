@@ -83,6 +83,14 @@ public class Event{
         return this.expenses.remove(e);
     }
 
+    public void resetExpenses(){
+        expenses = new LinkedList<>();
+    }
+
+    public void setExpenses(List<Expense> expenses){
+        this.expenses = expenses;
+    }
+
     public List<Expense> getExpenses(){
         return expenses;
     }
@@ -131,7 +139,14 @@ public class Event{
         return addParticipant(user);
     }
 
+    public Optional<User> findParticipantByName(String name){
+        for (User u: users){
+            if (u.getName().equals(name))
+                return Optional.of(u);
+        }
 
+        return Optional.empty();
+    }
 
     @Override
     public boolean equals(Object obj) {
