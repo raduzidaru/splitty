@@ -10,6 +10,10 @@ Splitty is an app designed for users to manage group expenses.
 2. Build and run as many clients as you want:
     - `server/src/main/java/client/Main.java`
 
+### Config file
+
+There is a config file in the root directory, called `userconfig.properties`. In here, you can change the server address as well as the initial app language.
+
 ### Disabling persisting data
 
 By default, data is set to be persistent. To make data persist in memory only, go to `server/src/main/resources/application.properties` and comment/uncomment lines as described in the file.
@@ -81,10 +85,6 @@ Below is a list of all features or design choices that we feel are worth highlig
 - **Editing the event title.** We are aware of an issue where you cannot exit out of the event title edit box without a keyboard.
 - **Scalability.** Try scaling the window!
 - **A select few translations are missing.** Good luck finding them though!
-- **A lot of tests are missing.** We've tried to include at least some of every type, see the implementation list below.
-
-Below are the file locations where all implementations of technical requirements can be found:
-- I don't know - `client/src/test/...`
-
+- **We don't have a lot of test coverage.** But we've at least included all types of tests! Plus, Ivar told us tests weren't important for this course anyway ;)
 
 ### We hope you enjoy using our application!
