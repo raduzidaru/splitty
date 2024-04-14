@@ -1,6 +1,5 @@
 package client.scenes;
 
-import client.components.ParticipantComponent;
 import client.utils.ServerUtils;
 import client.utils.Translator;
 import commons.Event;
@@ -10,7 +9,6 @@ import jakarta.inject.Inject;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
@@ -18,7 +16,6 @@ import javafx.scene.control.Label;
 
 import java.net.URL;
 import java.text.DecimalFormat;
-import java.util.Iterator;
 import java.util.Optional;
 import java.util.ResourceBundle;
 

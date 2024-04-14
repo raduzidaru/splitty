@@ -142,7 +142,7 @@ public class EventOverviewCtrl implements Initializable {
 
     public void removeUserById(Long userId) {
         for (User u: users){
-            if(u.getId().equals(userId)){
+            if (u.getId().equals(userId)){
                 users.remove(u);
                 event.removeParticipant(u);
             }
