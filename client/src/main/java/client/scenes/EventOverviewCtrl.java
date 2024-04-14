@@ -156,6 +156,14 @@ public class EventOverviewCtrl implements Initializable {
         expenses.remove(e);
     }
 
+    public void removeExpenseById(Long expenseId) {
+        for (Expense e : expenses){
+            if (e.getId().equals(expenseId)){
+                removeExpense(e);
+            }
+        }
+    }
+
     public void back(){
         try {
             startScreenCtrl.updateEventList(event);
