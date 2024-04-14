@@ -50,6 +50,8 @@ public class ParticipantDetailsCtrl implements Initializable {
     private Button backButton;
     @FXML
     private Button removeButton;
+    @FXML
+    private Button editParticipantButton;
 
     @Inject
     public ParticipantDetailsCtrl(ServerUtils server,
@@ -78,6 +80,8 @@ public class ParticipantDetailsCtrl implements Initializable {
                 translator.getBinding("common.remove"));
         shareLabel.textProperty().bind(
                 translator.getBinding("participantDetails.share"));
+        editParticipantButton.textProperty().bind(
+                translator.getBinding("common.edit"));
     }
 
     public Event getEvent() {
@@ -128,8 +132,12 @@ public class ParticipantDetailsCtrl implements Initializable {
 
         if (confirmButton.isPresent() && confirmButton.get() == ButtonType.OK) {
 
-            server.send("/app/" + getEvent().getId() + "/removeUser",user.getId());
+            server.send("/app/" + getEvent().getId() + "/removeUser", user.getId());
             mainCtrl.showEventOverview(getEvent());
         }
+    }
+
+    public void editParticipant() {
+        mainCtrl.editParticipant(getEvent(), user);
     }
 }

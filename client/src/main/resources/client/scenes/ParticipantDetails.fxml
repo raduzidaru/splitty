@@ -136,5 +136,23 @@
             </Label>
          </graphic>
       </Button>
+      <Button fx:id="editParticipantButton" accessibleText="Removes the participant from this event" layoutX="360.0" layoutY="395.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#editParticipant" prefHeight="30.0" prefWidth="150.0" text="Remove">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+         <padding>
+            <Insets top="-2.0" />
+         </padding>
+         <graphic>
+            <Label alignment="TOP_CENTER" prefHeight="26.0" prefWidth="25.0" style="-fx-font-size: 20;" styleClass="icon" text="">
+               <font>
+                  <Font size="20.0" />
+               </font>
+               <padding>
+                  <Insets bottom="2.0" />
+               </padding>
+            </Label>
+         </graphic>
+      </Button>
    </children>
 </AnchorPane>
