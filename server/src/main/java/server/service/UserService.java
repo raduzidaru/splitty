@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import server.database.EventRepository;
 import server.database.UserRepository;
 
 import java.util.List;
@@ -16,10 +17,13 @@ import java.util.Optional;
 @Service
 public class UserService {
     private final UserRepository userRepository;
+    private final EventRepository eventRepository;
 
     @Autowired
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository,
+                       EventRepository eventRepository) {
         this.userRepository = userRepository;
+        this.eventRepository = eventRepository;
     }
 
     public List<User> getUsers() {
@@ -103,6 +107,7 @@ public class UserService {
                     "No user exists with ID " + userId
             );
         }
+
         userRepository.deleteById(userId);
         return true;
     }

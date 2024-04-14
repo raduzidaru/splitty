@@ -153,7 +153,7 @@ public class EventController {
     @MessageMapping("/{event_id}/removeUser")
     @SendTo("/topic/{event_id}/removeUser")
     public User addMessage1(@DestinationVariable("event_id")Long eventId, Long userId){
-        return removeParticipant(eventId,userId);
+        return eventService.removeParticipant(eventId, userId);
     }
 
     @MessageMapping("/invite")

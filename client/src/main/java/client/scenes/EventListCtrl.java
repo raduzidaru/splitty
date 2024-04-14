@@ -117,6 +117,21 @@ public class EventListCtrl implements Initializable {
         ObjectMapper mapper = new ObjectMapper(); // does this count as using jackson directly?
         try {
             Event e = mapper.readValue(selectedFile, Event.class);
+
+            // so what is this mess, you may ask
+            // well, come and listen to my tale:
+            // had to remove id's from the import json
+            // otherwise there'd be problems trying to persist
+            // detached entities. No problem so far
+            // new issue: now need to persist transient entities
+            // that's bad (this basically says that the payer
+            // and debtor should refer to actual users but they
+            // have null ids - which is bad).
+            // So i go through all of them and set them
+            // to the newly persisted user (that has an id! also, this isn't efficient)
+            // of the same name (I assume names are unique,
+            // but this is not implemented yet!)
+            // TODO alongside throwing a runtime error, there should be some user alert
             List<Expense> expenses = e.getExpenses();
             e.resetExpenses();
             e = server.addEvent(e);

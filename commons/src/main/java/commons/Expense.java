@@ -46,6 +46,10 @@ public class Expense {
 
     }
 
+    public void removeDebt(Debt d){
+        debts.remove(d);
+    }
+
     public String getTitle() {
         return title;
     }

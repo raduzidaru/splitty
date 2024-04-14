@@ -84,7 +84,6 @@ public class ExpenseService {
         }
     }
 
-    // should this method return the new Expense?
     @Transactional
     public Expense editExpense(Long eventId, Long expenseId,
                                                Expense newExpense){

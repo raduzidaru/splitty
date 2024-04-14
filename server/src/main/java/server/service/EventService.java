@@ -1,9 +1,12 @@
 package server.service;
 
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 
+import commons.Debt;
 import commons.Event;
+import commons.Expense;
 import commons.User;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -116,6 +119,26 @@ public class EventService {
             );
         }
 
+        List<Expense> expenses = new LinkedList<>();
+        for (Expense e: event.getExpenses()){
+            if (e.getPayer().getName().equals(user.getName())){
+                expenses.add(e);
+            }
+
+            Debt removed = null;
+            for (Debt d: e.getDebts()){
+                if (d.getUser().getName().equals(user.getName())){
+                    removed = d;
+                    break;
+                }
+            }
+
+            if (removed != null){
+                e.removeDebt(removed);
+            }
+        }
+
+        event.getExpenses().removeAll(expenses);
         return user;
     }
 
