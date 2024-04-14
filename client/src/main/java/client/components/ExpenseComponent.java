@@ -102,8 +102,6 @@ public class ExpenseComponent extends BasicComponent {
         setPrimaryText(expense.getTitle());
         setValue(expense.getAmount());
         nameLabel.setText(expense.getPayer().getName());
-        // TODO: Make not random :)
-        if (Math.random() > 0.5) setSubValue((Math.random() - 0.5) * expense.getAmount());
 
         Translator translator = mainCtrl.getTranslator();
         paidByLabel.textProperty().bind(translator.getBinding("expenseComponent.paidBy"));

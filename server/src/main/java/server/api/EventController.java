@@ -156,6 +156,13 @@ public class EventController {
         return eventService.removeParticipant(eventId, userId);
     }
 
+    @MessageMapping("/deleteEvent")
+    @SendTo("/topic/deleteEvent")
+    public Event addMessageDeleteEvent(Event event) {
+        deleteEvent(event.getId());
+        return event;
+    }
+
     @MessageMapping("/invite")
     @SendTo("/topic/invite")
     public Event addMessageNewCode(Long eventId){
