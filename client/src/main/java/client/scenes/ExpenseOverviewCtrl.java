@@ -152,7 +152,6 @@ public class ExpenseOverviewCtrl implements Initializable{
             }
         }
         server.send("/app/" + event.getId() + "/expenses", newExpense);
-        eventCtrl.addExpense(newExpense);
         mainCtrl.showEventOverview(event);
     }
 
