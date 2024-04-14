@@ -17,11 +17,8 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
-import javafx.scene.effect.Reflection;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.FileChooser;
 
 import java.io.File;
@@ -46,8 +43,6 @@ public class EventListCtrl implements Initializable {
     private Button backButton;
     @FXML
     private Button importButton;
-    @FXML
-    private ImageView profilePicture;
     @FXML
     private ComboBox<String> sortEventsComboBox;
 
@@ -79,17 +74,10 @@ public class EventListCtrl implements Initializable {
         importButton.textProperty().bind(
                 translator.getBinding("eventList.importButton"));
 
-        // Add circular image mask to icon
-        Rectangle mask = new Rectangle(profilePicture.getFitWidth(), profilePicture.getFitHeight());
-        mask.setArcHeight(100);
-        mask.setArcWidth(100);
-        mask.setEffect(new Reflection());
-        profilePicture.setClip(mask);
-
         // Remove event from list when deleted
         server.registerForMessage("/topic/deleteEvent", Event.class,
                 e -> {
-                    Platform.runLater(this::displayInViewList);
+                    Platform.runLater(() -> displayInViewList(true));
                 });
 
         sortEventsComboBox.setItems(FXCollections.observableArrayList(
@@ -97,10 +85,7 @@ public class EventListCtrl implements Initializable {
                 "Creation Date Ascending", "Creation Date Descending",
                 "Last Activity Ascending", "Last Activity Descending"));
 
-        for (Event event : server.getEvents()){
-            allEvents.add(event);
-        }
-        displayInViewList();
+        displayInViewList(true);
     }
 
     public void eventSortHandler(){
@@ -128,38 +113,39 @@ public class EventListCtrl implements Initializable {
 
     private void sortLastActivityDescending() {
         allEvents.sort(Comparator.comparing(this::lastActivity));
-        displayInViewList();
+        displayInViewList(false);
     }
 
     private void sortLastActivityAscending() {
         allEvents.sort(Comparator.comparing(this::lastActivity).reversed());
-        displayInViewList();
+        displayInViewList(false);
     }
 
     private void sortCreationDateDescending() {
         allEvents.sort(Comparator.comparing(
                 (Event event) -> event.getLastUpdated()).reversed());
-        displayInViewList();
+        displayInViewList(false);
     }
 
     private void sortCreationDateAscending() {
         allEvents.sort(Comparator.comparing(
                 (Event event) -> event.getLastUpdated()));
-        displayInViewList();
+        displayInViewList(false);
     }
 
     private void sortTitleDescending() {
         allEvents.sort(Comparator.comparing(
                 (Event event) -> event.getTitle()).reversed());
-        displayInViewList();
+        displayInViewList(false);
     }
 
     private void sortTitleAscending() {
         allEvents.sort(Comparator.comparing((Event event) -> event.getTitle()));
-        displayInViewList();
+        displayInViewList(false);
     }
 
-    public void displayInViewList() {
+    public void displayInViewList(boolean doFetch) {
+        if (doFetch) allEvents = server.getEvents();
         List<EventComponent> components = new LinkedList<>();
         for (Event event : allEvents) {
             components.add(new EventComponent(mainCtrl, server).setEvent(event));
@@ -262,7 +248,7 @@ public class EventListCtrl implements Initializable {
                 server.addExpense(e.getId(), ex);
             }
 
-            displayInViewList();
+            displayInViewList(true);
         } catch (IOException e){
             System.out.println(e);
         }

@@ -365,7 +365,7 @@ public class MainCtrl {
     }
 
     public void showAllEvents(){
-        eventListCtrl.displayInViewList();
+        eventListCtrl.displayInViewList(true);
         setScene(eventList, "eventList.scene");
     }
 

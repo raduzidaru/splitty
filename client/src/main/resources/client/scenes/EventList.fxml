@@ -25,11 +25,11 @@
                         </Label>
                     </children>
                 </VBox>
-            <ImageView fx:id="profilePicture" fitHeight="42.0" fitWidth="42.0" layoutX="628.0" layoutY="9.0" onMouseClicked="#openProfile" pickOnBounds="true" preserveRatio="true" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="4.0">
-               <image>
-                  <Image url="@/client/images/default-user-icon.png" />
-               </image>
-            </ImageView>
+                <Button contentDisplay="TOP" layoutX="628.0" layoutY="9.0" onAction="#openProfile" prefHeight="42.0" prefWidth="42.0" styleClass="icon" text="" textFill="#7c7c7c" AnchorPane.bottomAnchor="4.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="4.0">
+                    <font>
+                        <Font size="26.0" />
+                    </font>
+                </Button>
             <AnchorPane fx:id="languageBoxMarker" layoutX="746.0" layoutY="11.0" prefHeight="35.0" prefWidth="140.0" AnchorPane.rightAnchor="65.0" AnchorPane.topAnchor="8.0">
                 <children>
                     <ComboBox style="-fx-border-color: red;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
