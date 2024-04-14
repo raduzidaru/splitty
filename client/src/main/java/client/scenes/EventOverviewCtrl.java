@@ -273,4 +273,8 @@ public class EventOverviewCtrl implements Initializable {
     public void stop(){
         server.stop();
     }
+
+    public double getTotalAmount() {
+        return statisticsCtrl.getTotalCostDouble();
+    }
 }

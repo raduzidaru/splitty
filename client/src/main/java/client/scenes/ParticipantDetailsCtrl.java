@@ -3,8 +3,10 @@ package client.scenes;
 import client.utils.ServerUtils;
 import client.utils.Translator;
 import commons.Event;
+import commons.Expense;
 import commons.User;
 import jakarta.inject.Inject;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
@@ -13,8 +15,11 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 
 import java.net.URL;
+import java.text.DecimalFormat;
 import java.util.Optional;
 import java.util.ResourceBundle;
+
+import static com.sun.javafx.scene.layout.ScaledMath.round;
 
 
 public class ParticipantDetailsCtrl implements Initializable {
@@ -23,6 +28,9 @@ public class ParticipantDetailsCtrl implements Initializable {
     private final EventOverviewCtrl eventCtrl;
     private final Translator translator;
     private User user;
+    private double share;
+    private double totalPaid;
+    private static final DecimalFormat df = new DecimalFormat("0.00");
 
     @FXML
     private Label name;
@@ -30,6 +38,8 @@ public class ParticipantDetailsCtrl implements Initializable {
     private Label email;
     @FXML
     private Label bankDetails;
+    @FXML
+    private Label shareLabel;
 
     @FXML
     private Label header;
@@ -86,6 +96,21 @@ public class ParticipantDetailsCtrl implements Initializable {
                     translator.getBinding("participantDetails.bankDetails.unavailable"));
         }
         this.user = user;
+        double result = 0.0;
+        for(Expense e: eventCtrl.getExpenses()){
+            if(e.getPayer().equals(user)) {
+                result += e.getAmount();
+            }
+        }
+        String formattedResult;
+        if(eventCtrl.getTotalAmount() == 0){
+            formattedResult = String.format("%.2f", 0.0);
+            shareLabel.setText(String.valueOf(formattedResult) + "%");
+        } else {
+            result = (result / eventCtrl.getTotalAmount()) * 100;
+            formattedResult = String.format("%.2f", result);
+            shareLabel.setText(String.valueOf(formattedResult) + "%");
+        }
     }
 
     public void back(){

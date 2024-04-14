@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="444.0" prefWidth="700.0" style="-fx-background-color: e8e8e8;" stylesheets="@/client/styles/root.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.ParticipantDetailsCtrl">
+<AnchorPane prefHeight="444.0" prefWidth="700.0" style="-fx-background-color: e8e8e8;" stylesheets="@/client/styles/root.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.ParticipantDetailsCtrl">
    <children>
       <Pane prefHeight="49.0" prefWidth="700.0" style="-fx-background-color: FFFFFF;">
          <padding>
@@ -68,6 +72,23 @@
                      </font>
                   </Label>
                   <Label fx:id="bankDetails" prefHeight="58.0" prefWidth="446.0" text="bankDetails">
+                     <font>
+                        <Font name="Gill Sans MT Bold" size="24.0" />
+                     </font>
+                     <padding>
+                        <Insets left="20.0" />
+                     </padding>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox prefHeight="58.0" prefWidth="541.0">
+               <children>
+                  <Label fx:id="bankDetailsLabel1" prefHeight="58.0" prefWidth="89.0" text="Share:" wrapText="true">
+                     <font>
+                        <Font name="Gill Sans MT Bold" size="24.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="shareLabel" prefHeight="58.0" prefWidth="446.0" text="share">
                      <font>
                         <Font name="Gill Sans MT Bold" size="24.0" />
                      </font>
