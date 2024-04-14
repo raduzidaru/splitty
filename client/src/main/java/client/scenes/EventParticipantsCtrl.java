@@ -135,7 +135,7 @@ public class EventParticipantsCtrl implements Initializable {
 
         // this alert should be made better
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setContentText("Code copied to clipboard");
+        alert.setContentText(translator.translate("eventParticipants.codeCopied"));
         alert.show();
     }
 
