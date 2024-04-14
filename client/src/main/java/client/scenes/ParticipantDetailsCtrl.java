@@ -6,7 +6,6 @@ import commons.Event;
 import commons.Expense;
 import commons.User;
 import jakarta.inject.Inject;
-import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
@@ -18,9 +17,6 @@ import java.net.URL;
 import java.text.DecimalFormat;
 import java.util.Optional;
 import java.util.ResourceBundle;
-
-import static com.sun.javafx.scene.layout.ScaledMath.round;
-
 
 public class ParticipantDetailsCtrl implements Initializable {
     private final ServerUtils server;
@@ -97,13 +93,13 @@ public class ParticipantDetailsCtrl implements Initializable {
         }
         this.user = user;
         double result = 0.0;
-        for(Expense e: eventCtrl.getExpenses()){
-            if(e.getPayer().equals(user)) {
+        for (Expense e: eventCtrl.getExpenses()){
+            if (e.getPayer().equals(user)) {
                 result += e.getAmount();
             }
         }
         String formattedResult;
-        if(eventCtrl.getTotalAmount() == 0){
+        if (eventCtrl.getTotalAmount() == 0){
             formattedResult = String.format("%.2f", 0.0);
             shareLabel.setText(String.valueOf(formattedResult) + "%");
         } else {
