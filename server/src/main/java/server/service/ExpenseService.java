@@ -109,24 +109,26 @@ public class ExpenseService {
             );
         }
 
-        Optional<Expense> oe = expenseRepo.findById(expenseId);
-        // sanity check
-        if (oe.isEmpty()){
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "No expense exists with id " + expenseId
-            );
+        Event event = eventRepo.findById(eventId).get();
+        Expense ex = null;
+        for (Expense e: event.getExpenses()){
+            if (e.getId() == expenseId){
+                ex = e;
+                break;
+            }
         }
 
-        // in the context of a transaction, to update the attributes of a specific entity
-        // we only need to find it and then change the fields;
-        // after the transaction, the changes are automatically flushed to the db
-        Expense oldExpense = oe.get();
-        oldExpense.setAmount(newExpense.getAmount());
-        oldExpense.setPayer(newExpense.getPayer());
-        oldExpense.setTitle(newExpense.getTitle());
-        oldExpense.setDebts(newExpense.getDebts());
-        return oldExpense;
+        // deletes the expense
+        expenseRepo.delete(ex);
+
+        // but, since the object in java remains,
+        // we change it here and then it gets
+        // cascaded because of event anyway lol (and because of transaction)
+        ex.setAmount(newExpense.getAmount());
+        ex.setPayer(newExpense.getPayer());
+        ex.setTitle(newExpense.getTitle());
+        ex.setDebts(newExpense.getDebts());
+        return ex;
     }
 
     @Transactional
