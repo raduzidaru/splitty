@@ -147,7 +147,7 @@ public class EventListCtrl implements Initializable {
                 Optional<User> u = e.findParticipantByName(ex.getPayer().getName());
                 if (u.isPresent()) ex.setPayer(u.get());
                 else {
-                    server.deleteEvent(e.getId());
+                    server.deleteEvent(e);
                     throw new RuntimeException("invalid import");
                 }
 
@@ -155,7 +155,7 @@ public class EventListCtrl implements Initializable {
                     Optional<User> user = e.findParticipantByName(d.getUser().getName());
                     if (u.isPresent()) d.setUser(user.get());
                     else {
-                        server.deleteEvent(e.getId());
+                        server.deleteEvent(e);
                         throw new RuntimeException("invalid import");
                     }
                 }
