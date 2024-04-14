@@ -71,9 +71,9 @@ public class ExpenseController {
 
     @MessageMapping("/{event1_id}/expenses") // app/{event1_id}/expenses
     @SendTo("/topic/{event1_id}/expenses")
-    public Expense addMessage(Expense e){ // the second parameter here causes trouble
-        createExpense(e.getEvent().getId(),e);
-        return e;
+    public Expense addMessage(@DestinationVariable("event1_id") Long eventId,
+                              Expense e){ // the second parameter here causes trouble
+        return expenseService.createExpense(eventId, e);
     }
 
     @MessageMapping("/{event2_id}/deleteExpense")

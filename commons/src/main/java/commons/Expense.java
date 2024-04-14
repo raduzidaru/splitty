@@ -20,26 +20,23 @@ public class Expense {
     private String title;
     private double amount;
     private Date lastUpdated;
-    @ManyToOne(cascade = CascadeType.MERGE)
+    @ManyToOne
     private User payer;
     @OneToMany(cascade = CascadeType.ALL,
             fetch = FetchType.EAGER)
     private List<Debt> debts = new LinkedList<>();
-    @ManyToOne(cascade = CascadeType.MERGE)
-    @JoinColumn(name = "event_id", nullable = false)
-    private Event event;
 
     /**
      * Constructor for an expense activity/item
-     * @param title     Title of the expense
-     * @param amount    Amount of the expense
-     * @param payer     The participant that paid for the expense
+     *
+     * @param title  Title of the expense
+     * @param amount Amount of the expense
+     * @param payer  The participant that paid for the expense
      */
-    public Expense(String title, double amount, User payer, Event event) {
+    public Expense(String title, double amount, User payer) {
         this.title = title;
         this.amount = amount;
         this.payer = payer;
-        this.event = event;
         this.lastUpdated = new Date();
     }
 
@@ -47,14 +44,6 @@ public class Expense {
     @SuppressWarnings("unused")
     public Expense() {
 
-    }
-
-    public Event getEvent() {
-        return event;
-    }
-
-    public void setEvent(Event event) {
-        this.event = event;
     }
 
     public String getTitle() {

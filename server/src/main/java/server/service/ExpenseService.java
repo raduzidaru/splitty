@@ -28,7 +28,7 @@ public class ExpenseService {
     public ResponseEntity<List<Expense>> getExpenses(Long eventId, String tag){
         if (tag.isEmpty()) {
             if (eventRepo.existsById(eventId)) {
-                return ResponseEntity.ok(expenseRepo.findAllByEventId(eventId));
+                return ResponseEntity.ok(eventRepo.findById(eventId).get().getExpenses());
             }
 
             return ResponseEntity.badRequest().build();
@@ -72,8 +72,10 @@ public class ExpenseService {
     public Expense createExpense(Long eventId, Expense expense){
         Optional<Event> event = eventRepo.findById(eventId);
         if (event.isPresent()){
-            expense.setEvent(event.get());
-            return expenseRepo.save(expense);
+            Event e = event.get();
+            e.addExpense(expense);
+            eventRepo.save(e);
+            return expense;
         } else {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,

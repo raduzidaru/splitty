@@ -20,7 +20,7 @@ class ExpenseTest {
     void setUp() {
         p1 = SOME_USER;
         this.event = new Event("Trip", SOME_USER);
-        this.expense = new Expense("activity", 100.00, p1, event);
+        this.expense = new Expense("activity", 100.00, p1);
     }
 
     @Test
@@ -116,13 +116,13 @@ class ExpenseTest {
 
     @Test
     void testEquals() {
-        Expense expense2 = new Expense("activity", 100.00, p1, expense.getEvent());
+        Expense expense2 = new Expense("activity", 100.00, p1);
         assertEquals(expense, expense2);
     }
 
     @Test
     void testHashCode() {
-        Expense expense2 = new Expense("activity", 100.00, p1, expense.getEvent());
+        Expense expense2 = new Expense("activity", 100.00, p1);
         assertEquals(expense.hashCode(), expense2.hashCode());
     }
 
