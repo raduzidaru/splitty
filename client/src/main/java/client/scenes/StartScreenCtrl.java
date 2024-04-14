@@ -26,6 +26,7 @@ import java.util.*;
 public class StartScreenCtrl implements Initializable {
     private final ServerUtils server;
     private final MainCtrl mainCtrl;
+    private final EventListCtrl eventListCtrl;
     private final Translator translator;
 
     private final ConfigReader configReader;
@@ -65,11 +66,13 @@ public class StartScreenCtrl implements Initializable {
 
     @Inject
     public StartScreenCtrl(ServerUtils server, MainCtrl mainCtrl,
-                           ConfigReader configReader, Translator translator) {
+                           ConfigReader configReader, Translator translator,
+                           EventListCtrl eventListCtrl) {
         this.server = server;
         this.mainCtrl = mainCtrl;
         this.configReader = configReader;
         this.translator = translator;
+        this.eventListCtrl = eventListCtrl;
     }
 
     @Override
@@ -132,6 +135,7 @@ public class StartScreenCtrl implements Initializable {
             }
             Event event = server.createEvent(inputTitle);
             recentlyViewed.add(event);
+            EventListCtrl.addEventToList(event);
             displayInViewList();
             mainCtrl.showEventOverview(event);
             createEventInput.setText("");

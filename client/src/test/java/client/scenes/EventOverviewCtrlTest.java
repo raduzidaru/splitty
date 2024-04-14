@@ -22,6 +22,7 @@ class EventOverviewCtrlTest {
 
     private EventOverviewCtrl eventOverviewCtrl;
     private StartScreenCtrl startScreenCtrl;
+    private EventListCtrl eventListCtrl;
     @Mock
     private ServerUtils serverUtils;
     @Mock
@@ -38,13 +39,14 @@ class EventOverviewCtrlTest {
     void setUp() {
         MockitoAnnotations.openMocks(this);
         eventOverviewCtrl = new EventOverviewCtrl(serverUtils,mainCtrl,startScreenCtrl,
-                configReader, translator);
+                configReader, translator, eventListCtrl);
 
         user1 = new User("user1", "mail1");
 
-        event1 = new Event("event1", user1);
+        event1 = new Event("event1");
+        event1.addParticipant(user1);
         event1.setId(1L);
-        expense1 = new Expense("expense1", 2.0d, user1, event1);
+        expense1 = new Expense("expense1", 2.0d, user1);
         when(serverUtils.getEventById(1L)).thenReturn(event1);
         when(serverUtils.getExpenses(1L)).thenReturn(Arrays.asList(expense1));
         when(serverUtils.getUsers(1L)).thenReturn(Arrays.asList(user1));

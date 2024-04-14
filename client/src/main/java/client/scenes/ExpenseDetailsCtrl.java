@@ -91,7 +91,7 @@ public class ExpenseDetailsCtrl implements Initializable {
 
     public void setData(Expense expense) {
         this.expense = expense;
-        eventName.setText(expense.getEvent().getTitle());
+        eventName.setText(eventCtrl.getEvent().getTitle());
         payerUser.setText(expense.getPayer().getName());
         expenseTitle.setText(expense.getTitle());
         expenseAmount.setText(df.format(expense.getAmount()) + " EUR");
@@ -105,11 +105,11 @@ public class ExpenseDetailsCtrl implements Initializable {
     }
 
     public void goBack() {
-        mainCtrl.showEventOverview(expense.getEvent());
+        mainCtrl.showEventOverview(eventCtrl.getEvent());
     }
 
     public void editExpenseButton() {
-        mainCtrl.showExpenseOverviewWithData(expense.getEvent(), expense);
+        mainCtrl.showExpenseOverviewWithData(eventCtrl.getEvent(), expense);
     }
 
     public void deleteExpense() {

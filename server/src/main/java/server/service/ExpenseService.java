@@ -28,7 +28,7 @@ public class ExpenseService {
     public ResponseEntity<List<Expense>> getExpenses(Long eventId, String tag){
         if (tag.isEmpty()) {
             if (eventRepo.existsById(eventId)) {
-                return ResponseEntity.ok(expenseRepo.findAllByEventId(eventId));
+                return ResponseEntity.ok(eventRepo.findById(eventId).get().getExpenses());
             }
 
             return ResponseEntity.badRequest().build();
@@ -72,8 +72,10 @@ public class ExpenseService {
     public Expense createExpense(Long eventId, Expense expense){
         Optional<Event> event = eventRepo.findById(eventId);
         if (event.isPresent()){
-            expense.setEvent(event.get());
-            return expenseRepo.save(expense);
+            Event e = event.get();
+            e.addExpense(expense);
+            eventRepo.save(e);
+            return expense;
         } else {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
@@ -82,7 +84,6 @@ public class ExpenseService {
         }
     }
 
-    // should this method return the new Expense?
     @Transactional
     public Expense editExpense(Long eventId, Long expenseId,
                                                Expense newExpense){
@@ -108,26 +109,29 @@ public class ExpenseService {
             );
         }
 
-        Optional<Expense> oe = expenseRepo.findById(expenseId);
-        // sanity check
-        if (oe.isEmpty()){
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "No expense exists with id " + expenseId
-            );
+        Event event = eventRepo.findById(eventId).get();
+        Expense ex = null;
+        for (Expense e: event.getExpenses()){
+            if (e.getId() == expenseId){
+                ex = e;
+                break;
+            }
         }
 
-        // in the context of a transaction, to update the attributes of a specific entity
-        // we only need to find it and then change the fields;
-        // after the transaction, the changes are automatically flushed to the db
-        Expense oldExpense = oe.get();
-        oldExpense.setAmount(newExpense.getAmount());
-        oldExpense.setPayer(newExpense.getPayer());
-        oldExpense.setTitle(newExpense.getTitle());
-        oldExpense.setDebts(newExpense.getDebts());
-        return oldExpense;
+        // deletes the expense
+        expenseRepo.delete(ex);
+
+        // but, since the object in java remains,
+        // we change it here and then it gets
+        // cascaded because of event anyway lol (and because of transaction)
+        ex.setAmount(newExpense.getAmount());
+        ex.setPayer(newExpense.getPayer());
+        ex.setTitle(newExpense.getTitle());
+        ex.setDebts(newExpense.getDebts());
+        return ex;
     }
 
+    @Transactional
     public ResponseEntity<Expense> deleteExpense(Long eventId, Long expenseId){
         if (!eventRepo.existsById(eventId)){
             throw new ResponseStatusException(
@@ -143,8 +147,10 @@ public class ExpenseService {
                             "expense with id " + expenseId + " found"
             );
         }
+
+        Event event = eventRepo.findById(eventId).get();
         Optional<Expense> e = expenseRepo.findById(expenseId);
-        expenseRepo.deleteById(expenseId);
+        event.removeExpense(e.get());
         return ResponseEntity.ok(e.get());
     }
 }

@@ -20,29 +20,23 @@ public class Expense {
     private String title;
     private double amount;
     private Date lastUpdated;
-    @ManyToOne(cascade = CascadeType.MERGE)
+    @ManyToOne
     private User payer;
     @OneToMany(cascade = CascadeType.ALL,
             fetch = FetchType.EAGER)
     private List<Debt> debts = new LinkedList<>();
-    @ManyToOne(cascade = CascadeType.MERGE)
-    @JoinColumn(name = "event_id", nullable = false, foreignKey =
-        // Fuck you JPA
-        @ForeignKey(value = ConstraintMode.CONSTRAINT, foreignKeyDefinition =
-                "FOREIGN KEY (event_id) REFERENCES EVENT(id) ON DELETE CASCADE"))
-    private Event event;
 
     /**
      * Constructor for an expense activity/item
-     * @param title     Title of the expense
-     * @param amount    Amount of the expense
-     * @param payer     The participant that paid for the expense
+     *
+     * @param title  Title of the expense
+     * @param amount Amount of the expense
+     * @param payer  The participant that paid for the expense
      */
-    public Expense(String title, double amount, User payer, Event event) {
+    public Expense(String title, double amount, User payer) {
         this.title = title;
         this.amount = amount;
         this.payer = payer;
-        this.event = event;
         this.lastUpdated = new Date();
     }
 
@@ -52,12 +46,12 @@ public class Expense {
 
     }
 
-    public Event getEvent() {
-        return event;
+    public void addDebt(Debt d){
+        debts.add(d);
     }
 
-    public void setEvent(Event event) {
-        this.event = event;
+    public void removeDebt(Debt d){
+        debts.remove(d);
     }
 
     public String getTitle() {
@@ -71,9 +65,11 @@ public class Expense {
     public double getAmount() {
         return amount;
     }
+
     public Date getLastUpdated(){
         return lastUpdated;
     }
+
     public void setLastUpdated(Date date){
         this.lastUpdated = date;
     }

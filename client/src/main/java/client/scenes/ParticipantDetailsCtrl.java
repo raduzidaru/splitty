@@ -3,6 +3,7 @@ package client.scenes;
 import client.utils.ServerUtils;
 import client.utils.Translator;
 import commons.Event;
+import commons.Expense;
 import commons.User;
 import jakarta.inject.Inject;
 import javafx.fxml.FXML;
@@ -13,9 +14,9 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 
 import java.net.URL;
+import java.text.DecimalFormat;
 import java.util.Optional;
 import java.util.ResourceBundle;
-
 
 public class ParticipantDetailsCtrl implements Initializable {
     private final ServerUtils server;
@@ -23,6 +24,8 @@ public class ParticipantDetailsCtrl implements Initializable {
     private final EventOverviewCtrl eventCtrl;
     private final Translator translator;
     private User user;
+    private double totalPaid;
+    private static final DecimalFormat df = new DecimalFormat("0.00");
 
     @FXML
     private Label name;
@@ -30,7 +33,11 @@ public class ParticipantDetailsCtrl implements Initializable {
     private Label email;
     @FXML
     private Label bankDetails;
+    @FXML
+    private Label share;
 
+    @FXML
+    private Label shareLabel;
     @FXML
     private Label header;
     @FXML
@@ -43,6 +50,8 @@ public class ParticipantDetailsCtrl implements Initializable {
     private Button backButton;
     @FXML
     private Button removeButton;
+    @FXML
+    private Button editParticipantButton;
 
     @Inject
     public ParticipantDetailsCtrl(ServerUtils server,
@@ -69,6 +78,10 @@ public class ParticipantDetailsCtrl implements Initializable {
                 translator.getBinding("common.back"));
         removeButton.textProperty().bind(
                 translator.getBinding("common.remove"));
+        shareLabel.textProperty().bind(
+                translator.getBinding("participantDetails.share"));
+        editParticipantButton.textProperty().bind(
+                translator.getBinding("common.edit"));
     }
 
     public Event getEvent() {
@@ -86,6 +99,21 @@ public class ParticipantDetailsCtrl implements Initializable {
                     translator.getBinding("participantDetails.bankDetails.unavailable"));
         }
         this.user = user;
+        double result = 0.0;
+        for (Expense e: eventCtrl.getExpenses()){
+            if (e.getPayer().equals(user)) {
+                result += e.getAmount();
+            }
+        }
+        String formattedResult;
+        if (eventCtrl.getTotalAmount() == 0){
+            formattedResult = String.format("%.2f", 0.0);
+            share.setText(String.valueOf(formattedResult) + "%");
+        } else {
+            result = (result / eventCtrl.getTotalAmount()) * 100;
+            formattedResult = String.format("%.2f", result);
+            share.setText(String.valueOf(formattedResult) + "%");
+        }
     }
 
     public void back(){
@@ -104,8 +132,12 @@ public class ParticipantDetailsCtrl implements Initializable {
 
         if (confirmButton.isPresent() && confirmButton.get() == ButtonType.OK) {
 
-            server.send("/app/" + getEvent().getId() + "/removeUser",user.getId());
+            server.send("/app/" + getEvent().getId() + "/removeUser", user.getId());
             mainCtrl.showEventOverview(getEvent());
         }
+    }
+
+    public void editParticipant() {
+        mainCtrl.editParticipant(getEvent(), user);
     }
 }

@@ -119,14 +119,6 @@ public class ServerUtils {
 				.put(Entity.entity(Event.class, APPLICATION_JSON_TYPE), Event.class);
 	}
 
-	public Expense editExpense(Long eventId, Long expenseId, Expense expense) {
-		return ClientBuilder.newClient(new ClientConfig())
-				.target(server).path("api/v1/events/" + eventId + "/expenses/" + expenseId)
-				.request(APPLICATION_JSON)
-				.accept(APPLICATION_JSON)
-				.put(Entity.entity(expense, APPLICATION_JSON_TYPE), Expense.class);
-	}
-
 	public void editEventTitle(Long eventId, Event updatedEvent) {
 		ClientBuilder.newClient(new ClientConfig())
 				.target(server).path("api/v1/events/" + eventId)
@@ -190,43 +182,6 @@ public class ServerUtils {
 		}
 	}
 
-	public User getUserByName(String username){
-		List<User> users =  ClientBuilder.newClient(new ClientConfig())
-				.target(server).path("api/v1/users")
-				.request()
-				.get(new GenericType<List<User>>() {});
-
-		if (users != null){
-			for (User u: users){
-				if (u != null && u.getName().equals(username)){
-					return u;
-				}
-			}
-		}
-
-		return null;
-	}
-
-	public User createUser(User user){
-		return ClientBuilder.newClient(new ClientConfig())
-				.target(server).path("api/v1/users")
-				.request(APPLICATION_JSON)
-				.accept(APPLICATION_JSON)
-				.post(Entity.entity(user, APPLICATION_JSON_TYPE), User.class);
-	}
-
-	public void saveUser(User user){
-		if (user == null || user.getId() == null) {
-			throw new IllegalArgumentException("User needs to be created first");
-		}
-
-		ClientBuilder.newClient(new ClientConfig())
-				.target(server).path("api/v1/users/" + user.getId())
-				.request(APPLICATION_JSON)
-				.accept(APPLICATION_JSON)
-				.put(Entity.entity(user, APPLICATION_JSON_TYPE), User.class);
-	}
-
 	public List<Event> getEvents(){
 		return ClientBuilder.newClient(new ClientConfig())
 				.target("http://localhost:8080").path("/api/v1/events")
@@ -277,5 +232,13 @@ public class ServerUtils {
 		} else {
 			throw new RuntimeException("Failed to add an event: " + e + r);
 		}
+	}
+
+	public User editUser(Long userId, User user) {
+		return ClientBuilder.newClient(new ClientConfig())
+				.target(server).path("/api/v1/users/" + userId)
+				.request(APPLICATION_JSON)
+				.accept(APPLICATION_JSON)
+				.put(Entity.entity(user, APPLICATION_JSON_TYPE), User.class);
 	}
 }

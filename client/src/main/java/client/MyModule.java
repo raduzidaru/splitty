@@ -35,6 +35,7 @@ public class MyModule implements Module {
         binder.bind(EventParticipantsCtrl.class).in(Scopes.SINGLETON);
         binder.bind(ExpenseDetailsCtrl.class).in(Scopes.SINGLETON);
         binder.bind(ParticipantDetailsCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(ParticipantOverviewCtrl.class).in(Scopes.SINGLETON);
         binder.bind(Translator.class).in(Scopes.SINGLETON);
     }
 }
