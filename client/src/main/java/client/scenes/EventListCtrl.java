@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import commons.Event;
 import commons.Expense;
 import jakarta.inject.Inject;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -82,6 +83,12 @@ public class EventListCtrl implements Initializable {
         mask.setArcWidth(100);
         mask.setEffect(new Reflection());
         profilePicture.setClip(mask);
+
+        // Remove event from list when deleted
+        server.registerForMessage("/topic/deleteEvent", Event.class,
+                e -> {
+                    Platform.runLater(this::displayInViewList);
+                });
 
         sortEventsComboBox.setItems(FXCollections.observableArrayList(
                 "Title Ascending", "Title Descending",
