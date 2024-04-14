@@ -1,17 +1,28 @@
 package client.components;
 
 import client.scenes.MainCtrl;
+import client.utils.ServerUtils;
 import client.utils.Translator;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import commons.*;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.stage.DirectoryChooser;
 
-import java.io.IOException;
+import java.io.*;
 
 public class EventComponent extends BasicComponent {
     private MainCtrl mainCtrl;
     private Event event;
+    private final ServerUtils server;
+
+    @FXML
+    private Button deleteButton;
+
+    @FXML
+    private Button backupButton;
 
     @FXML
     private Label numParticipantsLabel;
@@ -19,7 +30,10 @@ public class EventComponent extends BasicComponent {
     @FXML
     private Label participantsLabel;
 
-    public EventComponent() {
+    public EventComponent(MainCtrl mainCtrl, ServerUtils server) {
+        this.server = server;
+        this.mainCtrl = mainCtrl;
+
         FXMLLoader fxmlLoader = new FXMLLoader(
                 getClass().getResource("/client/components/EventComponent.fxml"));
         fxmlLoader.setRoot(this);
@@ -32,14 +46,25 @@ public class EventComponent extends BasicComponent {
         }
 
         initialize();
+
+        deleteButton.setOnAction((event) -> delete());
+        backupButton.setOnAction((event) -> backup());
+        if (!mainCtrl.getIsAdmin()){
+            deleteButton.disarm();
+            deleteButton.toBack();
+            deleteButton.setText("");
+
+            backupButton.disarm();
+            backupButton.toBack();
+            backupButton.setText("");
+        }
     }
 
     public Event getEvent() {
         return event;
     }
 
-    public EventComponent setEvent(MainCtrl mainCtrl, Event event) {
-        this.mainCtrl = mainCtrl;
+    public EventComponent setEvent(Event event) {
         this.event = event;
 
         setPrimaryText(event.getTitle());
@@ -55,6 +80,57 @@ public class EventComponent extends BasicComponent {
             mainCtrl.showEventOverview(event);
         } catch (Exception e) {
             e.printStackTrace();
+        }
+    }
+
+    public void delete(){
+        System.out.println("you deleted this event haha");
+        server.deleteEvent(event);
+    }
+
+    public void backup(){
+        DirectoryChooser chooser = new DirectoryChooser();
+        chooser.setTitle(mainCtrl.getTranslator()
+                                .getBinding("backup.directoryChooser.title")
+                                .getValue());
+
+        File defaultDirectory = new File(System.getProperty("user.dir"));
+        chooser.setInitialDirectory(defaultDirectory);
+        File selectedDirectory = chooser.showDialog(
+                mainCtrl.getPrimaryStage()); // where to save file
+
+        String pathname = selectedDirectory.getPath() + "\\" + this.event.getTitle();
+        File backup = new File(pathname);
+        try { // try creating the file
+            while (!backup.createNewFile()){
+                // TODO make this better? lol
+                pathname += "_the_sequel";
+                backup = new File(pathname);
+            }
+        } catch (IOException e){
+            System.out.println(e);
+            System.out.println("Couldn't create a new file");
+        }
+
+        try { // try writing to the created file
+            BufferedOutputStream bos = new BufferedOutputStream(
+                    new FileOutputStream(backup));
+
+            // you cannot add an event that exists
+            // you either have to first delete the event, or restart the server
+            // (thus removing it from the database)
+            ObjectMapper mapper = new ObjectMapper();
+            Long id = event.getId();
+            event.setId(null);
+            String json = mapper.writeValueAsString(event);
+            event.setId(id);
+
+            bos.write(json.getBytes());
+            bos.flush();
+            bos.close();
+            System.out.println("JSON written to: " + pathname);
+        } catch (IOException e){
+            System.out.println(e);
         }
     }
 }

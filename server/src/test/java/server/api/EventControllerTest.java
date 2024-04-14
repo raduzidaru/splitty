@@ -97,11 +97,12 @@ public class EventControllerTest {
     @Test
     public void testUpdateEvent() {
         Long id = event1.getId();
-        when(eventService.updateEvent(id, "changed title")).thenReturn(event1);
+        event1.setTitle(event2.getTitle());
+        when(eventService.updateEvent(id, event2)).thenReturn(event1);
 
-        Event result = eventController.updateEvent(id, "changed title").getBody();
+        Event result = eventController.updateEvent(id, event2).getBody();
 
         assertEquals(event1, result);
-        verify(eventService, times(1)).updateEvent(id, "changed title");
+        verify(eventService, times(1)).updateEvent(id, event2);
     }
 }

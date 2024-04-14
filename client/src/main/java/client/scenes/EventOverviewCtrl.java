@@ -9,6 +9,7 @@ import commons.Event;
 import commons.Expense;
 import commons.User;
 import jakarta.inject.Inject;
+import javafx.application.Platform;
 import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -73,9 +74,14 @@ public class EventOverviewCtrl implements Initializable {
     private StatisticsCtrl statisticsCtrl;
     private AnchorPane statisticsPane;
 
+    private StartScreenCtrl startScreenCtrl;
+
     @Inject
     public EventOverviewCtrl(ServerUtils server, MainCtrl mainCtrl,
-                             ConfigReader configReader, Translator translator) {
+                             StartScreenCtrl startScreenCtrl,
+                             ConfigReader configReader,
+                             Translator translator) {
+        this.startScreenCtrl = startScreenCtrl;
         this.server = server;
         this.mainCtrl = mainCtrl;
         this.configReader = configReader;
@@ -125,6 +131,11 @@ public class EventOverviewCtrl implements Initializable {
     }
     public void addUser(User u){
         users.add(u);
+        event.addParticipant(u);
+    }
+    public void removeUser(User u) {
+        users.remove(u);
+        event.removeParticipant(u);
     }
 
     public Event getEvent() {
@@ -139,12 +150,23 @@ public class EventOverviewCtrl implements Initializable {
         expenses.add(e);
     }
 
+    public void removeExpense(Expense e) {
+        expenses.remove(e);
+    }
+
     public void back(){
         try {
+            startScreenCtrl.updateEventList(event);
+            startScreenCtrl.displayInViewList();
             mainCtrl.showStartScreen();
+            stop();
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    public void updateUsers(User user){
+        event.addParticipant(user);
     }
 
     public void showParticipants() {
@@ -208,13 +230,14 @@ public class EventOverviewCtrl implements Initializable {
                     return;
                 }
                 title.setText(textField.getText());
+                event.setTitle(title.getText());
             } catch (Exception ex){
                 ex.printStackTrace();
             }
             VBox parent = (VBox) textField.getParent();
             parent.getChildren().remove(textField);
             parent.getChildren().add(title);
-            server.editEventTitle(this.event.getId(), title.getText());
+            server.editEventTitle(this.event.getId(), event);
         });
         VBox parent = (VBox) title.getParent();
         parent.getChildren().remove(title);
@@ -235,9 +258,19 @@ public class EventOverviewCtrl implements Initializable {
             expensesCtrl.expenseSetup();
             this.initializedEvents.add(event.getId());
         }
+        server.registerEventForUpdates(event.getId(), e -> {
+            Platform.runLater(() -> {
+                event.setTitle(e.getTitle());
+                title.setText(e.getTitle());
+            });
+        });
     }
 
     public void openProfile() {
         mainCtrl.createModal(new ProfileModal(mainCtrl, server, configReader));
+    }
+
+    public void stop(){
+        server.stop();
     }
 }

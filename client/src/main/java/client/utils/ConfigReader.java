@@ -24,10 +24,6 @@ public class ConfigReader {
         }
     }
 
-    public String getUsername() {
-        return prop.getProperty("username");
-    }
-
     public String getServerUrl() {
         return prop.getProperty("server.url");
     }
@@ -41,11 +37,6 @@ public class ConfigReader {
 
     public String getLanguage() {
         return prop.getProperty("language").toLowerCase();
-    }
-
-    public void setUsername(String username) {
-        prop.setProperty("username", username);
-        saveConfig();
     }
 
     public void setLanguage(String language) {

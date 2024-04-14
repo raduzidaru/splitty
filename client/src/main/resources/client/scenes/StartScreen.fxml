@@ -34,9 +34,9 @@
         </AnchorPane>
       <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="50.0">
          <children>
-              <AnchorPane maxWidth="1000.0" prefHeight="495.0" prefWidth="640.0">
+              <AnchorPane maxWidth="1000.0" prefHeight="495.0" prefWidth="640.0" VBox.vgrow="ALWAYS">
                   <children>
-                      <VBox alignment="TOP_CENTER" prefHeight="307.0" prefWidth="640.0" spacing="6.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                      <VBox alignment="TOP_CENTER" prefHeight="307.0" prefWidth="640.0" spacing="6.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                           <children>
                         <Label fx:id="myEventsLabel" maxWidth="-Infinity" prefWidth="1000.0" text="My events">
                            <font>
@@ -46,7 +46,8 @@
                               <Insets />
                            </VBox.margin>
                         </Label>
-                        <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="168.0" prefWidth="640.0" style="-fx-padding: 0;">
+                        <ComboBox fx:id="sortEventsComboBox" onAction="#eventSortHandler" prefWidth="150.0" promptText="Order By" />
+                        <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="168.0" prefWidth="640.0" style="-fx-padding: 0;" VBox.vgrow="ALWAYS">
                            <content>
                                     <VBox fx:id="container" alignment="TOP_CENTER" prefWidth="640.0" style="-fx-background-color: e8e8e8;">
                                         <children>
@@ -90,7 +91,7 @@
                                     </VBox>
                            </content>
                         </ScrollPane>
-                                <Button fx:id="showAllEventsButton" accessibleText="Add or edit a participant" graphicTextGap="10.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="1000.0" styleClass="button-red" text="Show all events">
+                                <Button fx:id="showAllEventsButton" accessibleText="Add or edit a participant" graphicTextGap="10.0" mnemonicParsing="false" onAction="#showAllEvents" prefHeight="35.0" prefWidth="1000.0" styleClass="button-red" text="Show all events">
                                     <graphic>
                                         <Label styleClass="icon" text="" textFill="WHITE" translateY="-1.0">
                                             <font>

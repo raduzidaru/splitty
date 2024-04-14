@@ -6,20 +6,20 @@ import java.util.*;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
-import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 @Entity
 @Table(name = "event")
 @JsonIgnoreProperties({ "expenses" })
-public class Event {
+public class Event{
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
     private String title;
     private String inviteCode;
-    @ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private Date lastUpdated;
+    @ManyToMany(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
     @JoinTable(name = "participants",
             joinColumns = @JoinColumn(name = "event_id"),
             inverseJoinColumns = @JoinColumn(name = "user_id"))
@@ -29,16 +29,18 @@ public class Event {
         this.title = title;
         this.generateNewInviteCode(8);
         this.addParticipant(creator);
+        this.lastUpdated = new Date();
     }
 
     // no-arg constructor for database mapping
     @SuppressWarnings("unused")
     public Event(){
-
+        this.lastUpdated = new Date();
     }
 
     public Event(String title){
         this.title = title;
+        this.lastUpdated = new Date();
         this.generateNewInviteCode(8);
     }
 
@@ -63,6 +65,12 @@ public class Event {
 
     public String getTitle() {
         return title;
+    }
+    public Date getLastUpdated(){
+        return lastUpdated;
+    }
+    public void setLastUpdated(Date date){
+        this.lastUpdated = date;
     }
 
     public void setTitle(String title) {
@@ -113,9 +121,15 @@ public class Event {
         return addParticipant(user);
     }
 
+
+
     @Override
     public boolean equals(Object obj) {
-        return EqualsBuilder.reflectionEquals(this, obj);
+        if (obj == null || obj.getClass() != this.getClass()){
+            return false;
+        }
+
+        return Objects.equals(this.getId(), ((Event) obj).getId());
     }
 
     @Override

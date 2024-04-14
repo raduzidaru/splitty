@@ -36,6 +36,7 @@ public class EventService {
                     "No title provided"
             );
         }
+        System.out.println(e);
         e.generateNewInviteCode(8);
         repo.save(e);
         return e;
@@ -70,13 +71,14 @@ public class EventService {
     }
 
     @Transactional
-    public Event updateEvent(long eventId, String title){
+    public Event updateEvent(long eventId, Event updatedEvent){
         Event event = getById(eventId);
-        if (title != null) event.setTitle(title);
+        if (updatedEvent.getTitle() != null) event.setTitle(updatedEvent.getTitle());
         return event;
     }
 
     //does not work yet due to "Referential integrity constraint violation"
+    @Transactional
     public void deleteEvent(long eventId) {
         if (!repo.existsById(eventId)) {
             throw new ResponseStatusException(

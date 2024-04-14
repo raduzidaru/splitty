@@ -9,7 +9,7 @@
   - client/src/main/java/client/Main.java
 
 
-- At the moment you cannot create users yet. Instead, every time the application is started an event
+- Every time the application is started an event
 is created with some participants in it. To join it, [retrieve the invite code from the API](http://localhost:8080/api/v1/events/1)
 and use it to join the event.
 
@@ -23,7 +23,7 @@ you can see recently viewed events you were part of which you can simply select 
 - After having selected an event you can see more details about it such as
 all participants and expenses. From here you can further edit details about events such
 as the title, invite code, users and expenses by clicking on the respective buttons. Event
-title editing can also be done by simply double-clicking it and changing the name
+title editing can also be done by simply clicking it, changing the name and hitting your Enter key whe done
 
 
 - Each ensuing scene is pretty self-explanatory and intuitive
